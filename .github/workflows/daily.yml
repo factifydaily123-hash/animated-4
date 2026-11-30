@@ -1,0 +1,174 @@
+name: Daily Parable Explainer Short
+
+on:
+  schedule:
+    # Har ghante chalta hai, lekin "decide" job sirf chand second mein faisla karti hai.
+    # Roz ek baar, ek random ghante + random minute par asli kaam hota hai.
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "YouTube par upload karna hai? Band karo to sirf test hoga (video artifact mein milegi)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:                 # do runs ek saath na chalein (history.json push conflict se bachne ke liye)
+  group: shorts-bot
+  cancel-in-progress: false
+
+env:
+  MAX_DELAY_MIN: "50"          # chune hue ghante ke andar random minute (0..50) tak intezar
+  DO_UPLOAD: ${{ (github.event_name == 'workflow_dispatch' && inputs.upload == false) && 'false' || 'true' }}
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      go: ${{ steps.pick.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4      # history.json padhne ke liye (aaj upload ho chuki ya nahi)
+
+      - name: Aaj is ghante chalna hai ya nahi?
+        id: pick
+        run: |
+          # Manual run: hamesha chalao
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "Manual run -> go"
+            echo "go=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          DAYS=$(( $(date -u +%s) / 86400 ))
+          HOUR=$(( 10#$(date -u +%H) ))
+          TODAY=$(date -u +%F)
+
+          # Aaj pehle hi upload ho chuki? (history.json sirf kamyab upload ke baad commit hoti hai)
+          LAST=$(jq -r 'map(.date) | max // ""' history.json 2>/dev/null || echo "")
+          if [ "$LAST" = "$TODAY" ]; then
+            echo "Aaj ($TODAY) ki video ho chuki -> skip"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Is din ka random ghanta 0..19 UTC (din se seed, to har ghante wahi jawab aata hai)
+          HASH=$(echo "shorts-$DAYS" | md5sum | cut -c1-8)
+          TARGET=$(( 16#$HASH % 20 ))
+          echo "Aaj ka random ghanta: $TARGET:xx UTC | abhi: $HOUR UTC"
+
+          # Target ghante par chalao; cron late/miss ho ya run fail ho to agle 2 ghante tak dobara koshish
+          if [ "$HOUR" -ge "$TARGET" ] && [ "$HOUR" -le $(( TARGET + 2 )) ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-upload:
+    needs: decide
+    if: needs.decide.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130          # random intezar (<=50 min) + render (<=45 min)
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::GEMINI_API_KEY secret missing"; exit 1; }
+          if [ "$DO_UPLOAD" = "true" ]; then
+            [ -n "$YT_ID" ] && [ -n "$YT_SECRET" ] && [ -n "$YT_REFRESH" ] || { echo "::error::YouTube secret(s) missing"; exit 1; }
+          fi
+
+      - name: Random minute tak intezar (sirf scheduled run)
+        if: github.event_name == 'schedule'
+        run: |
+          DELAY=$(( RANDOM % (MAX_DELAY_MIN + 1) ))
+          echo "Is ghante ke andar $DELAY minute ruk kar shuru karenge"
+          sleep $(( DELAY * 60 ))
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Cache Kokoro voice model (sirf awaaz)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-kokoro-82m-v1
+
+      - name: Generate parable explainer scene JSON (Gemini)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python story_gen.py
+
+      - name: Show generated story (check karo office to nahi)
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("script.json", encoding="utf-8"))
+          print("TOPIC:", d.get("topic"))
+          print("TITLE:", d.get("title"))
+          print("FACT :", d.get("fact"))
+          for i, s in enumerate(d["scenes"], 1):
+              print(i, s.get("place"), "|", s.get("camera_move"), "|", " / ".join(f'{c["name"]}: {c["line"]}' for c in s["characters"]))
+          PY
+
+      - name: Render video (45 min se kam)
+        timeout-minutes: 45
+        env:
+          MUSIC_MODE: synth
+          KOKORO_VOICE: am_michael
+          EDGE_VOICE: en-US-GuyNeural    # Kokoro fail ho to backup awaaz
+          VOICE_SPEED: "1.0"
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          fc-cache -f
+          python render_story.py
+
+      - name: Upload to YouTube
+        if: env.DO_UPLOAD == 'true'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python main.py
+
+      - name: Keep video as artifact (manual runs only)
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            output.mp4
+            script.json
+            story_plan.md
+          retention-days: 2
+          if-no-files-found: ignore
+
+      - name: Save topic history
+        if: env.DO_UPLOAD == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json
+          git diff --cached --quiet || git commit -m "update topic history"
+          # --autostash: render ki banayi baaki badli hui files pull ke dauran side par rakh deta hai
+          git pull --rebase --autostash
+          git push
