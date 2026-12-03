@@ -184,5 +184,18 @@
   "video_id": "FlBM_eq-88E",
   "slot": 18,
   "publish_at": "2026-12-03T18:35:42Z"
+ },
+ {
+  "topic": "Your phone receives a text message from your own number warning you not to go home, leading to a strange temporal trail. - part 2",
+  "title": "Your Own Phone Is Calling From Inside The Locked House (Part 2/3)",
+  "seed": "Your phone gets a message from your own number: 'Do not go home tonight'",
+  "series": "2026-12-03-the-self-text-paradox",
+  "part": 2,
+  "genre": "",
+  "hud": "MESSAGES",
+  "date": "2026-12-03",
+  "video_id": "QZo2kIyqwFU",
+  "slot": 22,
+  "publish_at": "2026-12-03T22:17:13Z"
  }
 ]

@@ -3,7 +3,7 @@
  "title": "The Self Text Paradox",
  "topic": "Your phone receives a text message from your own number warning you not to go home, leading to a strange temporal trail.",
  "total_parts": 3,
- "done_parts": 1,
+ "done_parts": 2,
  "hud_label": "MESSAGES",
  "hud_value": "9 UNREAD",
  "cast": [
@@ -38,6 +38,15 @@
    "hud_value": "9 UNREAD",
    "date": "2026-12-03",
    "video_id": "FlBM_eq-88E"
+  },
+  {
+   "n": 2,
+   "recap": "You entered the locked house while Bruno blocked your path with your lost jacket and a countdown began on the basement door.",
+   "choice_a": "Force the front door",
+   "choice_b": "Run to the neighbors",
+   "hud_value": "",
+   "date": "2026-12-03",
+   "video_id": "QZo2kIyqwFU"
   }
  ],
  "seed": "Your phone gets a message from your own number: 'Do not go home tonight'"
