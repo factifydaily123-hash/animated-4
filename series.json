@@ -1,30 +1,36 @@
 {
- "id": "2026-12-03-the-self-text-paradox",
- "title": "The Self Text Paradox",
- "topic": "Your phone receives a text message from your own number warning you not to go home, leading to a strange temporal trail.",
- "total_parts": 3,
- "done_parts": 2,
- "hud_label": "MESSAGES",
- "hud_value": "9 UNREAD",
+ "id": "2026-12-03-the-stick-that-beat-the-king",
+ "title": "The Stick That Beat The King",
+ "topic": "Everyone in town receives a glowing legendary magic sword, but your weapon is just a plain wooden stick that slowly begins to absorb every other sword's power.",
+ "total_parts": 4,
+ "done_parts": 1,
+ "hud_label": "STICK POWER",
+ "hud_value": "1%",
  "cast": [
-  "jake",
-  "tara",
-  "bruno",
-  "viv"
+  "hero",
+  "mage",
+  "rogue",
+  "villain",
+  "girl"
  ],
  "arc": [
   {
-   "beat": "You get a text from your own number saying not to go home, and when you check your house, the lights are already on.",
-   "choice_a": "Investigate the back door",
-   "choice_b": "Call your own phone"
+   "beat": "You spawn in the town square where everyone draws glowing magic swords, but your inventory only gives you a plain wooden stick.",
+   "choice_a": "Hide the stick",
+   "choice_b": "Show everyone"
   },
   {
-   "beat": "Your phone rings loudly from inside the locked house while a second identical text arrives demanding you check the basement.",
-   "choice_a": "Force the front door",
-   "choice_b": "Run to the neighbors"
+   "beat": "When the town knight swings his legendary blade at you, your wooden stick blocks it and absorbs the glowing energy, making the stick twice as long.",
+   "choice_a": "Run to the forest",
+   "choice_b": "Enter the mage tower"
   },
   {
-   "beat": "You discover a sophisticated time-relay machine in your living room that you haven't invented yet, realizing you sent the message to save yourself.",
+   "beat": "The wise mage reveals that the stick is actually the ancient root of the world, and every sword in existence was carved from its branches.",
+   "choice_a": "Return to the town",
+   "choice_b": "Seek the dark sorcerer"
+  },
+  {
+   "beat": "You plant your glowing stick back into the center of the town square, restoring all the stolen magic and turning every player's weapon into a symbol of true friendship.",
    "choice_a": "THE END",
    "choice_b": "THE END"
   }
@@ -32,22 +38,15 @@
  "parts": [
   {
    "n": 1,
-   "recap": "You received a text from your own number warning you away from your lit house.",
-   "choice_a": "Answer the call",
-   "choice_b": "Break the door",
-   "hud_value": "9 UNREAD",
-   "date": "2026-12-03",
-   "video_id": "FlBM_eq-88E"
-  },
-  {
-   "n": 2,
-   "recap": "You entered the locked house while Bruno blocked your path with your lost jacket and a countdown began on the basement door.",
-   "choice_a": "Force the front door",
-   "choice_b": "Run to the neighbors",
+   "recap": "You spawned with a plain stick in a town of legendary weapons, but your stick absorbed its first magical power.",
+   "choice_a": "Absorb the mage sword",
+   "choice_b": "Hide in the castle",
    "hud_value": "",
    "date": "2026-12-03",
-   "video_id": "QZo2kIyqwFU"
+   "video_id": "ra30zme1fyY"
   }
  ],
- "seed": "Your phone gets a message from your own number: 'Do not go home tonight'"
+ "seed": "genre:magic-swords",
+ "genre": "magic-swords",
+ "style": "roblox"
 }

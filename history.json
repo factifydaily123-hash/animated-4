@@ -197,5 +197,18 @@
   "video_id": "QZo2kIyqwFU",
   "slot": 22,
   "publish_at": "2026-12-03T22:17:13Z"
+ },
+ {
+  "topic": "Everyone in town receives a glowing legendary magic sword, but your weapon is just a plain wooden stick that slowly begins to absorb every other sword's power. - part 1",
+  "title": "The Only Player Who Spawned With A Wooden Stick (Part 1/4)",
+  "seed": "genre:magic-swords",
+  "series": "2026-12-03-the-stick-that-beat-the-king",
+  "part": 1,
+  "genre": "magic-swords",
+  "hud": "STICK POWER",
+  "date": "2026-12-03",
+  "video_id": "ra30zme1fyY",
+  "slot": 18,
+  "publish_at": "2026-12-03T18:44:24Z"
  }
 ]
