@@ -173,5 +173,16 @@
   "video_id": "8m80I8Rvq2o",
   "slot": 0,
   "publish_at": "2026-12-03T00:47:53Z"
+ },
+ {
+  "topic": "Your phone receives a text message from your own number warning you not to go home, leading to a strange temporal trail. - part 1",
+  "title": "Your Phone Just Texted You A Terrifying Warning (Part 1/3)",
+  "seed": "Your phone gets a message from your own number: 'Do not go home tonight'",
+  "series": "2026-12-03-the-self-text-paradox",
+  "part": 1,
+  "date": "2026-12-03",
+  "video_id": "FlBM_eq-88E",
+  "slot": 18,
+  "publish_at": "2026-12-03T18:35:42Z"
  }
 ]

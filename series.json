@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-03-the-self-text-paradox",
+ "title": "The Self Text Paradox",
+ "topic": "Your phone receives a text message from your own number warning you not to go home, leading to a strange temporal trail.",
+ "total_parts": 3,
+ "done_parts": 1,
+ "hud_label": "MESSAGES",
+ "hud_value": "9 UNREAD",
+ "cast": [
+  "jake",
+  "tara",
+  "bruno",
+  "viv"
+ ],
+ "arc": [
+  {
+   "beat": "You get a text from your own number saying not to go home, and when you check your house, the lights are already on.",
+   "choice_a": "Investigate the back door",
+   "choice_b": "Call your own phone"
+  },
+  {
+   "beat": "Your phone rings loudly from inside the locked house while a second identical text arrives demanding you check the basement.",
+   "choice_a": "Force the front door",
+   "choice_b": "Run to the neighbors"
+  },
+  {
+   "beat": "You discover a sophisticated time-relay machine in your living room that you haven't invented yet, realizing you sent the message to save yourself.",
+   "choice_a": "THE END",
+   "choice_b": "THE END"
+  }
+ ],
+ "parts": [
+  {
+   "n": 1,
+   "recap": "You received a text from your own number warning you away from your lit house.",
+   "choice_a": "Answer the call",
+   "choice_b": "Break the door",
+   "hud_value": "9 UNREAD",
+   "date": "2026-12-03",
+   "video_id": "FlBM_eq-88E"
+  }
+ ],
+ "seed": "Your phone gets a message from your own number: 'Do not go home tonight'"
+}
