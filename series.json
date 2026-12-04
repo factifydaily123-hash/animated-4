@@ -3,7 +3,7 @@
  "title": "The Stick That Beat The King",
  "topic": "Everyone in town receives a glowing legendary magic sword, but your weapon is just a plain wooden stick that slowly begins to absorb every other sword's power.",
  "total_parts": 4,
- "done_parts": 2,
+ "done_parts": 3,
  "hud_label": "STICK POWER",
  "hud_value": "1%",
  "cast": [
@@ -53,6 +53,15 @@
    "hud_value": "",
    "date": "2026-12-03",
    "video_id": "-RbO2G22vpE"
+  },
+  {
+   "n": 3,
+   "recap": "You learned your stick is the ancient root of every sword before the villain trapped you in a tunnel with green fire and a choice to make next.",
+   "choice_a": "Return to the town",
+   "choice_b": "Seek the dark sorcerer",
+   "hud_value": "",
+   "date": "2026-12-04",
+   "video_id": "0ELMPWm-Iq4"
   }
  ],
  "seed": "genre:magic-swords",
