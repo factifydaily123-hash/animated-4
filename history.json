@@ -236,5 +236,18 @@
   "video_id": "0ELMPWm-Iq4",
   "slot": 16,
   "publish_at": "2026-12-05T16:50:42Z"
+ },
+ {
+  "topic": "Everyone in town receives a glowing legendary magic sword, but your weapon is just a plain wooden stick that slowly begins to absorb every other sword's power. - part 4",
+  "title": "How A Wooden Stick Saved The Entire Server (Part 4/4)",
+  "seed": "genre:magic-swords",
+  "series": "2026-12-03-the-stick-that-beat-the-king",
+  "part": 4,
+  "genre": "magic-swords",
+  "hud": "STICK POWER",
+  "date": "2026-12-05",
+  "video_id": "xw0Hzztokt0",
+  "slot": 20,
+  "publish_at": "2026-12-05T20:44:26Z"
  }
 ]

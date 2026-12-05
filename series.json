@@ -3,7 +3,7 @@
  "title": "The Stick That Beat The King",
  "topic": "Everyone in town receives a glowing legendary magic sword, but your weapon is just a plain wooden stick that slowly begins to absorb every other sword's power.",
  "total_parts": 4,
- "done_parts": 3,
+ "done_parts": 4,
  "hud_label": "STICK POWER",
  "hud_value": "1%",
  "cast": [
@@ -62,6 +62,15 @@
    "hud_value": "",
    "date": "2026-12-04",
    "video_id": "0ELMPWm-Iq4"
+  },
+  {
+   "n": 4,
+   "recap": "You planted the stick in the town square, defeated the dark sorcerer, and saved the server.",
+   "choice_a": "",
+   "choice_b": "",
+   "hud_value": "",
+   "date": "2026-12-05",
+   "video_id": "xw0Hzztokt0"
   }
  ],
  "seed": "genre:magic-swords",
