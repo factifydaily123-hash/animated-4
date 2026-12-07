@@ -262,5 +262,18 @@
   "video_id": "3-7C2SQ-Wwo",
   "slot": 22,
   "publish_at": "2026-12-06T22:00:24Z"
+ },
+ {
+  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen. - part 2",
+  "title": "The Secret Gear Inside the Clock Tower (Part 2/4)",
+  "seed": "genre:time-glitch",
+  "series": "2026-12-06-the-clock-is-running-backwards",
+  "part": 2,
+  "genre": "time-glitch",
+  "hud": "TIME LEFT",
+  "date": "2026-12-07",
+  "video_id": "_Movkq3TSSc",
+  "slot": 16,
+  "publish_at": "2026-12-07T16:59:09Z"
  }
 ]

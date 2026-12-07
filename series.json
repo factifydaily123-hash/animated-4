@@ -3,7 +3,7 @@
  "title": "The Clock is Running Backwards",
  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen.",
  "total_parts": 4,
- "done_parts": 1,
+ "done_parts": 2,
  "hud_label": "TIME LEFT",
  "hud_value": "05:00",
  "cast": [
@@ -43,9 +43,44 @@
    "hud_value": "",
    "date": "2026-12-06",
    "video_id": "3-7C2SQ-Wwo"
+  },
+  {
+   "n": 2,
+   "recap": "You climbed the clock tower and found a frozen gear, but the knight warned you while the ghost revealed a hidden door.",
+   "choice_a": "Listen to knight",
+   "choice_b": "Open hidden door",
+   "hud_value": "",
+   "date": "2026-12-07",
+   "video_id": "_Movkq3TSSc"
   }
  ],
  "seed": "genre:time-glitch",
  "genre": "time-glitch",
- "style": "roblox"
+ "style": "roblox",
+ "state": {
+  "hero": {
+   "prop": "none",
+   "glow": "cyan",
+   "status": "normal",
+   "note": "Ready to run"
+  },
+  "knight": {
+   "prop": "sword",
+   "glow": "red",
+   "status": "normal",
+   "note": "Guarding the gear"
+  },
+  "ghost": {
+   "prop": "none",
+   "glow": "blue",
+   "status": "normal",
+   "note": "Showing hidden door"
+  },
+  "rogue": {
+   "prop": "none",
+   "glow": "purple",
+   "status": "normal",
+   "note": "Hidden below"
+  }
+ }
 }
