@@ -3,7 +3,7 @@
  "title": "The Clock is Running Backwards",
  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen.",
  "total_parts": 4,
- "done_parts": 2,
+ "done_parts": 3,
  "hud_label": "TIME LEFT",
  "hud_value": "05:00",
  "cast": [
@@ -52,6 +52,15 @@
    "hud_value": "",
    "date": "2026-12-07",
    "video_id": "_Movkq3TSSc"
+  },
+  {
+   "n": 3,
+   "recap": "You entered the control room, saw the town is code, and learned you are the only real player left alive.",
+   "choice_a": "Break the screen",
+   "choice_b": "Restart the loop",
+   "hud_value": "",
+   "date": "2026-12-08",
+   "video_id": "NF1-Cg9mf-I"
   }
  ],
  "seed": "genre:time-glitch",
@@ -61,26 +70,26 @@
   "hero": {
    "prop": "none",
    "glow": "cyan",
-   "status": "normal",
-   "note": "Ready to run"
+   "status": "powered",
+   "note": "Glowing with power"
   },
   "knight": {
    "prop": "sword",
    "glow": "red",
    "status": "normal",
-   "note": "Guarding the gear"
+   "note": "Frozen code guard"
   },
   "ghost": {
    "prop": "none",
    "glow": "blue",
    "status": "normal",
-   "note": "Showing hidden door"
+   "note": "Guiding the hero"
   },
   "rogue": {
    "prop": "none",
    "glow": "purple",
    "status": "normal",
-   "note": "Hidden below"
+   "note": "Hacking the system"
   }
  }
 }

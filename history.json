@@ -275,5 +275,18 @@
   "video_id": "_Movkq3TSSc",
   "slot": 16,
   "publish_at": "2026-12-07T16:59:09Z"
+ },
+ {
+  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen. - part 3",
+  "title": "The Town Is Just A Giant Code (Part 3/4)",
+  "seed": "genre:time-glitch",
+  "series": "2026-12-06-the-clock-is-running-backwards",
+  "part": 3,
+  "genre": "time-glitch",
+  "hud": "TIME LEFT",
+  "date": "2026-12-08",
+  "video_id": "NF1-Cg9mf-I",
+  "slot": 20,
+  "publish_at": "2026-12-08T20:08:59Z"
  }
 ]
