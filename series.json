@@ -3,7 +3,7 @@
  "title": "The Clock is Running Backwards",
  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen.",
  "total_parts": 4,
- "done_parts": 3,
+ "done_parts": 4,
  "hud_label": "TIME LEFT",
  "hud_value": "05:00",
  "cast": [
@@ -61,6 +61,15 @@
    "hud_value": "",
    "date": "2026-12-08",
    "video_id": "NF1-Cg9mf-I"
+  },
+  {
+   "n": 4,
+   "recap": "You broke the screen, discovered you were the tutorial guide all along, and stepped into the real game.",
+   "choice_a": "",
+   "choice_b": "",
+   "hud_value": "",
+   "date": "2026-12-10",
+   "video_id": "1qtrqjzEwMk"
   }
  ],
  "seed": "genre:time-glitch",
@@ -71,25 +80,25 @@
    "prop": "none",
    "glow": "cyan",
    "status": "powered",
-   "note": "Glowing with power"
+   "note": "Tutorial guide stepping into the real game"
   },
   "knight": {
    "prop": "sword",
-   "glow": "red",
+   "glow": "cyan",
    "status": "normal",
-   "note": "Frozen code guard"
+   "note": "Code guard waving goodbye"
   },
   "ghost": {
    "prop": "none",
-   "glow": "blue",
+   "glow": "cyan",
    "status": "normal",
-   "note": "Guiding the hero"
+   "note": "Spirit guide finding peace"
   },
   "rogue": {
    "prop": "none",
-   "glow": "purple",
+   "glow": "cyan",
    "status": "normal",
-   "note": "Hacking the system"
+   "note": "A friendly program in the finished loop"
   }
  }
 }

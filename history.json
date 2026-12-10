@@ -288,5 +288,18 @@
   "video_id": "NF1-Cg9mf-I",
   "slot": 20,
   "publish_at": "2026-12-08T20:08:59Z"
+ },
+ {
+  "topic": "You spawn in a town where the day repeats every five minutes, but you find a mysterious clock that lets you jump forward while everyone else is frozen. - part 4",
+  "title": "The Truth Behind the Time Loop (Part 4/4)",
+  "seed": "genre:time-glitch",
+  "series": "2026-12-06-the-clock-is-running-backwards",
+  "part": 4,
+  "genre": "time-glitch",
+  "hud": "TIME LEFT",
+  "date": "2026-12-10",
+  "video_id": "1qtrqjzEwMk",
+  "slot": 18,
+  "publish_at": "2026-12-10T18:46:31Z"
  }
 ]
