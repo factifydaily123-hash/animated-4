@@ -3,12 +3,12 @@
 Har run: Gemini ek **bilkul nayi parable-story** likhta hai ("The Difference Between Rich And Poor" jaisi: chhoti si allegory-duniya
 jahan 2-4 gol-sar characters kisi money/society/psychology ke idea ko events se samjhate hain) -> narrator voice (Kokoro, free) ->
 har location ka khaali **3D-diorama background** (Pollinations, free) -> **animated characters** code se (`rick.py`: chalna, ishare,
-expressions, lipsync) -> camera moves + word-by-word captions -> YouTube Short.
+expressions, lipsync) -> camera moves + word-by-word captions -> Instagram Reel.
 
 Characters code se draw hote hain, isliye har scene mein bilkul **same** dikhte hain (AI images mein ye nahi hota).
 
 Files: `story_gen.py` (story + cast + locations) | `voice.py` (awaaz + word timing + mouth data) | `bgimg.py` (backgrounds + fallback) |
-`rick.py` (character engine) | `render_story.py` (actors, camera, captions, mix) | `music.py` (music + sfx) | `main.py` (upload).
+`rick.py` (character engine) | `render_story.py` (actors, camera, captions, mix) | `music.py` (music + sfx) | `main.py` (Instagram post).
 
 Offline test (bina internet / bina API key):
 `ALLOW_FALLBACK=1 python story_gen.py && BG_OFFLINE=1 VOICE_ENGINE=fake python render_story.py`
@@ -41,20 +41,18 @@ Tweak:
 - **Transitions**: `render_story.py` -> `TRANS` (flash / punch-zoom / dip / cut). Pehle frame par flash nahi.
 - **Topic ke hisab se place**: `story_gen.py` -> `PLACE_KEYS` / `places_for()`.
 - **Fact check**: `fact_check()` dusri Gemini call; galat fact par story dobara banti hai. `FACT_CHECK=0` se band.
-- **Quality gate** (`main.py`): upload se pehle lambai, 9:16, awaaz, freeze check. Fail par skip; `GATE_FAIL_ACTION=private` se private upload.
-- **Analytics feedback**: upload ke baad `video_id` history.json mein; agli run views update karti hai aur `story_gen` best category/titles ki taraf jhukta hai (kam se kam 6 videos ke views chahiye). Iske liye YouTube token mein `youtube.readonly` scope chahiye; na ho to chupchap skip.
+- **Quality gate** (`main.py`): post se pehle lambai, 9:16, awaaz, freeze check. Fail par post nahi hoti.
 
 ## v9: suspense-story style (HUD board + narrator) + fixed run time, random post slot
 - **Style**: `STORY_STYLE=suspense` (default, workflow `env`). Narrator second-person mein bolta hai ("You come home..."), characters khamosh actors hain (muh nahi hilta), screen par upar-left **HUD board** (`HIGHEST BID $500,000`) aur baad mein **countdown** (`MIDNIGHT IN 05:58:43`) - `render_story.py` -> `hud_board()` / `hud_timer()`. Purana explainer: `STORY_STYLE=parable`.
 - **Story**: `story_gen.py` -> `SCENARIOS` (premise list; 40% baar Gemini khud naya premise sochta hai), `RULES_SUSPENSE`, `SUSPENSE_PLACES`. Scene fields: `narration`, `hud_label`, `hud_value`, `hud_timer`, `hud_timer_label`.
 - **Look**: naye presets `suburb_street`, `front_porch`, `street_crowd` (sunset suburb: ghar, ped, mailbox, police car, limo, van - `toon/props.py` mein `house`, `police_car`, `limo`, `van`); naye characters `jake` (hero, green beanie), `cole` (suit), `sheriff`, `lena`, `walt` (`toon/characters.py`; `hat_col` se topi ka rang).
-- **Run vs post time**: workflow roz **fixed 09:17 UTC** par chalta hai (backup 11:47 UTC - aaj ki video ho chuki ho to skip). Post ka waqt alag hai: `main.py` upload ke saath YouTube scheduled publish lagata hai - `POST_SLOTS_UTC` (default `16,18,20,22,0`, 3-6 ghante) mein se **roz ek random slot** (kal wala nahi), aur us ghante ke andar **minute + second random**. Manual run: `publish_now` band = isi tarah slot par; on = foran public.
-- Note: YouTube scheduled publish aksar minute tak hi sahi rakhta hai (seconds round ho sakte hain).
+- **Post time**: Reel usi waqt live hoti hai jab workflow chalta hai (waqt `daily.yml` ke cron se badlo).
 - Offline test: `ALLOW_FALLBACK=1 python story_gen.py && BG_OFFLINE=1 VOICE_ENGINE=fake python render_story.py`
 
 ## v10: multi-part series (roz ek part) + phone screens
 - **Series**: `SERIES_MODE=1` (workflow `env`). Pehli run Gemini se poori series ka plan banata hai (`story_gen.py` -> `make_bible()`: title, 3-5 parts, har part ka beat, fixed cast, ek HUD label). Phir **roz ek part**: Part 1 hook + cliffhanger, beech ke parts `Last time,...` recap se shuru, aakhri part sab raaz kholta hai. Series khatam hote hi agli run khud **nayi series** shuru karti hai.
-- **Continuity**: cast har part mein wohi (`enforce_cast`), HUD label wohi aur value pichle part se aage, recap + choices `series.json` mein. Pichla part upload ho chuka ho to agle part ki description mein uska link.
+- **Continuity**: cast har part mein wohi (`enforce_cast`), HUD label wohi aur value pichle part se aage, recap + choices `series.json` mein.
 - **Har part ke end par**: end card `COMMENT A OR B / A - ... / B - ... / PART 3 TOMORROW`; aakhri part par `THE END / NEW STORY TOMORROW`. Title mein `(Part 2/4)`, upar-right `PART 2 OF 4` badge.
 - **Phone screens** (reference video jaise): scene field `phone_kind` = stat (followers) / list (comments) / call / search / text (messages) + `phone_a`, `phone_b`, `phone_items` -> `render_story.py` -> `phone_sprite()`. Peeche ka scene dhundhla, phone neeche se pop-in.
 - **State**: `series.json` sirf upload kamyab hone par commit hota hai, isliye render/upload fail ho to wohi part dobara banta hai (part number aage nahi badhta).
@@ -106,3 +104,8 @@ Tweak:
 - **Continuity**: `series.json` mein ab `theme` (signature glow, colour grade, motif) aur `state` (har character ki cheez / glow / status) hai. Gemini har part ke end par `end_state` deta hai, agla part usi se shuru hota hai (`apply_state`). Purani chalti series (bina theme/state) genre se default theme leti hai.
 - **Credits**: koi EXTRA Gemini call nahi - wohi bible call (+ theme) aur wohi part call (+ mood/cam/status/end_state fields). Render ke liye `CINEMA_LEVEL` (3/2/1).
 - Offline test: `STORY_STYLE=roblox ALLOW_FALLBACK=1 python story_gen.py && STORY_STYLE=roblox BG_OFFLINE=1 VOICE_ENGINE=fake python render_story.py` (baad mein `series_test.json` delete).
+
+## Instagram Reels
+- Secrets: `IG_ACCESS_TOKEN` (zaroori), `IG_USER_ID` (optional). Account Business ya Creator hona chahiye.
+- `daily.yml` mein `python main.py` wale step ke `env`: `IG_ACCESS_TOKEN`, `IG_USER_ID`, `GITHUB_TOKEN`.
+- `EAA...` token: seedha upload. `IGAA...` token: repo public + `permissions: contents: write` chahiye.
