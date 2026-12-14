@@ -16,7 +16,11 @@ GITHUB = "https://api.github.com"
 
 
 def token():
-    return (os.environ.get("IG_ACCESS_TOKEN") or os.environ.get("INSTAGRAM_ACCESS_TOKEN") or "").strip()
+    t = (os.environ.get("IG_ACCESS_TOKEN") or os.environ.get("INSTAGRAM_ACCESS_TOKEN") or "").strip()
+    t = t.strip("\"'").strip()                 # secret mein quotes copy ho gaye ho to hata do
+    if t.lower().startswith("bearer "):
+        t = t[7:].strip()
+    return "".join(t.split())                   # beech mein newline / space ho to bhi hata do
 
 
 def check(r):
@@ -170,6 +174,7 @@ def post_reel(path, text):
     tok = token()
     direct = not tok.startswith("IG")          # EAA... = Facebook Login
     host = f"https://graph.{'facebook' if direct else 'instagram'}.com/{API}"
+    print(f"[instagram] token shuru: {tok[:4]}... (len {len(tok)}) -> host graph.{'facebook' if direct else 'instagram'}.com")
     headers = {"Authorization": f"Bearer {tok}"}
     uid = user_id(host, headers)
     data = {"media_type": "REELS", "caption": caption(text), "share_to_feed": "true"}
