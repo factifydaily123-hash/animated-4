@@ -88,6 +88,45 @@ def user_id(host, headers):
         r = requests.get(f"{host}/me", params=fields, headers=headers, timeout=30)
         if r.ok:
             collect([r.json()])
+    # 4) Token ke granular scopes: Page Business Portfolio mein ho to /me/accounts khali aata hai,
+    #    magar token ke target_ids mein Page ID / Instagram ID maujood hoti hai.
+    if not found:
+        try:
+            dbg = check(requests.get(f"{host}/debug_token", params={"input_token": token()}, headers=headers, timeout=30)).get("data", {})
+            for gs in dbg.get("granular_scopes", []) or []:
+                for tid in gs.get("target_ids", []) or []:
+                    tid = str(tid)
+                    if gs.get("scope") in ("instagram_basic", "instagram_content_publish", "instagram_manage_insights") and tid not in found:
+                        found.append(tid)          # seedha Instagram account ki ID
+                    elif gs.get("scope") in ("pages_show_list", "pages_read_engagement", "pages_manage_posts"):
+                        try:
+                            collect([check(requests.get(f"{host}/{tid}", params=fields, headers=headers, timeout=30))])
+                        except Exception as e:
+                            why.append(f"page {tid}: {e}")
+            if not found:
+                why.append("token ke granular_scopes mein koi Page/Instagram ID nahi")
+        except Exception as e:
+            why.append(f"debug_token: {e}")
+    # 5) Business Portfolio: /me/businesses -> owned/client pages + instagram accounts
+    if not found:
+        try:
+            for b in check(requests.get(f"{host}/me/businesses", headers=headers, timeout=30)).get("data", []):
+                for edge in ("owned_instagram_accounts", "instagram_business_accounts"):
+                    try:
+                        for ig in check(requests.get(f"{host}/{b['id']}/{edge}", headers=headers, timeout=30)).get("data", []):
+                            if ig.get("id") and ig["id"] not in found:
+                                found.append(ig["id"])
+                    except Exception:
+                        pass
+                for edge in ("owned_pages", "client_pages"):
+                    try:
+                        collect(check(requests.get(f"{host}/{b['id']}/{edge}", params=fields, headers=headers, timeout=30)).get("data", []))
+                    except Exception:
+                        pass
+            if not found:
+                why.append("/me/businesses se bhi account nahi mila")
+        except Exception as e:
+            why.append(f"/me/businesses: {e}")
     if len(found) == 1:
         return found[0]
     if not found:
