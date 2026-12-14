@@ -52,15 +52,49 @@ def user_id(host, headers):
         return uid
     if "instagram.com" in host:
         return str(check(requests.get(f"{host}/me", params={"fields": "user_id"}, headers=headers, timeout=30))["user_id"])
-    # Facebook Login: user token -> pages ki list; page token -> khud page
-    r = requests.get(f"{host}/me/accounts", params={"fields": "instagram_business_account"}, headers=headers, timeout=30)
-    pages = r.json().get("data", []) if r.ok else []
-    if not pages:
-        pages = [check(requests.get(f"{host}/me", params={"fields": "instagram_business_account"}, headers=headers, timeout=30))]
-    ids = [p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account")]
-    if len(ids) != 1:
-        raise RuntimeError(f"{len(ids)} Instagram accounts mile - IG_USER_ID secret mein sahi ID daalo")
-    return ids[0]
+    # Facebook Login (EAA token). Teen tareeke, jo pehle kaam kare:
+    fields = {"fields": "instagram_business_account"}
+    found, why = [], []
+
+    def collect(pages):
+        for p in pages:
+            ig = p.get("instagram_business_account")
+            if ig and ig.get("id") and ig["id"] not in found:
+                found.append(ig["id"])
+
+    # 1) FB_PAGE_ID secret (optional): seedha us Page se
+    page_id = (os.environ.get("FB_PAGE_ID") or "").strip()
+    if page_id:
+        try:
+            collect([check(requests.get(f"{host}/{page_id}", params=fields, headers=headers, timeout=30))])
+        except Exception as e:
+            why.append(f"FB_PAGE_ID: {e}")
+    # 2) User token: /me/accounts (Pages ki list)
+    if not found:
+        r = requests.get(f"{host}/me/accounts", params=fields, headers=headers, timeout=30)
+        try:
+            body = r.json()
+        except ValueError:
+            body = {}
+        if r.ok:
+            pages = body.get("data", [])
+            collect(pages)
+            if not pages:
+                why.append("/me/accounts khali hai (token mein pages_show_list / Page access nahi, ya Page Business Portfolio mein hai)")
+        else:
+            why.append(f"/me/accounts: {str((body.get('error') or {}).get('message') or r.text)[:200]}")
+    # 3) Page token: /me khud Page hota hai (user token par ye field nahi hota, isliye sirf try)
+    if not found:
+        r = requests.get(f"{host}/me", params=fields, headers=headers, timeout=30)
+        if r.ok:
+            collect([r.json()])
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise RuntimeError("Instagram account nahi mila. " + " | ".join(why) +
+                           " -> FIX: GitHub secret IG_USER_ID mein Instagram account ki numeric ID daalo "
+                           "(ya FB_PAGE_ID mein Facebook Page ID)")
+    raise RuntimeError(f"{len(found)} Instagram accounts mile ({', '.join(found)}) - IG_USER_ID secret mein sahi ID daalo")
 
 
 def public_url(path):
