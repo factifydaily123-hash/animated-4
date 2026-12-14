@@ -1,0 +1,143 @@
+name: Daily Roblox Series Reel
+
+on:
+  schedule:
+    - cron: "7 * * * *"          # har ghante sasta check; asli kaam sirf aaj ke random ghante mein (neeche "gate" step)
+  workflow_dispatch:
+    inputs:
+      test_run:
+        description: "Test run: video banao lekin Instagram par post mat karo (history/series aage nahi badhti)"
+        type: boolean
+        default: false
+
+# Do run ek saath na chalein (warna ek hi part do baar ban sakta hai)
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: write                # history.json / series.json commit + IGAA token ke liye temporary release
+
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ---- Roz ek video, random ghante mein ------------------------------------------------
+      # Har din ka random ghanta (0-19 UTC) date se tay hota hai. Us ghante se agle 2 ghante tak
+      # (retry window) chalta hai. Aaj ki video ho chuki ho to skip. Manual run hamesha chalta hai.
+      - name: Gate (aaj chalna hai ya nahi)
+        id: gate
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, os
+          now = datetime.datetime.utcnow()
+          today = now.strftime("%Y-%m-%d")
+          pick = int(hashlib.sha256(today.encode()).hexdigest(), 16) % 20      # aaj ka random ghanta (UTC)
+          manual = os.environ.get("EVENT") == "workflow_dispatch"
+          try:
+              last = json.load(open("history.json", encoding="utf-8"))[-1].get("date", "")
+          except Exception:
+              last = ""
+          done = (last == today)
+          if manual:
+              run, why = True, "manual run"
+          elif done:
+              run, why = False, f"aaj ({today}) ki video ho chuki hai"
+          elif not (pick <= now.hour <= pick + 2):
+              run, why = False, f"abhi {now.hour}:00 UTC, aaj ka slot {pick}:00-{pick + 2}:59 UTC"
+          else:
+              run, why = True, f"slot {pick}:00 UTC, abhi {now.hour}:00"
+          print(("RUN: " if run else "SKIP: ") + why)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"run={'true' if run else 'false'}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"**Gate:** {'RUN' if run else 'SKIP'} - {why}\n")
+          PY
+        env:
+          EVENT: ${{ github.event_name }}
+
+      - name: Setup Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: System packages (ffmpeg, espeak-ng, libsndfile)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1
+
+      - name: Python packages
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu    # Kokoro (backup awaaz) ke liye, CPU wheel
+          pip install -r requirements.txt
+
+      # ---- Story (Gemini) -> awaaz -> render -----------------------------------------------
+      - name: Story, voice, render
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORY_STYLE: roblox          # pov | roblox  (pov = purana flat-2D look)
+          SERIES_MODE: "1"             # roz ek part, series khatam hone par nayi series
+          SERIES_MIN: "4"
+          SERIES_MAX: "5"
+          VOICE_ORDER: "edge,kokoro"   # pehle edge-tts, fail ho to Kokoro
+          EDGE_VOICE: en-US-AndrewNeural
+          KOKORO_VOICE: am_michael
+          MUSIC_MODE: synth            # download = Kevin MacLeod track (credit khud lag jata hai)
+          CINEMA_LEVEL: "3"            # 3 sab kuch | 2 tez | 1 sabse tez
+        run: |
+          set -e
+          python story_gen.py                      # script.json + series.json/history.json (commit baad mein, sirf upload kamyab hone par)
+          for i in 1 2; do
+            if python render_story.py; then break; fi
+            echo "render attempt $i fail"
+            [ "$i" = 2 ] && exit 1
+            sleep 5
+          done
+
+      # ---- Instagram Reel ------------------------------------------------------------------
+      - name: Upload to Instagram
+        if: steps.gate.outputs.run == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}                 # optional secret
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPLOAD_PRIVACY: ${{ inputs.test_run && 'private' || 'public' }}
+        run: python main.py
+
+      # State sirf tab commit hoti hai jab upload kamyab ho (upar ka step fail to yahan tak nahi aata)
+      - name: Save topic history + series state
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json series.json
+          if git diff --cached --quiet; then
+            echo "koi state change nahi"
+          else
+            git commit -m "state: $(date -u +%F) part uploaded"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
+
+      - name: Save video (debug)
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: |
+            output.mp4
+            script.json
+          if-no-files-found: ignore
+          retention-days: 3
