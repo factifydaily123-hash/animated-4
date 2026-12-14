@@ -46,17 +46,6 @@ def add_part(s, info):
     save(s)
 
 
-def set_video_id(vid):
-    """Upload ke baad aakhri part ki YouTube id likho (agle part ki description mein pichle part ka link jata hai)."""
-    s = load()
-    if s and s.get("parts"):
-        s["parts"][-1]["video_id"] = vid
-        save(s)
-
-
 def prev_url(s):
-    """Pichle part ka Shorts link (agar upload ho chuka ho)."""
-    for p in reversed(s.get("parts") or []):
-        if p.get("video_id"):
-            return f"https://youtube.com/shorts/{p['video_id']}"
+    """Instagram caption mein link click nahi hota, is liye pichle part ka link nahi lagate."""
     return ""
