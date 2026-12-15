@@ -31,7 +31,7 @@ GLOW = {"gold": (255, 200, 70), "purple": (176, 90, 255), "red": (255, 70, 70), 
         "cyan": (70, 230, 255), "white": (255, 255, 255), "pink": (255, 120, 200)}
 SKINS = {"yellow": (247, 205, 60), "tan": (226, 170, 120), "pale": (240, 205, 180), "brown": (160, 108, 76), "grey": (170, 176, 188), "green": (120, 190, 110)}
 WHO = {   # shirt, pants, skin, hair, hair style, hat, extra
-    "hero": dict(shirt=(238, 120, 176), pants=(238, 120, 176), skin="pale", hair=(120, 74, 46), style="long", hat=None, cape=None, skirt=True, stars=True),   # NORA
+    "hero": dict(shirt=(60, 120, 230), pants=(52, 56, 70), skin="tan", hair=(96, 62, 40), style="block", hat=None, cape=None),   # LEO
     "noob": dict(shirt=(50, 130, 230), pants=(90, 170, 70), skin="yellow", hair=None, style="none", hat=None, cape=None),
     "knight": dict(shirt=(150, 160, 175), pants=(100, 108, 122), skin="tan", hair=None, style="none", hat="helmet", cape=(150, 30, 40)),
     "mage": dict(shirt=(110, 60, 170), pants=(70, 40, 110), skin="pale", hair=(230, 230, 236), style="long", hat="wizard", cape=None),
