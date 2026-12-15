@@ -190,6 +190,8 @@ def over(img, spr, x0, y0):
 # ============================================================================================ map ki roshniyan / fog / rays / grade
 # (x, y, radius W ka hissa, rang, flicker, gain) - bg-space (camera parallax ke saath hilti hain)
 LIGHTS = {
+    "square": [(0.3, 0.08, 0.5, (255, 244, 210), 0.0, 0.45), (0.8, 0.5, 0.3, (255, 210, 150), 0.1, 0.25)],
+    "street": [(0.3, 0.08, 0.5, (255, 244, 210), 0.0, 0.45)],
     "town": [(0.26, 0.12, 0.40, (170, 190, 255), 0.0, 0.55), (0.58, 0.36, 0.34, (176, 90, 255), 0.35, 0.70), (0.2, 0.40, 0.16, (255, 190, 90), 0.30, 0.35), (0.86, 0.41, 0.16, (255, 190, 90), 0.30, 0.35)],
     "arena": [(0.5, 0.50, 0.70, (255, 170, 90), 0.05, 0.50), (0.5, 0.78, 0.45, (255, 150, 60), 0.15, 0.30)],
     "forest": [(0.72, 0.47, 0.55, (255, 190, 110), 0.05, 0.55), (0.3, 0.7, 0.30, (140, 255, 140), 0.1, 0.12)],
@@ -205,7 +207,7 @@ RAYS = {"town": ((0.26, 0.12), (170, 190, 255)), "castle": ((0.8, 0.10), (170, 1
         "cave": ((0.5, -0.05), (120, 230, 255)), "sky": ((0.8, 0.05), (255, 245, 210)), "arena": ((0.5, -0.05), (255, 200, 130)), "dungeon": ((0.85, 0.2), (255, 170, 90))}
 PARTS = {"town": ("firefly", (255, 230, 140)), "forest": ("firefly", (255, 235, 150)), "castle": ("dust", (255, 210, 150)), "cave": ("spore", (120, 230, 255)),
          "lava": ("ember", (255, 140, 50)), "sky": ("sparkle", (255, 255, 230)), "dungeon": ("dust", (255, 200, 140)), "arena": ("dust", (255, 220, 170))}
-GRADE_BG = {"town": "cool", "arena": "warm", "forest": "warm", "castle": "cool", "cave": "neon", "lava": "ember", "sky": "warm", "dungeon": "cool"}
+GRADE_BG = {"town": "cool", "arena": "warm", "forest": "warm", "castle": "cool", "cave": "neon", "lava": "ember", "sky": "warm", "dungeon": "cool", "square": "warm", "street": "warm"}
 GRADES = {   # lift RGB (0-255), gain RGB, gamma
     "neutral": ((0, 0, 0), (1, 1, 1), 1.0), "cool": ((-2, 2, 10), (0.95, 1.0, 1.08), 1.0), "warm": ((6, 2, -4), (1.08, 1.0, 0.92), 1.0),
     "neon": ((6, -2, 10), (1.06, 0.96, 1.10), 0.97), "ember": ((8, 0, -6), (1.10, 0.95, 0.85), 1.02), "toxic": ((-4, 6, -2), (0.95, 1.08, 0.95), 1.0),
@@ -627,7 +629,7 @@ def _render(frame_idx, fps, scene, talk_lookup, t_offset):
     n = min(len(chars), 4)
     xs = RB.DEFAULT_X.get(n, [0.0])
     hfrac = RB.SHOT.get(shot, 0.40) * (0.85 if n >= 3 else 1.0)
-    order = sorted(range(n), key=lambda i: float(chars[i].get("z", 0.5)))
+    order = sorted(range(n), key=RB._z_key(chars))
     lay = {}
     for i in range(n):
         c = chars[i]
@@ -635,6 +637,7 @@ def _render(frame_idx, fps, scene, talk_lookup, t_offset):
         x = float(c.get("x", xs[i] if i < len(xs) else 0.0))
         hh = H * hfrac * (0.78 + 0.34 * zc)
         fy = H * (0.585 + 0.10 * zc) if shot != "close" else H * 0.80
+        hh, fy = RB.host_fit(c, hh, fy, shot)
         cx = W * (0.5 + x * 0.36)
         act = c.get("action") if c.get("action") in RB.ACTIONS else "idle"
         if act in ("walk", "run") and c.get("move"):
@@ -663,6 +666,7 @@ def _render(frame_idx, fps, scene, talk_lookup, t_offset):
         _particles(base, kind, pcol, t, cam, 5 + sum(map(ord, bg)) % 13, n=26 if LEVEL >= 3 else 14)
     if fx == "lightning":
         RB._lightning(base, t, 3)
+    RB.draw_crowd(base, scene.get("crowd"), bg, t, shot, lambda x, y: _pt(x, y, cam, 0.9, 0.7))      # peeche ki NPC bheed
     # ---- 5. characters
     tops = {}
     for i in order:
