@@ -3,7 +3,7 @@
  "title": "The Strange Smile Of Your Best Friend",
  "topic": "Your best friend finds a glowing golden amulet in the town square and immediately stops speaking, only communicating through eerie blocky gestures and late-nigh",
  "total_parts": 4,
- "done_parts": 1,
+ "done_parts": 2,
  "hud_label": "AMULET GLOW",
  "hud_value": "10%",
  "cast": [
@@ -43,11 +43,12 @@
   "hero": {
    "prop": "none",
    "glow": "gold",
-   "status": "normal"
+   "status": "normal",
+   "note": "Scared and hiding near the tower"
   },
   "noob": {
    "prop": "none",
-   "glow": "red",
+   "glow": "purple",
    "status": "cursed",
    "note": "Holding glowing amulet"
   },
@@ -68,6 +69,14 @@
    "recap": "Your best friend found a strange golden amulet in the town square and his name tag turned red.",
    "choice_a": "Follow him",
    "choice_b": "Tell the knight",
+   "hud_value": "",
+   "date": "2026-12-15"
+  },
+  {
+   "n": 2,
+   "recap": "I followed my best friend to the dark forest where he built a strange tower and a second voice spoke from his mouth.",
+   "choice_a": "Climb the dark tower",
+   "choice_b": "Run back to town",
    "hud_value": "",
    "date": "2026-12-15"
   }
