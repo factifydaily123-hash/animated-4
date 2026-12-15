@@ -10,9 +10,9 @@ from toon import roblox as RB
 
 LEAD = "hero"                                                    # 'you' - har series mein hamesha pehla
 POV_ROLES = {
-    "hero": "NORA (11, long brown hair, pink dress with yellow stars) - the narrator, she tells the story in the FIRST person ('I'); brave, curious, always notices what is wrong",
-    "kip": "KIP, Nora's little brother (red hair, red-and-white striped sweater) - wants to be a star on the stage and ignores the danger",
-    "ivy": "IVY, Nora's best friend (teal jacket, hair bun) - already vanished before the story starts; she appears as a memory or a clue",
+    "hero": "LEO (11, short brown hair, blue shirt) - the narrator, he tells the story in the FIRST person ('I'); brave, curious, always notices what is wrong",
+    "kip": "KIP, Leo's little brother (red hair, red-and-white striped sweater) - wants to be a star on the stage and ignores the danger",
+    "ivy": "IVY, Leo's best friend (teal jacket, hair bun) - already vanished before the story starts; she appears as a memory or a clue",
     "host": "THE HOST, a GIANT smiling man in a red coat and tall top hat, grey skin, yellow eyes, huge grin - stands behind the wooden stage and claps ONCE for the best act; the winners are never seen again",
     "guard": "MR. BELL, the town guard in a green uniform - calm, says 'it is just a show', hides something",
     "kid": "MILO, a cheerful kid in an orange shirt and red beanie - tells everyone the rules and wants to win",
@@ -39,15 +39,15 @@ MAX_SEC = float(__import__("os").environ.get("POV_MAX_SEC", "56"))
 MIN_SEC = float(__import__("os").environ.get("POV_MIN_SEC", "38"))
 
 GENRES = {   # har nayi series Saturday Show ke andar ALAG mystery se; pichle 5 genres dobara nahi aate. Sab PG.
-    "the-one-clap": "the host claps for a winner who did not even perform; Nora learns the clap is not for the best act",
-    "star-shelf": "a new wooden star doll appears on the shelf and looks exactly like someone Nora knows; at night it whispers",
+    "the-one-clap": "the host claps for a winner who did not even perform; Leo learns the clap is not for the best act",
+    "star-shelf": "a new wooden star doll appears on the shelf and looks exactly like someone Leo knows; at night it whispers",
     "empty-seat": "one seat in the square is always empty, and every Saturday someone new is told not to sit there",
-    "the-rule-sign": "a new sign appears in the square with Saturday rules; one rule is a lie and Nora must find which",
+    "the-rule-sign": "a new sign appears in the square with Saturday rules; one rule is a lie and Leo must find which",
     "backstage-door": "a small door behind the stage that was never there before, and Kip has the key",
-    "ivy-clue": "Nora finds clues her friend Ivy left in the town, but only Nora can see them",
+    "ivy-clue": "Leo finds clues his friend Ivy left in the town, but only Leo can see them",
     "silent-crowd": "the whole crowd stops clapping at the same time and stares at the one person who did not clap",
     "last-act": "the host announces a LAST act that everyone must join, and the prize is not what it seems",
-    "wrong-saturday": "it is Saturday again, but only Nora remembers that yesterday was Saturday too",
+    "wrong-saturday": "it is Saturday again, but only Leo remembers that yesterday was Saturday too",
 }
 PREMISES = [   # sirf style ke liye (copy nahi)
     "Every Saturday the giant claps once, and one person is never seen again",
@@ -61,7 +61,7 @@ PREMISES = [   # sirf style ke liye (copy nahi)
 SIMPLE_WORDS = """
 LANGUAGE (very important, the audience is 8-16 year olds and many are not native English speakers):
  - Use ONLY easy everyday words a 10-year-old knows. Short words win: 'hide' not 'conceal', 'strong' not 'powerful', 'drink' not 'absorb', 'old' not 'ancient', 'show' not 'reveal', 'gone' not 'vanished', 'wake up' not 'awaken'.
- - Sentences of 3-9 words. One idea per sentence. First person ('I'), Nora tells it. No fancy or rare words, no long words (max 3 syllables), no idioms, no metaphors.
+ - Sentences of 3-9 words. One idea per sentence. First person ('I'), Leo tells it. No fancy or rare words, no long words (max 3 syllables), no idioms, no metaphors.
  - Sound like a friend telling a scary story out loud: 'Knock. Knock. Knock.' 'Something is wrong.' 'Nobody moves.' 'Then you see it.'
  - Never explain the magic with big words. Show it: the stick glows, the floor shakes, the player is gone.
 """
@@ -73,19 +73,19 @@ HOOK (first scene, first 2 seconds): a COLD OPEN in the middle of the danger, ma
 STORY SHAPE of every part: hook -> something is wrong -> it gets worse -> a rule or clue is shown -> a twist at about 70% -> a NEW question on the last scene. Plant 1 small clue every part (a symbol, a rule, a name) that pays off in the final part. Characters must want something and be afraid of something. The danger must be a monster, a rule, a secret or a betrayal, never just 'a fight'.
 """
 
-BIBLE_RULES = """You plan a MINI-SERIES of animated Roblox-style creepy-mystery story Shorts told by NORA, an 11-year-old girl, in the FIRST person ("I live in a town where...", "Then the giant clapped once.").
+BIBLE_RULES = """You plan a MINI-SERIES of animated Roblox-style creepy-mystery story Shorts told by LEO, an 11-year-old boy, in the FIRST person ("I live in a town where...", "Then the giant clapped once.").
 One part is posted per day. The series has {lo} to {hi} parts, then a brand new series starts. Every part ends on a cliffhanger where the VIEWER must choose A or B; the LAST part pays off every mystery with a satisfying twist.
-Setting (fixed, do not change): the bright, colourful alpine town of the SATURDAY SHOW. A GIANT smiling host in a red coat and top hat stands behind a wooden stage and claps ONCE for the best act. The winners are never seen again: they become wooden star dolls on a high shelf beside his head. Nora (11, pink dress with yellow stars) lives with her little brother Kip above the town square; her best friend Ivy already vanished. Townspeople (NPCs) fill the square and always watch, cheer or panic with the story.
+Setting (fixed, do not change): the bright, colourful alpine town of the SATURDAY SHOW. A GIANT smiling host in a red coat and top hat stands behind a wooden stage and claps ONCE for the best act. The winners are never seen again: they become wooden star dolls on a high shelf beside his head. Leo (11, short brown hair, blue shirt) lives with his little brother Kip above the town square; his best friend Ivy already vanished. Townspeople (NPCs) fill the square and always watch, cheer or panic with the story.
 The visuals are blocky Roblox avatars in a colourful day town (square, street) plus other maps; the crowd of townspeople reacts in every scene. Invent a NEW mystery inside this setting (a new rule, a new twist, a new detail nobody explains). The fear comes from mystery and wrongness, never gore. Series theme: use grade 'warm' (bright day town) unless the twist is very dark. The cast ALWAYS includes 'host' and 'kip'. Keep it PG and kid-safe: no gore, no real people or brands.
 The topic must feel EXCITING and impossible to scroll past: a mystery, a secret power, a betrayal or a big fight where something is clearly off and only the next part can explain it.
-Return: theme (the VISUAL IDENTITY of the whole series: glow = one signature colour of the magic/danger from [gold, purple, red, blue, green, cyan, pink, white]; grade = colour mood [cool, warm, neon, ember, toxic]; motif = 1-4 words, e.g. 'clock gears'), title (series name, 3-7 words, curiosity gap), topic (ONE specific sentence logline, must be new), total_parts ({lo}..{hi}), hud_label (ONE short label for the series' running number, max 24 chars, e.g. 'SWORDS FOUND', 'LEVEL'), hud_start (its first value, max 14 chars), cast (3-5 exact names from the catalog, 'hero' FIRST, she is NORA the narrator), arc (exactly total_parts items: beat = what happens in that part in 1-2 sentences, stakes higher than the part before, no repeats; choice_a / choice_b = the two things Nora could do at the end of that part, max 4 words each; for the last part both = 'THE END').
+Return: theme (the VISUAL IDENTITY of the whole series: glow = one signature colour of the magic/danger from [gold, purple, red, blue, green, cyan, pink, white]; grade = colour mood [cool, warm, neon, ember, toxic]; motif = 1-4 words, e.g. 'clock gears'), title (series name, 3-7 words, curiosity gap), topic (ONE specific sentence logline, must be new), total_parts ({lo}..{hi}), hud_label (ONE short label for the series' running number, max 24 chars, e.g. 'SWORDS FOUND', 'LEVEL'), hud_start (its first value, max 14 chars), cast (3-5 exact names from the catalog, 'hero' FIRST, he is LEO the narrator), arc (exactly total_parts items: beat = what happens in that part in 1-2 sentences, stakes higher than the part before, no repeats; choice_a / choice_b = the two things Leo could do at the end of that part, max 4 words each; for the last part both = 'THE END').
 CAST catalog: {cast}.
 Write title, topic and every beat in EASY words (a 10-year-old must understand them). Series shape: Part 1 = odd situation + the first rule/clue + the first monster/danger; middle parts = the rule is broken, a friend is not who he seems, the danger gets closer; second-last part = the biggest shock (the 'wait, WHAT?' reveal); last part = the truth + a satisfying twist. Every part ends with a question the viewer needs answered tomorrow.
 """
 
 RULES = """You write ONE PART of a mini-series of vertical animated Roblox-style story Shorts, 42-56 seconds, narrated by one energetic voice.
 REFERENCE rhythm (do NOT copy words): "Every Saturday our whole town comes to the square. The giant host stands behind the stage. He claps once. Only once. The winner smiles. Then the winner is gone. My brother Kip wants to be next. Today I see a new star on the shelf. It wears my friend's shoes."
-VOICE: Nora tells it in the FIRST person ('I', 'my brother Kip'), one voice, scared-whisper but energetic. Very short punchy sentences (3-9 words), concrete details, a question or a reveal every 2-3 scenes, nothing explained away. Characters never speak aloud; their words sit inside the narration or in a short chat bubble (field 'say', max 3 words).
+VOICE: Leo tells it in the FIRST person ('I', 'my brother Kip'), one voice, scared-whisper but energetic. Very short punchy sentences (3-9 words), concrete details, a question or a reveal every 2-3 scenes, nothing explained away. Characters never speak aloud; their words sit inside the narration or in a short chat bubble (field 'say', max 3 words).
 {SIMPLE_AND_HOOK}
 Each scene is ONE picture with ONE narration sentence (max 14 words, ~1.2-3.5 s). 20-26 scenes in total, total narration 105-140 words.
 SCENE PICTURE (every scene):
@@ -97,7 +97,7 @@ SCENE PICTURE (every scene):
  - fx (optional): sparkle | shake | flash | boom | embers | lightning | snow. pop (optional rarity banner at the top, max 4 words, e.g. 'LEGENDARY SWORD FOUND'). title (optional big glowing word on screen, max 2 words, e.g. 'LEVEL UP'). tag (optional tiny label under the caption).
 CINEMA FIELDS (every scene): mood = calm | tense | shock | epic | sad (the feeling of THIS line: it drives colour, fog, vignette and camera). cam (optional, only for key beats) = push_in (slow, emotional) | crash_in (sudden shock) | punch_out (reveal) | pull_out (loss, loneliness) | orbit (something is wrong) | handheld (action, panic) | pan_left | pan_right | tilt_up (something huge) | tilt_down. chars may also have status = normal | hurt | cursed | powered (carry the status from the CHARACTER STATE below until the story changes it).
 EMOTIONAL BEAT MAP of a part: scenes 1-3 = hook (shock, crash_in/punch_out) -> 4-9 = something is wrong (tense, slow push_in) -> 10-16 = it gets worse (handheld/orbit, shock) -> about 70% = the twist (a quiet pull_out then a crash_in) -> last 2 scenes = the new question (tense, close shot, hero's face).
-Alternate shots and maps: never the same picture twice in a row, use at least 3 different bg values (square, street and one more), 'hero' is NORA, show her in at least a third of the scenes. Show the crowd of townspeople reacting in most scenes.
+Alternate shots and maps: never the same picture twice in a row, use at least 3 different bg values (square, street and one more), 'hero' is LEO, show him in at least a third of the scenes. Show the crowd of townspeople reacting in most scenes.
 SERIES RULES: use ONLY the given cast (same people every part, never a new face). Part 1: hook in the first 2 seconds with a complete odd situation, 'badge' = a short ALL-CAPS line for the top pill (e.g. 'DAY 1 · THE MAGIC SWORD'). Middle parts: scene 1 starts 'Last time,' and recaps in max 14 words, then a NEW twist at once, escalate harder, end on a NEW cliffhanger, do NOT solve the main mystery. Final part: recap, then pay off EVERY mystery with a satisfying twist, last scene = strong closing line, no cliffhanger.
 The last scene you write stops right at the choice moment (the app adds the 'WHAT DO YOU DO? A / B' card by itself; do not write 'Part 2' or 'comment').
 Also return: end_state (for EVERY cast member: who, prop, glow, status, note max 8 words = what he holds / how he looks at the END of this part), title (35-60 chars, curiosity gap, no part number), description (ONE hook sentence max 140 chars, no hashtags), tags (6-10), music_mood 'mysterious' or 'quirky', topic (specific, new), recap (ONE sentence max 25 words of what happened in THIS part), choice_a / choice_b (max 4 words each, empty for the final part), badge (only Part 1, else empty).
@@ -170,7 +170,7 @@ def bible_rules(lo, hi):
 def pname(n):
     """Cast naam -> catalog naam (galat naam par None)."""
     n = re.sub(r"[^a-z]", "", str(n or "").lower())
-    n = {"nora": "hero", "narrator": "hero", "me": "hero"}.get(n, n)
+    n = {"leo": "hero", "narrator": "hero", "me": "hero"}.get(n, n)
     return n if n in POV_WHO else next((k for k in POV_WHO if n and (k.startswith(n) or n.startswith(k))), None)
 
 
