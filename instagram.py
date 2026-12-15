@@ -96,7 +96,10 @@ def user_id(host, headers):
     #    magar token ke target_ids mein Page ID / Instagram ID maujood hoti hai.
     if not found:
         try:
-            dbg = check(requests.get(f"{host}/debug_token", params={"input_token": token()}, headers=headers, timeout=30)).get("data", {})
+            app_id = (os.environ.get("FB_APP_ID") or "").strip()
+            app_secret = (os.environ.get("FB_APP_SECRET") or "").strip()
+            dbg_headers = {"Authorization": f"Bearer {app_id}|{app_secret}"} if app_id and app_secret else headers
+            dbg = check(requests.get(f"{host}/debug_token", params={"input_token": token()}, headers=dbg_headers, timeout=30)).get("data", {})
             for gs in dbg.get("granular_scopes", []) or []:
                 for tid in gs.get("target_ids", []) or []:
                     tid = str(tid)
