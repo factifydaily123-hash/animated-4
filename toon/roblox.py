@@ -31,7 +31,7 @@ GLOW = {"gold": (255, 200, 70), "purple": (176, 90, 255), "red": (255, 70, 70), 
         "cyan": (70, 230, 255), "white": (255, 255, 255), "pink": (255, 120, 200)}
 SKINS = {"yellow": (247, 205, 60), "tan": (226, 170, 120), "pale": (240, 205, 180), "brown": (160, 108, 76), "grey": (170, 176, 188), "green": (120, 190, 110)}
 WHO = {   # shirt, pants, skin, hair, hair style, hat, extra
-    "hero": dict(shirt=(60, 120, 230), pants=(52, 56, 70), skin="yellow", hair=(96, 62, 40), style="block", hat=None, cape=None),
+    "hero": dict(shirt=(238, 120, 176), pants=(238, 120, 176), skin="pale", hair=(120, 74, 46), style="long", hat=None, cape=None, skirt=True, stars=True),   # NORA
     "noob": dict(shirt=(50, 130, 230), pants=(90, 170, 70), skin="yellow", hair=None, style="none", hat=None, cape=None),
     "knight": dict(shirt=(150, 160, 175), pants=(100, 108, 122), skin="tan", hair=None, style="none", hat="helmet", cape=(150, 30, 40)),
     "mage": dict(shirt=(110, 60, 170), pants=(70, 40, 110), skin="pale", hair=(230, 230, 236), style="long", hat="wizard", cape=None),
@@ -43,12 +43,25 @@ WHO = {   # shirt, pants, skin, hair, hair style, hat, extra
     "ghost": dict(shirt=(190, 210, 230), pants=(170, 190, 215), skin="grey", hair=None, style="none", hat=None, cape=None),
     "villain": dict(shirt=(60, 20, 70), pants=(26, 16, 34), skin="green", hair=None, style="none", hat="hood", cape=(60, 20, 70)),
     "kid": dict(shirt=(250, 170, 40), pants=(60, 140, 220), skin="tan", hair=(60, 40, 30), style="block", hat="beanie", cape=None),
+    "kip": dict(shirt=(200, 50, 60), pants=(60, 80, 140), skin="pale", hair=(220, 80, 40), style="block", hat=None, cape=None, stripes=(245, 245, 245)),
+    "ivy": dict(shirt=(40, 160, 160), pants=(70, 70, 110), skin="tan", hair=(60, 40, 34), style="bun", hat=None, cape=None),
+    "host": dict(shirt=(179, 18, 28), pants=(40, 22, 30), skin="grey", hair=None, style="none", hat="tophat", cape=(150, 14, 24), grin=True, trim=(242, 178, 51)),
 }
+NPCS = {   # town ke extra log: story cast mein nahi, sirf peeche ki bheed
+    "n1": dict(shirt=(230, 90, 70), pants=(60, 70, 110), skin="tan", hair=(50, 34, 28), style="block", hat=None, cape=None),
+    "n2": dict(shirt=(90, 170, 120), pants=(90, 170, 120), skin="pale", hair=(200, 160, 70), style="long", hat=None, cape=None, skirt=True),
+    "n3": dict(shirt=(240, 200, 80), pants=(90, 90, 130), skin="brown", hair=None, style="none", hat="beanie", cape=None),
+    "n4": dict(shirt=(120, 110, 200), pants=(50, 50, 70), skin="yellow", hair=(60, 40, 30), style="block", hat=None, cape=None),
+    "n5": dict(shirt=(70, 150, 210), pants=(120, 90, 60), skin="tan", hair=(150, 150, 156), style="block", hat=None, cape=None),
+    "n6": dict(shirt=(230, 130, 170), pants=(230, 130, 170), skin="pale", hair=(110, 60, 40), style="long", hat=None, cape=None, skirt=True),
+    "n7": dict(shirt=(60, 60, 70), pants=(90, 70, 60), skin="brown", hair=None, style="none", hat="helmet", cape=None),
+}
+_NP = list(NPCS)
 COLORS = {"purple": ((70, 40, 120), (20, 12, 40)), "red": ((120, 40, 50), (36, 12, 20)), "teal": ((40, 120, 130), (12, 40, 50)),
           "blue": ((60, 100, 190), (18, 26, 60)), "night": ((34, 38, 90), (8, 10, 28)), "gold": ((190, 140, 50), (70, 40, 20)),
           "green": ((60, 140, 80), (16, 48, 30)), "slate": ((80, 88, 110), (22, 24, 36))}
-BGS = ("town", "arena", "forest", "castle", "cave", "lava", "sky", "dungeon")
-ACTIONS = ("idle", "walk", "run", "point", "raise", "swing", "jump", "scared", "fall", "wave", "cast", "sit")
+BGS = ("square", "street", "town", "arena", "forest", "castle", "cave", "lava", "sky", "dungeon")
+ACTIONS = ("idle", "walk", "run", "point", "raise", "swing", "jump", "scared", "fall", "wave", "cast", "sit", "clap", "cheer", "shrug", "think", "panic", "gawk", "laugh")
 EXPRS = ("smile", "worry", "shock", "sad", "angry", "cry", "smirk")
 PROPS = ("sword", "staff", "shield", "none")
 FXS = ("sparkle", "shake", "flash", "boom", "embers", "lightning", "snow")
@@ -117,6 +130,15 @@ def _arm(img, joint, ang, u, shirt, skin, dep):
 
 
 # ============================================================================================ avatar
+def _star5(img, x, y, s, col, ow=2):
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        rr = s if i % 2 == 0 else s * 0.45
+        pts.append((x + math.cos(a) * rr, y + math.sin(a) * rr))
+    poly(img, pts, col, ow, LINE)
+
+
 def _pose(action, t, seed):
     """returns dict: la, ra (arm angles, 0 = neeche), ll, rl (leg), dy (body upar/neeche, avatar units), rot (poora jism), sway"""
     p = dict(la=0.0, ra=0.0, ll=0.0, rl=0.0, dy=0.0, rot=0.0, sw=0.0)
@@ -148,6 +170,23 @@ def _pose(action, t, seed):
         p.update(ra=-1.45, la=-1.45, dy=br + math.sin(t * 8) * 0.02)
     elif action == "sit":
         p.update(ll=-1.5, rl=-1.5, la=-0.4, ra=-0.4, dy=-0.4)
+    elif action == "clap":
+        c_ = math.sin(t * 14 + seed)
+        p.update(la=-1.2 + c_ * 0.2, ra=-1.2 - c_ * 0.2, dy=br)
+    elif action == "cheer":
+        c_ = math.sin(t * 10 + seed)
+        p.update(la=-2.7 + c_ * 0.25, ra=-2.7 - c_ * 0.25, dy=abs(math.sin(t * 5 + seed)) * 0.10)
+    elif action == "shrug":
+        p.update(la=-0.75 + math.sin(t * 3 + seed) * 0.05, ra=-0.75 - math.sin(t * 3 + seed) * 0.05, dy=br)
+    elif action == "think":
+        p.update(ra=-2.25, la=0.1, rot=math.sin(t * 1.5 + seed) * 0.03, dy=br)
+    elif action == "panic":
+        c_ = math.sin(t * 20 + seed)
+        p.update(la=-2.4 + c_ * 0.4, ra=-2.4 - c_ * 0.4, ll=c_ * 0.6, rl=-c_ * 0.6, dy=abs(math.sin(t * 7 + seed)) * 0.05, sw=math.sin(t * 26) * 0.01)
+    elif action == "gawk":
+        p.update(la=0.05, ra=-0.05, rot=-0.05, dy=br)
+    elif action == "laugh":
+        p.update(la=-0.5, ra=-0.5, rot=math.sin(t * 12 + seed) * 0.03, dy=abs(math.sin(t * 12 + seed)) * 0.04)
     else:
         p.update(la=math.sin(ph * 0.5) * 0.06, ra=-math.sin(ph * 0.5) * 0.06, dy=br)
     return p
@@ -252,7 +291,7 @@ def _prop(img, hand, ang, prop, glow, u, t):
 
 
 def draw_avatar(img, cx, foot_y, height, who, t, action="idle", expr="smile", face=1, prop="none", glow="gold", seed=0, back=False):
-    spec = WHO.get(who) or WHO["hero"]
+    spec = WHO.get(who) or NPCS.get(who) or WHO["hero"]
     u = height / 5.2                                        # 1 unit = R6 ka ek stud
     p = _pose(action, t, seed)
     skin = SKINS.get(spec["skin"], SKINS["yellow"])
@@ -289,6 +328,16 @@ def draw_avatar(img, cx, foot_y, height, who, t, action="idle", expr="smile", fa
     tj = Rt((cx, hipy - 2.0 * u))
     shirt = spec["shirt"]
     _obox(img, tj, 2.0 * u, 2.0 * u, rot, shirt, dep)
+    if spec.get("stripes"):
+        for k in range(1, 4):
+            a_, b_ = Rt((cx - 1.0 * u, hipy - 2.0 * u + k * 0.5 * u)), Rt((cx + 1.0 * u, hipy - 2.0 * u + k * 0.5 * u))
+            cv2.line(img, (int(a_[0]), int(a_[1])), (int(b_[0]), int(b_[1])), spec["stripes"], max(2, int(u * 0.22)), cv2.LINE_AA)
+    if spec.get("skirt"):
+        poly(img, [Rt((cx - 1.0 * u, hipy - 0.3 * u)), Rt((cx + 1.0 * u, hipy - 0.3 * u)), Rt((cx + 1.5 * u, hipy + 1.0 * u)), Rt((cx - 1.5 * u, hipy + 1.0 * u))], _sh(shirt, 0.92), 2, LINE)
+    if spec.get("stars"):
+        for sx_, sy_ in ((-0.5, 0.4), (0.4, 0.8), (-0.1, 1.5), (0.5, 1.7)):
+            q = Rt((cx + sx_ * u, hipy - 2.0 * u + sy_ * u))
+            _star5(img, q[0], q[1], u * 0.24, (255, 220, 70), 0)
     # left arm (peeche wali), phir right arm (aage)
     la_j = Rt((cx - 1.5 * u, hipy - 2.0 * u + 0.05 * u))
     _arm(img, la_j, p["la"] + rot, u, shirt, skin, dep)
@@ -305,17 +354,30 @@ def draw_avatar(img, cx, foot_y, height, who, t, action="idle", expr="smile", fa
     _cube(img, hcx - hw, hcy - hh, hcx + hw, hcy + hh, skin, (dep[0] * 0.8, dep[1] * 0.8))
     if not back:
         _face(img, hcx, hcy, hw, hh, expr, face, t, seed)
+        if spec.get("grin"):
+            for s_ in (-1, 1):
+                circ(img, (hcx + s_ * hw * 0.33, hcy - hh * 0.08), hw * 0.2, (255, 225, 74), 2, LINE)
+                circ(img, (hcx + s_ * hw * 0.33, hcy - hh * 0.08), hw * 0.07, LINE)
+            gc = (int(hcx), int(hcy + hh * 0.16))
+            cv2.ellipse(img, gc, (int(hw * 0.72), int(hh * 0.45)), 0, 0, 180, (250, 250, 250), -1, cv2.LINE_AA)
+            cv2.ellipse(img, gc, (int(hw * 0.72), int(hh * 0.45)), 0, 0, 180, LINE, max(2, int(hw * 0.07)), cv2.LINE_AA)
     hair, st, hat = spec.get("hair"), spec.get("style"), spec.get("hat")
-    if hair and st in ("block", "long"):
+    if hair and st in ("block", "long", "bun"):
         _cube(img, hcx - hw * 1.04, hcy - hh * 1.35, hcx + hw * 1.04, hcy - hh * 0.55, hair, (dep[0] * 0.8, dep[1] * 0.8))
         if st == "long":
             cv2.rectangle(img, (int(hcx - hw * 1.04), int(hcy - hh * 0.55)), (int(hcx - hw * 0.8), int(hcy + hh * 2.2)), hair, -1)
             cv2.rectangle(img, (int(hcx + hw * 0.8), int(hcy - hh * 0.55)), (int(hcx + hw * 1.04), int(hcy + hh * 2.2)), hair, -1)
             cv2.rectangle(img, (int(hcx - hw * 1.04), int(hcy - hh * 0.55)), (int(hcx - hw * 0.8), int(hcy + hh * 2.2)), LINE, 2)
             cv2.rectangle(img, (int(hcx + hw * 0.8), int(hcy - hh * 0.55)), (int(hcx + hw * 1.04), int(hcy + hh * 2.2)), LINE, 2)
+    if hair and st == "bun":
+        circ(img, (hcx, hcy - hh * 1.65), hw * 0.45, hair, 2, LINE)
     if hat == "wizard":
         poly(img, [(hcx - hw * 1.5, hcy - hh * 1.0), (hcx + hw * 1.5, hcy - hh * 1.0), (hcx + hw * 0.2, hcy - hh * 4.2), (hcx - hw * 0.2, hcy - hh * 4.2)], (96, 52, 160), 2, LINE)
         poly(img, [(hcx - hw * 1.5, hcy - hh * 1.0), (hcx + hw * 1.5, hcy - hh * 1.0), (hcx + hw * 1.35, hcy - hh * 1.35), (hcx - hw * 1.35, hcy - hh * 1.35)], (250, 200, 70), 2, LINE)
+    elif hat == "tophat":
+        rrect(img, hcx - hw * 0.95, hcy - hh * 3.0, hcx + hw * 0.95, hcy - hh * 0.95, u * 0.12, (30, 24, 30), 2, LINE)
+        cv2.rectangle(img, (int(hcx - hw * 0.95), int(hcy - hh * 1.5)), (int(hcx + hw * 0.95), int(hcy - hh * 1.2)), spec.get("trim", (242, 178, 51)), -1)
+        rrect(img, hcx - hw * 1.5, hcy - hh * 1.15, hcx + hw * 1.5, hcy - hh * 0.85, u * 0.1, (30, 24, 30), 2, LINE)
     elif hat == "crown":
         cr = [(hcx - hw, hcy - hh * 1.0), (hcx - hw, hcy - hh * 1.9), (hcx - hw * 0.5, hcy - hh * 1.4), (hcx, hcy - hh * 2.1), (hcx + hw * 0.5, hcy - hh * 1.4), (hcx + hw, hcy - hh * 1.9), (hcx + hw, hcy - hh * 1.0)]
         poly(img, cr, (250, 205, 60), 2, LINE)
@@ -492,6 +554,29 @@ def make_bg(name):
         _banner(img, W * 0.2, hz - H * 0.18, 70 * S, 190 * S)
         _banner(img, W * 0.86, hz - H * 0.16, 70 * S, 180 * S)
         _neon_ring(img, W * 0.5, H * 0.84, W * 0.47, H * 0.055, (110, 80, 255))
+    elif name in ("square", "street"):
+        img = _sky("day")
+        for mx, mw, mh in ((0.05, 0.5, 0.16), (0.45, 0.6, 0.2), (0.82, 0.4, 0.13)):          # barf wale pahaad
+            poly(img, [(W * (mx - mw / 2), hz), (W * mx, hz - H * mh), (W * (mx + mw / 2), hz)], (118, 132, 168), 2, LINE)
+            poly(img, [(W * (mx - mw * 0.09), hz - H * mh * 0.78), (W * mx, hz - H * mh), (W * (mx + mw * 0.09), hz - H * mh * 0.78), (W * mx, hz - H * mh * 0.7)], (245, 248, 255), 0)
+        walls = [(240, 120, 110), (250, 200, 90), (110, 190, 230), (150, 210, 120), (230, 150, 210), (255, 160, 80), (120, 160, 240)]
+        roofs = [(150, 70, 60), (120, 80, 60), (80, 90, 150)]
+        for i in range(7):
+            _bldg(img, W * (-0.05 + i * 0.17), hz + 6 * S, W * 0.17, H * r.uniform(0.09, 0.16), walls[i], win=(200, 230, 255), roof=roofs[i % 3], seed=seed + i, lit=0.9)
+        _floor(img, (150, 140, 130) if name == "square" else (132, 128, 124), (112, 104, 98))
+        _path(img, (176, 150, 112), (120, 90, 60), 0.05, 0.62)
+        for tx in (0.04, 0.96):
+            _tree(img, W * tx, H * 0.80, H * 0.30, seed, (70, 170, 80))
+        for k in range(14):                                                               # jhandiyan (bunting)
+            bx, by = W * k / 13, hz - H * 0.22 + math.sin(k / 13 * math.pi) * H * 0.05
+            poly(img, [(bx - 9 * S, by), (bx + 9 * S, by), (bx, by + 22 * S)], [(240, 70, 70), (250, 210, 70), (70, 170, 240)][k % 3], 1, LINE)
+        if name == "square":
+            _cube(img, W * 0.30, hz - H * 0.04, W * 0.70, hz + 24 * S, (150, 100, 60), (W * 0.05, W * 0.03))      # lakdi ka stage
+            cv2.rectangle(img, (int(W * 0.30), int(hz - H * 0.06)), (int(W * 0.70), int(hz - H * 0.04)), (190, 40, 50), -1)
+            sx0, sy0 = W * 0.60, hz - H * 0.27
+            _cube(img, sx0, sy0, sx0 + W * 0.36, sy0 + 12 * S, (120, 80, 50), (10 * S, 6 * S))                   # unchi shelf
+            for k in range(6):                                                                                   # lakdi ke star dolls
+                _star5(img, sx0 + W * 0.36 * (k + 0.5) / 6, sy0 - 16 * S, 14 * S, (222, 178, 100))
     elif name == "arena":
         img = _sky("dusk")
         for i in range(14):
@@ -620,6 +705,58 @@ def _title(img, text, t, col=GOLD):
 
 # ============================================================================================ layout + render
 SHOT = {"close": 0.64, "mid": 0.40, "far": 0.27}
+CROWD_MODES = ("ambient", "gawk", "gasp", "cheer", "panic", "run", "none")
+
+
+def host_fit(c, hh, fy, shot):
+    """host = bada giant: frame ke upar tak, paon stage ke peeche neeche."""
+    if c.get("who") == "host" and shot != "close":
+        return max(hh * 1.8, H * 0.66), H * 0.80
+    return hh, fy
+
+
+def _z_key(chars):
+    return lambda i: -1.0 if chars[i].get("who") == "host" else float(chars[i].get("z", 0.5))
+
+
+def draw_crowd(base, mode, bg, t, shot, tf=None):
+    """Peeche ki bheed (NPC log). ambient = chalte / hilte log; gawk, gasp, cheer, panic, run = story ke hisaab se bheed ka reaction."""
+    town = bg in ("town", "square", "street")
+    mode = mode if mode in CROWD_MODES else ("ambient" if town else "none")
+    if mode == "none" or shot == "close" or bg.startswith("color:") or bg in ("cave", "dungeon", "lava"):
+        return
+    pos = (0.06, 0.18, 0.31, 0.69, 0.82, 0.94) + ((0.45, 0.58) if shot == "far" else ())
+    off = sum(map(ord, bg))
+    for i, px_ in enumerate(pos):
+        who = _NP[(i + off) % len(_NP)]
+        ph = i * 1.9 + 0.7
+        away = 1 if px_ >= 0.5 else -1
+        act, expr, face, cx = "idle", "smile", -away, W * px_
+        if mode == "ambient":
+            if i % 2 == 0:
+                act = "walk"
+                cx += math.sin(t * 0.55 + ph) * W * 0.035
+                face = 1 if math.cos(t * 0.55 + ph) > 0 else -1
+            elif int(t * 0.4 + i) % 4 == 0:
+                act = "wave"
+        elif mode == "gawk":
+            act, expr = "gawk", "shock"
+        elif mode == "gasp":
+            act, expr = "scared", "shock"
+        elif mode == "cheer":
+            act = "cheer"
+        elif mode == "panic":
+            act, expr = "panic", "shock"
+            cx += math.sin(t * 9 + ph) * W * 0.012
+        elif mode == "run":
+            act, expr, face = "run", "shock", away
+            cx = W * ((px_ + away * (t * 0.24 + 0.02 * i)) % 1.2 - 0.1)
+        fy = H * (0.572 + 0.012 * (i % 3))
+        hh = H * (0.165 + 0.018 * (i % 3))
+        if tf:
+            cx, fy, zz = tf(cx, fy)
+            hh *= zz
+        draw_avatar(base, cx, fy, hh, who, t + ph, act, expr, face, "none", "gold", ph)
 DEFAULT_X = {1: [0.0], 2: [-0.42, 0.42], 3: [-0.62, 0.0, 0.62], 4: [-0.72, -0.24, 0.24, 0.72]}
 
 
@@ -648,7 +785,8 @@ def render_scene(frame_idx, fps, scene, talk_lookup=None, t_offset=0.0):
     n = min(len(chars), 4)
     xs = DEFAULT_X.get(n, [0.0])
     hfrac = SHOT.get(scene.get("shot", "mid"), 0.40) * (0.85 if n >= 3 else 1.0)
-    order = sorted(range(n), key=lambda i: float(chars[i].get("z", 0.5)))
+    order = sorted(range(n), key=_z_key(chars))
+    draw_crowd(base, scene.get("crowd"), bg, t, scene.get("shot", "mid"))
     tops = {}
     for i in order:
         c = chars[i]
@@ -656,6 +794,7 @@ def render_scene(frame_idx, fps, scene, talk_lookup=None, t_offset=0.0):
         x = float(c.get("x", xs[i] if i < len(xs) else 0.0))
         hh = H * hfrac * (0.78 + 0.34 * zc) * (1.0 + 0.05 * u if cam == "push" else 1.0)
         fy = H * (0.585 + 0.10 * zc) if scene.get("shot") != "close" else H * 0.80      # caption (H ka ~0.77) ke upar rakho; close shot mein caption kamar par aata hai
+        hh, fy = host_fit(c, hh, fy, scene.get("shot", "mid"))
         cx = W * (0.5 + x * 0.36)
         seed = i * 1.7
         act = c.get("action") if c.get("action") in ACTIONS else "idle"
