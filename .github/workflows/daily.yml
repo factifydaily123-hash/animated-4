@@ -113,6 +113,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}                 # optional secret
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}                 # optional secret
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}                   # optional secret
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}           # optional secret
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPLOAD_PRIVACY: ${{ inputs.test_run && 'private' || 'public' }}
         run: python main.py
