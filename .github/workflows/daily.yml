@@ -92,8 +92,8 @@ jobs:
           SERIES_MIN: "4"
           SERIES_MAX: "5"
           VOICE_ORDER: "edge,kokoro"   # pehle edge-tts, fail ho to Kokoro
-          EDGE_VOICE: en-US-AndrewNeural
-          KOKORO_VOICE: am_michael
+          EDGE_VOICE: en-US-AnaNeural          # Nora (ladki): bacchi ki awaaz. Bhaari lage to en-US-JennyNeural
+          KOKORO_VOICE: af_bella
           MUSIC_MODE: synth            # download = Kevin MacLeod track (credit khud lag jata hai)
           CINEMA_LEVEL: "3"            # 3 sab kuch | 2 tez | 1 sabse tez
         run: |
