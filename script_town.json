@@ -1,0 +1,238 @@
+{
+ "style": "pov",
+ "topic": "In this town, a free gift waits on every porch at nine. Never say thank you.",
+ "title": "In This Town, A Free Gift Waits On Every Porch (Never Say Thank You)",
+ "hook_text": "",
+ "description": "In this town, a free gift waits on every porch at nine... You only have to say thank you. Mia did.\n\nWhat would you do? Comment A or B.\n\n#shorts #storytime #creepy #inthistown #mystery #animation",
+ "tags": [
+  "inthistown",
+  "storytime",
+  "creepy",
+  "mystery",
+  "animation",
+  "shorts"
+ ],
+ "music_mood": "mysterious",
+ "fact": "",
+ "_timing_plan": {
+  "note": "Estimated durations (words / ~3 per sec + pad). Real hold comes from the voice in render_story.fit_voice. Cumulative start = estimate.",
+  "target_total_sec": 55.2,
+  "beats": {
+   "HOOK 0.0-3.6": "scene 1 (rule + eerie promise)",
+   "RULE 3.6-5.4": "scene 2 (rule sounds easy: just say thank you)",
+   "STAKES 5.4-8.2": "scene 3 (Dad left, Mia = your whole world)",
+   "FORESHADOW 8.2-16.8": "scenes 4-6 (Mr. Hale never thanks, house goes dark, nobody remembers him, even his wife)",
+   "ESCALATE 16.8-28.6": "scenes 7-11 (gift = Dad's watch, note: say thank you, Mia says it)",
+   "CONSEQUENCE 28.6-40.6": "scenes 12-16 (stillness, two plates, Mom: Who?, watch ticks on YOUR wrist)",
+   "TWIST 40.6-52.4": "scenes 17-20 (Mia's handwriting: don't say it; gifts are never free; the polite go first)",
+   "END CARD 52.4-55.2": "scene 21 (doorbell rings, A/B)"
+  }
+ },
+ "scenes": [
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "In this town, a free gift waits on every porch at nine.",
+   "duration": 3.6,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "far", "expr": "neutral", "dy": 0.01},
+   "badge": "HOLLOW BELL · 8:59 PM",
+   "camera": "push"
+  },
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "You only have to say thank you.",
+   "duration": 1.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "far", "expr": "smile"}
+  },
+  {
+   "flat": true,
+   "bg": "room",
+   "narration": "Since Dad left, Mia is your whole world.",
+   "duration": 2.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "mid", "expr": "sad", "dx": -0.12}
+  },
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "But next door, Mr. Hale never says thank you.",
+   "duration": 3.0,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "neighbor", "size": "far", "expr": "neutral"},
+   "tag": "UNOPENED GIFTS",
+   "camera": "pull"
+  },
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "One night, his house went dark. By morning, nobody remembered him.",
+   "duration": 4.0,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "far", "expr": "worry", "dx": 0.14}
+  },
+  {
+   "flat": true,
+   "bg": "color:purple",
+   "narration": "Not even his wife.",
+   "duration": 1.6,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "woman", "size": "close", "expr": "neutral"}
+  },
+  {
+   "flat": true,
+   "bg": "door",
+   "narration": "Nine o'clock. A box waits on your porch.",
+   "duration": 2.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "camera": "none"
+  },
+  {
+   "flat": true,
+   "bg": "spot",
+   "narration": "Inside, Dad's old watch. Still ticking.",
+   "duration": 2.6,
+   "characters": [],
+   "camera_move": "push_in",
+   "tag": "STILL TICKING"
+  },
+  {
+   "flat": true,
+   "bg": "spot",
+   "narration": "A note says, say thank you.",
+   "duration": 2.2,
+   "characters": [],
+   "camera_move": "push_in",
+   "extra": "note",
+   "note_text": ["SAY", "THANK YOU."],
+   "note_times": [[0.3, 0.45], [0.85, 0.6]]
+  },
+  {
+   "flat": true,
+   "bg": "room",
+   "narration": "Mia grins. You shout, don't! But she is faster.",
+   "duration": 3.0,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "kid", "size": "mid", "expr": "smile", "expr2": "scared", "expr2_t": 1.5, "dx": 0.1}
+  },
+  {
+   "flat": true,
+   "bg": "color:green",
+   "narration": "Thank you!",
+   "duration": 1.2,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "kid", "size": "close", "expr": "smile"}
+  },
+  {
+   "flat": true,
+   "bg": "color:purple",
+   "narration": "Then Mia goes completely still.",
+   "duration": 1.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "kid", "size": "close", "expr": "scared"}
+  },
+  {
+   "flat": true,
+   "bg": "room",
+   "narration": "Morning. Mom sets two plates.",
+   "duration": 2.4,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "mom", "size": "mid", "expr": "smile"},
+   "tag": "TWO PLATES"
+  },
+  {
+   "flat": true,
+   "bg": "room",
+   "narration": "Where is Mia, you whisper.",
+   "duration": 2.0,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "mid", "expr": "worry", "dx": -0.12}
+  },
+  {
+   "flat": true,
+   "bg": "color:brown",
+   "narration": "Mom tilts her head. Who, sweetheart?",
+   "duration": 2.6,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "mom", "size": "close", "expr": "smile", "expr2": "neutral", "expr2_t": 1.5}
+  },
+  {
+   "flat": true,
+   "bg": "color:slate",
+   "narration": "Then you feel it. Dad's watch, ticking on your wrist.",
+   "duration": 3.2,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "close", "expr": "shock"}
+  },
+  {
+   "flat": true,
+   "bg": "door",
+   "narration": "Nine o'clock. Another box. Mia's handwriting.",
+   "duration": 2.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "camera": "none"
+  },
+  {
+   "flat": true,
+   "bg": "spot",
+   "narration": "It says, don't say it. Don't ever say it.",
+   "duration": 3.2,
+   "characters": [],
+   "camera_move": "push_in",
+   "extra": "note",
+   "note_text": ["DON'T", "SAY IT."],
+   "note_times": [[0.3, 0.5], [1.2, 0.6]]
+  },
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "Because in this town, a gift is never free.",
+   "duration": 2.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "hero", "size": "far", "expr": "scared", "dx": -0.14},
+   "camera": "pull"
+  },
+  {
+   "flat": true,
+   "bg": "street",
+   "narration": "Someone always pays. And the polite ones go first.",
+   "duration": 3.0,
+   "characters": [],
+   "camera_move": "push_in",
+   "bust": {"who": "stranger", "size": "far", "expr": "neutral"}
+  },
+  {
+   "flat": true,
+   "bg": "room",
+   "narration": "The doorbell rings. What do you do?",
+   "duration": 2.8,
+   "characters": [],
+   "camera_move": "push_in",
+   "end_card": {
+    "title": "THE DOORBELL RINGS",
+    "a": "STAY SILENT",
+    "b": "SAY IT",
+    "footer": "COMMENT A OR B · IN THIS TOWN..."
+   },
+   "camera": "none"
+  }
+ ]
+}
