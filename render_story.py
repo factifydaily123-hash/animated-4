@@ -551,13 +551,14 @@ def bisect_right(a, x):
 
 
 def main():
-    if not os.path.exists("script.json"):
-        sys.exit("script.json nahi mila (pehle story_gen.py chalayein)")
-    data = json.load(open("script.json", encoding="utf-8"))
+    script_path = os.environ.get("SCRIPT_JSON", "script.json")     # e.g. SCRIPT_JSON=script_town.json
+    if not os.path.exists(script_path):
+        sys.exit(f"{script_path} nahi mila (pehle story_gen.py chalayein)")
+    data = json.load(open(script_path, encoding="utf-8"))
     credit = create(data, "output.mp4")
     if credit:
         data["description"] = (data.get("description", "") + "\n\n" + credit).strip()
-        json.dump(data, open("script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(data, open(script_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
