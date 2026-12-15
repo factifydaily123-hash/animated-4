@@ -172,37 +172,70 @@ def public_url(path):
     return asset["browser_download_url"], cleanup
 
 
+def wait_ready(host, headers, cid):
+    """Meta video process karta hai: 10 min tak intezar. Fail par RuntimeError."""
+    for _ in range(60):
+        st = check(requests.get(f"{host}/{cid}", params={"fields": "status_code,status"}, headers=headers, timeout=30))
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"processing fail: {st.get('status')}")
+        time.sleep(10)
+    raise RuntimeError("processing 10 minute mein khatam nahi hui")
+
+
+def make_container(mode, host, headers, uid, tok, path, text):
+    """Container banao + video do. mode: 'direct' (Meta ko seedha upload) ya 'url' (GitHub release link).
+    -> (container_id, cleanup)"""
+    data = {"media_type": "REELS", "caption": caption(text), "share_to_feed": "true"}
+    cleanup = None
+    try:
+        if mode == "direct":
+            data["upload_type"] = "resumable"
+        else:
+            data["video_url"], cleanup = public_url(path)
+        box = check(requests.post(f"{host}/{uid}/media", headers=headers, data=data, timeout=60))
+        cid = box["id"]
+        if mode == "direct":
+            url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API}/{cid}"
+            with open(path, "rb") as f:
+                body = f.read()                 # poori file bytes mein: streaming/chunked ki wajah se 400 na aaye
+            r = requests.post(url, data=body, timeout=900, headers={
+                "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(body)),
+                "Content-Type": "application/octet-stream"})
+            print(f"[instagram] rupload HTTP {r.status_code}: {r.text[:300]}")
+            check(r)
+        wait_ready(host, headers, cid)
+        return cid, cleanup
+    except Exception:
+        if cleanup:
+            cleanup()
+        raise
+
+
 def post_reel(path, text):
-    """Reel publish karo -> link."""
+    """Reel publish karo -> link. Direct upload fail ho to 2 baar retry, phir GitHub-link tareeka (fallback)."""
     tok = token()
     direct = not tok.startswith("IG")          # EAA... = Facebook Login
     host = f"https://graph.{'facebook' if direct else 'instagram'}.com/{API}"
     print(f"[instagram] token shuru: {tok[:4]}... (len {len(tok)}) -> host graph.{'facebook' if direct else 'instagram'}.com")
     headers = {"Authorization": f"Bearer {tok}"}
     uid = user_id(host, headers)
-    data = {"media_type": "REELS", "caption": caption(text), "share_to_feed": "true"}
-    cleanup = None
-    try:
-        if direct:
-            data["upload_type"] = "resumable"
-        else:
-            data["video_url"], cleanup = public_url(path)
-        box = check(requests.post(f"{host}/{uid}/media", headers=headers, data=data, timeout=60))
-        cid = box["id"]
-        if direct:
-            url = box.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API}/{cid}"
-            with open(path, "rb") as f:
-                check(requests.post(url, data=f, timeout=600, headers={
-                    "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(os.path.getsize(path))}))
-        for _ in range(60):                    # Meta video process karta hai: 10 min tak intezar
-            st = check(requests.get(f"{host}/{cid}", params={"fields": "status_code,status"}, headers=headers, timeout=30))
-            if st.get("status_code") == "FINISHED":
-                break
-            if st.get("status_code") in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"processing fail: {st.get('status')}")
+
+    attempts = ["direct", "direct", "url"] if direct else ["url"]
+    errors, cid, cleanup = [], None, None
+    for i, mode in enumerate(attempts, 1):
+        try:
+            print(f"[instagram] koshish {i}/{len(attempts)} ({mode})")
+            cid, cleanup = make_container(mode, host, headers, uid, tok, path, text)
+            break
+        except Exception as e:
+            errors.append(f"{mode}: {e}")
+            print(f"[instagram] {mode} fail: {e}")
             time.sleep(10)
-        else:
-            raise RuntimeError("processing 10 minute mein khatam nahi hui")
+    if not cid:
+        raise RuntimeError(" || ".join(errors))
+    try:
         # publish dobara try nahi karte, warna reel do baar post ho sakti hai
         media = check(requests.post(f"{host}/{uid}/media_publish", headers=headers, data={"creation_id": cid}, timeout=60))
     finally:
