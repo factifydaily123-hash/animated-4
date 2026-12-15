@@ -9,21 +9,15 @@ import re
 from toon import roblox as RB
 
 LEAD = "hero"                                                    # 'you' - har series mein hamesha pehla
-POV_WHO = tuple(RB.WHO)
 POV_ROLES = {
-    "hero": "YOU (blue shirt, brown hair) - the viewer; the story is told to him as 'you'",
-    "noob": "your clumsy best friend, the classic yellow-head noob in a blue shirt and green pants - funny, loyal",
-    "knight": "a tough silver-armoured knight with a red cape - protects the town",
-    "mage": "a wise mage in a purple robe and wizard hat with a glowing staff, white hair",
-    "redhead": "a mysterious swordswoman with long red hair in a dark red outfit - knows the secret of the swords",
-    "rogue": "a hooded rogue in black - sneaky, never says who he works for",
-    "king": "the proud king with a gold crown and a red robe - wants the legendary sword",
-    "girl": "a brave girl with pink hair and a pink shirt - fast, clever, always one step ahead",
-    "guard": "a stern town guard in a green uniform and helmet",
-    "ghost": "a pale ghost-like spirit in light blue - appears only in dark places",
-    "villain": "the dark sorcerer with a green face and a purple hood - the final enemy",
-    "kid": "a cheerful kid with an orange shirt and a red beanie - brings luck",
+    "hero": "NORA (11, long brown hair, pink dress with yellow stars) - the narrator, she tells the story in the FIRST person ('I'); brave, curious, always notices what is wrong",
+    "kip": "KIP, Nora's little brother (red hair, red-and-white striped sweater) - wants to be a star on the stage and ignores the danger",
+    "ivy": "IVY, Nora's best friend (teal jacket, hair bun) - already vanished before the story starts; she appears as a memory or a clue",
+    "host": "THE HOST, a GIANT smiling man in a red coat and tall top hat, grey skin, yellow eyes, huge grin - stands behind the wooden stage and claps ONCE for the best act; the winners are never seen again",
+    "guard": "MR. BELL, the town guard in a green uniform - calm, says 'it is just a show', hides something",
+    "kid": "MILO, a cheerful kid in an orange shirt and red beanie - tells everyone the rules and wants to win",
 }
+POV_WHO = tuple(POV_ROLES)
 BGS = RB.BGS + tuple("color:" + c for c in RB.COLORS)
 SHOTS = ("close", "mid", "far")
 ACTIONS = RB.ACTIONS
@@ -44,82 +38,66 @@ WPS = 2.7
 MAX_SEC = float(__import__("os").environ.get("POV_MAX_SEC", "56"))
 MIN_SEC = float(__import__("os").environ.get("POV_MIN_SEC", "38"))
 
-GENRES = {   # har nayi series ek ALAG genre se; pichle 5 genres dobara nahi aate. Sab PG: koi gore/nafrat/asli log nahi.
-    "magic-swords": "a town where every person gets one magic sword with its own power, and YOURS is the one nobody has ever seen",
-    "lost-legendary": "a legendary weapon, armour or key hidden in the map; a treasure hunt with rivals and a catch",
-    "boss-raid": "a giant boss appears and a small team must beat it; the real danger is hidden in the rules of the fight",
-    "obby-survival": "an impossible obstacle course or tower where every stage changes the rules and someone is cheating",
-    "haunted-map": "a haunted server, a glitching map or a ghost player that only YOU can see",
-    "betrayal-team": "your squad has a secret traitor; clues hide in who wears what and who was where",
-    "kingdom-secret": "a kingdom with a hidden law, a missing prince or a king who is not who he seems",
-    "hidden-power": "you discover a secret power or item that makes everyone either love or fear you",
-    "time-glitch": "a bug repeats the same day, flips the map or sends you messages from the next round",
-    "tycoon-twist": "you inherit a strange tycoon or shop whose customers are not normal players",
-    "friend-mystery": "your best friend starts acting strange after finding a glowing object",
-    "duel-tournament": "a sword tournament where the rules, the prize and the opponent keep changing",
-    # --- monster / abnormal / suspicious (Roblox horror-story style, PG: scary but no gore) ---
-    "monster-map": "a tall monster that only moves when nobody is looking at it; one simple rule keeps you alive and a friend breaks it",
-    "strange-rules": "a sign at spawn lists weird rules (never look at the moon, never open door 7, never answer your own name); one rule is a lie and you must find which",
-    "nameless-player": "a player with no name joins the server and copies everything you do, one second late; then he starts to do it FIRST",
-    "night-shift": "you take a night job in a Roblox hotel or shop; the guests are slightly wrong, the clock stops and the rules change at 3 AM",
-    "forbidden-door": "a locked door that was never in the map and a key that appears in your pocket; behind it, something already knows your name",
-    "missing-players": "players vanish one by one and nobody else notices; the player count never changes and you are next",
-    "lying-boss": "a giant boss that only attacks players who lie; everybody in your squad has a secret",
-    "mirror-map": "a map with mirrors where your reflection moves on its own and tries to swap places with you",
-    "silent-server": "the chat goes quiet, every player freezes, and only you can still move; something walks through the crowd",
+GENRES = {   # har nayi series Saturday Show ke andar ALAG mystery se; pichle 5 genres dobara nahi aate. Sab PG.
+    "the-one-clap": "the host claps for a winner who did not even perform; Nora learns the clap is not for the best act",
+    "star-shelf": "a new wooden star doll appears on the shelf and looks exactly like someone Nora knows; at night it whispers",
+    "empty-seat": "one seat in the square is always empty, and every Saturday someone new is told not to sit there",
+    "the-rule-sign": "a new sign appears in the square with Saturday rules; one rule is a lie and Nora must find which",
+    "backstage-door": "a small door behind the stage that was never there before, and Kip has the key",
+    "ivy-clue": "Nora finds clues her friend Ivy left in the town, but only Nora can see them",
+    "silent-crowd": "the whole crowd stops clapping at the same time and stares at the one person who did not clap",
+    "last-act": "the host announces a LAST act that everyone must join, and the prize is not what it seems",
+    "wrong-saturday": "it is Saturday again, but only Nora remembers that yesterday was Saturday too",
 }
 PREMISES = [   # sirf style ke liye (copy nahi)
-    "You pull a sword from a stone and every player in the town freezes",
-    "Everyone in town has a legendary sword, but yours looks like a plain stick that is slowly starting to glow",
-    "You find a door in the map that was not there yesterday and your best friend says it is a bug, but it knocks back",
-    "A hooded stranger offers you a sword for free, but only if you never use it at night",
-    "The giant sword in the town square disappears and every player's inventory is suddenly empty except yours",
-    "You win a tournament and the prize is a sword that whispers your name",
-    "The player count says 12, but you can only see 11, and one of them is not breathing... not moving at all",
-    "A sign at spawn says: Rule 1, never run at night. Rule 2, never look back. Rule 3 is scratched out",
-    "Every night at 3 AM the same player stands at the edge of the map and waves at you, a little closer each time",
-    "A ghost player follows you across every map and writes one word in chat each time",
-    "The king announces that the strongest sword is hidden inside one of you, and you are the only one who is shaking",
+    "Every Saturday the giant claps once, and one person is never seen again",
+    "My little brother wants to win a star, but I just saw what the stars really are",
+    "A wooden doll on the shelf is wearing my best friend's yellow shoes",
+    "The crowd claps, but nobody is smiling",
+    "The host looks at me for the first time and does not clap",
+    "A sign in the square says: Rule 1, never clap twice",
 ]
 
 SIMPLE_WORDS = """
 LANGUAGE (very important, the audience is 8-16 year olds and many are not native English speakers):
  - Use ONLY easy everyday words a 10-year-old knows. Short words win: 'hide' not 'conceal', 'strong' not 'powerful', 'drink' not 'absorb', 'old' not 'ancient', 'show' not 'reveal', 'gone' not 'vanished', 'wake up' not 'awaken'.
- - Sentences of 3-9 words. One idea per sentence. Present tense, 'you'. No fancy or rare words, no long words (max 3 syllables), no idioms, no metaphors.
+ - Sentences of 3-9 words. One idea per sentence. First person ('I'), Nora tells it. No fancy or rare words, no long words (max 3 syllables), no idioms, no metaphors.
  - Sound like a friend telling a scary story out loud: 'Knock. Knock. Knock.' 'Something is wrong.' 'Nobody moves.' 'Then you see it.'
  - Never explain the magic with big words. Show it: the stick glows, the floor shakes, the player is gone.
 """
 HOOK_RULES = """
 HOOK (first scene, first 2 seconds): a COLD OPEN in the middle of the danger, max 9 words, a complete odd or scary fact the viewer must understand instantly.
- Good: 'Everyone in town gets a sword. You get a stick.' / 'The player count says 12. You see 11.' / 'Your reflection just blinked first.' / 'The monster only moves when you blink.'
+ Good: 'The giant clapped once. Someone vanished.' / 'My best friend is on the shelf now.' / 'Nobody says her name anymore.' / 'The host never claps twice.'
  Bad: 'Welcome to the story', 'Today we will see', slow weather or setting description, a question as the first line.
  Part 1: the hook is the odd situation. Parts 2+: scene 1 is the recap (max 10 words, starts 'Last time,'), scene 2 is a NEW shock right away.
 STORY SHAPE of every part: hook -> something is wrong -> it gets worse -> a rule or clue is shown -> a twist at about 70% -> a NEW question on the last scene. Plant 1 small clue every part (a symbol, a rule, a name) that pays off in the final part. Characters must want something and be afraid of something. The danger must be a monster, a rule, a secret or a betrayal, never just 'a fight'.
 """
 
-BIBLE_RULES = """You plan a MINI-SERIES of animated Roblox-style story Shorts told by a narrator in SECOND PERSON ("You spawn in a town...", "You pick up the sword...").
-One part is posted per day. The series has {lo} to {hi} parts, then a brand new series starts. Every part ends on a cliffhanger where YOU must choose A or B; the LAST part pays off every mystery with a satisfying twist.
-Reference style (do NOT copy): a Roblox 'magic swords' animation story - a glowing sword monument in a night town, a redhead with a red sword, rival players, a giant boss; fast punchy narration, the world keeps getting stranger.
-The visuals are blocky Roblox avatars in 3D-looking maps (town, arena, forest, castle, cave, lava, sky, dungeon): swords, staffs, shields, glows, sparkles, boss fights, chats bubbles, rarity banners. Keep it PG and kid-safe: no gore, no real people or brands, nothing hateful or dangerous to imitate.
+BIBLE_RULES = """You plan a MINI-SERIES of animated Roblox-style creepy-mystery story Shorts told by NORA, an 11-year-old girl, in the FIRST person ("I live in a town where...", "Then the giant clapped once.").
+One part is posted per day. The series has {lo} to {hi} parts, then a brand new series starts. Every part ends on a cliffhanger where the VIEWER must choose A or B; the LAST part pays off every mystery with a satisfying twist.
+Setting (fixed, do not change): the bright, colourful alpine town of the SATURDAY SHOW. A GIANT smiling host in a red coat and top hat stands behind a wooden stage and claps ONCE for the best act. The winners are never seen again: they become wooden star dolls on a high shelf beside his head. Nora (11, pink dress with yellow stars) lives with her little brother Kip above the town square; her best friend Ivy already vanished. Townspeople (NPCs) fill the square and always watch, cheer or panic with the story.
+The visuals are blocky Roblox avatars in a colourful day town (square, street) plus other maps; the crowd of townspeople reacts in every scene. Invent a NEW mystery inside this setting (a new rule, a new twist, a new detail nobody explains). The fear comes from mystery and wrongness, never gore. Series theme: use grade 'warm' (bright day town) unless the twist is very dark. The cast ALWAYS includes 'host' and 'kip'. Keep it PG and kid-safe: no gore, no real people or brands.
 The topic must feel EXCITING and impossible to scroll past: a mystery, a secret power, a betrayal or a big fight where something is clearly off and only the next part can explain it.
-Return: theme (the VISUAL IDENTITY of the whole series: glow = one signature colour of the magic/danger from [gold, purple, red, blue, green, cyan, pink, white]; grade = colour mood [cool, warm, neon, ember, toxic]; motif = 1-4 words, e.g. 'clock gears'), title (series name, 3-7 words, curiosity gap), topic (ONE specific sentence logline, must be new), total_parts ({lo}..{hi}), hud_label (ONE short label for the series' running number, max 24 chars, e.g. 'SWORDS FOUND', 'LEVEL'), hud_start (its first value, max 14 chars), cast (3-5 exact names from the catalog, 'hero' FIRST, he is YOU), arc (exactly total_parts items: beat = what happens in that part in 1-2 sentences, stakes higher than the part before, no repeats; choice_a / choice_b = the two things YOU could do at the end of that part, max 4 words each; for the last part both = 'THE END').
+Return: theme (the VISUAL IDENTITY of the whole series: glow = one signature colour of the magic/danger from [gold, purple, red, blue, green, cyan, pink, white]; grade = colour mood [cool, warm, neon, ember, toxic]; motif = 1-4 words, e.g. 'clock gears'), title (series name, 3-7 words, curiosity gap), topic (ONE specific sentence logline, must be new), total_parts ({lo}..{hi}), hud_label (ONE short label for the series' running number, max 24 chars, e.g. 'SWORDS FOUND', 'LEVEL'), hud_start (its first value, max 14 chars), cast (3-5 exact names from the catalog, 'hero' FIRST, she is NORA the narrator), arc (exactly total_parts items: beat = what happens in that part in 1-2 sentences, stakes higher than the part before, no repeats; choice_a / choice_b = the two things Nora could do at the end of that part, max 4 words each; for the last part both = 'THE END').
 CAST catalog: {cast}.
 Write title, topic and every beat in EASY words (a 10-year-old must understand them). Series shape: Part 1 = odd situation + the first rule/clue + the first monster/danger; middle parts = the rule is broken, a friend is not who he seems, the danger gets closer; second-last part = the biggest shock (the 'wait, WHAT?' reveal); last part = the truth + a satisfying twist. Every part ends with a question the viewer needs answered tomorrow.
 """
 
 RULES = """You write ONE PART of a mini-series of vertical animated Roblox-style story Shorts, 42-56 seconds, narrated by one energetic voice.
-REFERENCE rhythm (do NOT copy words): "You spawn in the town square. A giant sword glows in the middle. Every player has one like it. Except you. Then it starts to hum. Your best friend backs away. The redhead draws her blade. She whispers, That sword is not supposed to exist. The ground shakes. A boss rises from the lava. Everyone runs. You grab the glowing sword. It fits your hand. What do you do?"
-VOICE: one energetic narrator, SECOND PERSON, present tense. Very short punchy sentences (3-9 words), concrete details, a question or a reveal every 2-3 scenes, nothing explained away. Characters never speak aloud; their words sit inside the narration or in a short chat bubble (field 'say', max 3 words).
+REFERENCE rhythm (do NOT copy words): "Every Saturday our whole town comes to the square. The giant host stands behind the stage. He claps once. Only once. The winner smiles. Then the winner is gone. My brother Kip wants to be next. Today I see a new star on the shelf. It wears my friend's shoes."
+VOICE: Nora tells it in the FIRST person ('I', 'my brother Kip'), one voice, scared-whisper but energetic. Very short punchy sentences (3-9 words), concrete details, a question or a reveal every 2-3 scenes, nothing explained away. Characters never speak aloud; their words sit inside the narration or in a short chat bubble (field 'say', max 3 words).
 {SIMPLE_AND_HOOK}
 Each scene is ONE picture with ONE narration sentence (max 14 words, ~1.2-3.5 s). 20-26 scenes in total, total narration 105-140 words.
 SCENE PICTURE (every scene):
- - bg: town | arena | forest | castle | cave | lava | sky | dungeon | color:purple|red|teal|blue|night|gold|green|slate (color: only for tense close-ups).
+ - bg: square (main town square with the stage and the star shelf, use it MOST) | street | town (night) | arena | forest | castle | cave | lava | sky | dungeon | color:purple|red|teal|blue|night|gold|green|slate (color: only for tense close-ups).
  - shot: close (one avatar, emotional lines) | mid (1-3 avatars) | far (a crowd, 3-4 avatars, the big picture).
- - chars: 1-4 avatars, each {who (cast names only), x (-1 left .. 1 right), z (0 far .. 1 near), action (idle|walk|run|point|raise|swing|jump|scared|fall|wave|cast|sit), expr (smile|worry|shock|sad|angry|cry|smirk), face (1 looks right, -1 looks left), prop (sword|staff|shield|none), glow (gold|purple|red|blue|green|cyan|pink|white), say (optional chat bubble, max 3 words)}.
+ - chars: 1-4 avatars, each {who (cast names only), x (-1 left .. 1 right), z (0 far .. 1 near), action (idle|walk|run|point|raise|swing|jump|scared|fall|wave|cast|sit|clap|cheer|shrug|think|panic|gawk|laugh), expr (smile|worry|shock|sad|angry|cry|smirk), face (1 looks right, -1 looks left), prop (sword|staff|shield|none), glow (gold|purple|red|blue|green|cyan|pink|white), say (optional chat bubble, max 3 words)}.
+ - crowd (every scene in square / street / town): how the townspeople behind the heroes react = ambient (normal day) | gawk (staring) | gasp (scared) | cheer (applause) | panic (running in fear) | run (everyone flees) | none. Change the crowd with the story: cheer at the show, gasp at the clap, panic when something is wrong.
+ - host: the GIANT host is drawn huge behind the stage; give him z 0 and action clap | point | laugh when he acts. Use him in key scenes only (the clap, the shelf, the final twist).
  - fx (optional): sparkle | shake | flash | boom | embers | lightning | snow. pop (optional rarity banner at the top, max 4 words, e.g. 'LEGENDARY SWORD FOUND'). title (optional big glowing word on screen, max 2 words, e.g. 'LEVEL UP'). tag (optional tiny label under the caption).
 CINEMA FIELDS (every scene): mood = calm | tense | shock | epic | sad (the feeling of THIS line: it drives colour, fog, vignette and camera). cam (optional, only for key beats) = push_in (slow, emotional) | crash_in (sudden shock) | punch_out (reveal) | pull_out (loss, loneliness) | orbit (something is wrong) | handheld (action, panic) | pan_left | pan_right | tilt_up (something huge) | tilt_down. chars may also have status = normal | hurt | cursed | powered (carry the status from the CHARACTER STATE below until the story changes it).
 EMOTIONAL BEAT MAP of a part: scenes 1-3 = hook (shock, crash_in/punch_out) -> 4-9 = something is wrong (tense, slow push_in) -> 10-16 = it gets worse (handheld/orbit, shock) -> about 70% = the twist (a quiet pull_out then a crash_in) -> last 2 scenes = the new question (tense, close shot, hero's face).
-Alternate shots and maps: never the same picture twice in a row, use at least 4 different bg values, 'hero' is YOU, show YOU in at least a third of the scenes. Swords and glows are the star: give important items a bright glow.
+Alternate shots and maps: never the same picture twice in a row, use at least 3 different bg values (square, street and one more), 'hero' is NORA, show her in at least a third of the scenes. Show the crowd of townspeople reacting in most scenes.
 SERIES RULES: use ONLY the given cast (same people every part, never a new face). Part 1: hook in the first 2 seconds with a complete odd situation, 'badge' = a short ALL-CAPS line for the top pill (e.g. 'DAY 1 · THE MAGIC SWORD'). Middle parts: scene 1 starts 'Last time,' and recaps in max 14 words, then a NEW twist at once, escalate harder, end on a NEW cliffhanger, do NOT solve the main mystery. Final part: recap, then pay off EVERY mystery with a satisfying twist, last scene = strong closing line, no cliffhanger.
 The last scene you write stops right at the choice moment (the app adds the 'WHAT DO YOU DO? A / B' card by itself; do not write 'Part 2' or 'comment').
 Also return: end_state (for EVERY cast member: who, prop, glow, status, note max 8 words = what he holds / how he looks at the END of this part), title (35-60 chars, curiosity gap, no part number), description (ONE hook sentence max 140 chars, no hashtags), tags (6-10), music_mood 'mysterious' or 'quirky', topic (specific, new), recap (ONE sentence max 25 words of what happened in THIS part), choice_a / choice_b (max 4 words each, empty for the final part), badge (only Part 1, else empty).
@@ -192,6 +170,7 @@ def bible_rules(lo, hi):
 def pname(n):
     """Cast naam -> catalog naam (galat naam par None)."""
     n = re.sub(r"[^a-z]", "", str(n or "").lower())
+    n = {"nora": "hero", "narrator": "hero", "me": "hero"}.get(n, n)
     return n if n in POV_WHO else next((k for k in POV_WHO if n and (k.startswith(n) or n.startswith(k))), None)
 
 
@@ -201,7 +180,7 @@ def schema(strict=True):
                                           "expr": S(enum=list(EXPRS)), "face": {"type": "NUMBER"}, "prop": S(enum=list(PROPS)), "glow": S(enum=list(GLOWS)), "say": S(), "status": S(enum=list(STATUSES))},
           "required": ["who"]}
     sc = {"type": "OBJECT", "properties": {"narration": S(), "duration": {"type": "NUMBER"}, "bg": S(), "shot": S(enum=list(SHOTS)), "chars": {"type": "ARRAY", "items": ch},
-                                           "fx": S(enum=list(FXS)), "pop": S(), "title": S(), "tag": S(), "mood": S(enum=list(MOODS)), "cam": S(enum=list(CAMS))}, "required": ["narration", "bg", "chars", "mood"]}
+                                           "fx": S(enum=list(FXS)), "crowd": S(enum=list(RB.CROWD_MODES)), "pop": S(), "title": S(), "tag": S(), "mood": S(enum=list(MOODS)), "cam": S(enum=list(CAMS))}, "required": ["narration", "bg", "chars", "mood"]}
     es = {"type": "OBJECT", "properties": {"who": S(enum=list(POV_WHO)), "prop": S(enum=list(PROPS)), "glow": S(enum=list(GLOWS)), "status": S(enum=list(STATUSES)), "note": S()}, "required": ["who"]}
     return {"type": "OBJECT", "properties": {
         "topic": S(), "title": S(), "description": S(), "tags": {"type": "ARRAY", "items": S()}, "music_mood": S(enum=["mysterious", "quirky"]),
@@ -257,6 +236,10 @@ def _scene(raw, cast, prev_bg=None):
              "status": c.get("status") if c.get("status") in STATUSES else "normal"}
         if c.get("x") is not None:
             d["x"] = _num(c.get("x"), -1.0, 1.0, 0.0)
+        if who == "host":
+            d.setdefault("x", 0.0)                          # host hamesha beech mein, stage ke peeche
+            if c.get("z") is None:
+                d["z"] = 0.0
         say = _txt(c.get("say"), 3)
         if say:
             d["say"] = say[:22]
@@ -271,6 +254,8 @@ def _scene(raw, cast, prev_bg=None):
     out["shot"], out["chars"] = shot, chars
     if raw.get("fx") in FXS:
         out["fx"] = raw["fx"]
+    if raw.get("crowd") in RB.CROWD_MODES:
+        out["crowd"] = raw["crowd"]
     if raw.get("mood") in MOODS:
         out["mood"] = raw["mood"]
     if raw.get("cam") in CAMS:
