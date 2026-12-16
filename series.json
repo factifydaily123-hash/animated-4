@@ -3,7 +3,7 @@
  "title": "The Strange Smile Of Your Best Friend",
  "topic": "Your best friend finds a glowing golden amulet in the town square and immediately stops speaking, only communicating through eerie blocky gestures and late-nigh",
  "total_parts": 4,
- "done_parts": 2,
+ "done_parts": 3,
  "hud_label": "AMULET GLOW",
  "hud_value": "10%",
  "cast": [
@@ -41,14 +41,14 @@
  },
  "state": {
   "hero": {
-   "prop": "none",
+   "prop": "sword",
    "glow": "gold",
-   "status": "normal",
+   "status": "powered",
    "note": "Scared and hiding near the tower"
   },
   "noob": {
    "prop": "none",
-   "glow": "purple",
+   "glow": "gold",
    "status": "cursed",
    "note": "Holding glowing amulet"
   },
@@ -79,6 +79,14 @@
    "choice_b": "Run back to town",
    "hud_value": "",
    "date": "2026-12-15"
+  },
+  {
+   "n": 3,
+   "recap": "The knight warned me about the spirit inside the amulet as my friend started copying my every move.",
+   "choice_a": "Fight the spirit",
+   "choice_b": "Trap it inside",
+   "hud_value": "",
+   "date": "2026-12-16"
   }
  ],
  "seed": "genre:friend-mystery",
