@@ -1,238 +1,131 @@
 {
- "style": "pov",
- "topic": "In this town, a free gift waits on every porch at nine. Never say thank you.",
- "title": "In This Town, A Free Gift Waits On Every Porch (Never Say Thank You)",
+ "style": "town",
+ "topic": "the town that never looks at the clock tower after dark",
+ "title": "The Town Where Nobody Looks At The Clock Tower (Part 1)",
  "hook_text": "",
- "description": "In this town, a free gift waits on every porch at nine... You only have to say thank you. Mia did.\n\nWhat would you do? Comment A or B.\n\n#shorts #storytime #creepy #inthistown #mystery #animation",
- "tags": [
-  "inthistown",
-  "storytime",
-  "creepy",
-  "mystery",
-  "animation",
-  "shorts"
- ],
+ "description": "You just moved to a friendly town. But everyone is hiding one rule.\n\nA or B? Comment below and follow for Part 2.\n\n#shorts #storytime #whatif #animation #mystery",
+ "tags": ["storytime", "mystery", "animation", "town", "shorts"],
  "music_mood": "mysterious",
  "fact": "",
- "_timing_plan": {
-  "note": "Estimated durations (words / ~3 per sec + pad). Real hold comes from the voice in render_story.fit_voice. Cumulative start = estimate.",
-  "target_total_sec": 55.2,
-  "beats": {
-   "HOOK 0.0-3.6": "scene 1 (rule + eerie promise)",
-   "RULE 3.6-5.4": "scene 2 (rule sounds easy: just say thank you)",
-   "STAKES 5.4-8.2": "scene 3 (Dad left, Mia = your whole world)",
-   "FORESHADOW 8.2-16.8": "scenes 4-6 (Mr. Hale never thanks, house goes dark, nobody remembers him, even his wife)",
-   "ESCALATE 16.8-28.6": "scenes 7-11 (gift = Dad's watch, note: say thank you, Mia says it)",
-   "CONSEQUENCE 28.6-40.6": "scenes 12-16 (stillness, two plates, Mom: Who?, watch ticks on YOUR wrist)",
-   "TWIST 40.6-52.4": "scenes 17-20 (Mia's handwriting: don't say it; gifts are never free; the polite go first)",
-   "END CARD 52.4-55.2": "scene 21 (doorbell rings, A/B)"
-  }
- },
  "scenes": [
   {
-   "flat": true,
-   "bg": "street",
-   "narration": "In this town, a free gift waits on every porch at nine.",
-   "duration": 3.6,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "far", "expr": "neutral", "dy": 0.01},
-   "badge": "HOLLOW BELL · 8:59 PM",
-   "camera": "push"
+   "narration": "This town has one rule. Nobody looks at the clock tower after dark.",
+   "duration": 4.2, "at": "square", "mood": "golden", "seed": 1,
+   "cam": {"x0": 1330, "x1": 1500, "z0": 1.2, "z1": 1.4},
+   "crowd": [{"n": 22, "x0": 1080, "x1": 1880, "lanes": [0.3, 0.95], "mode": "idle", "focus": 1450},
+             {"n": 7, "x0": 900, "x1": 2000, "lanes": [0.55, 0.9], "mode": "walk"}],
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 1180], [3.6, 1400]], "lane": 0.86, "expr": "neutral", "exprs": [[2.6, "worry"]]}],
+   "fx": ["dust"]
   },
   {
-   "flat": true,
-   "bg": "street",
-   "narration": "You only have to say thank you.",
-   "duration": 1.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "far", "expr": "smile"}
+   "narration": "You moved in yesterday.",
+   "duration": 2.6, "at": "home", "mood": "day", "seed": 2,
+   "cam": {"follow": "hero", "fx": 60, "z0": 1.45, "z1": 1.6},
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 120], [3, 560]], "lane": 0.84, "expr": "smile"},
+            {"id": "nb", "who": "neighbor", "x": 640, "lane": 0.7, "face": -1, "acts": [[0.8, 2.6, "wave"]], "expr": "smile"}],
+   "crowd": {"n": 4, "x0": 100, "x1": 900, "lanes": [0.55, 0.95], "mode": "walk"},
+   "fx": ["leaves"]
   },
   {
-   "flat": true,
-   "bg": "room",
-   "narration": "Since Dad left, Mia is your whole world.",
-   "duration": 2.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "mid", "expr": "sad", "dx": -0.12}
+   "narration": "Your neighbor smiles. A little too wide.",
+   "duration": 3.0, "at": "home", "mood": "day", "seed": 3,
+   "cam": {"x0": 560, "x1": 600, "z0": 1.8, "z1": 2.15, "ty0": 0.13, "ty1": 0.15},
+   "cast": [{"id": "hero", "who": "hero", "x": 500, "lane": 0.84, "face": 1, "expr": "neutral", "exprs": [[1.4, "worry"]]},
+            {"id": "nb", "who": "neighbor", "x": 650, "lane": 0.84, "face": -1, "expr": "smile", "talk": [0.2, 1.6]}]
   },
   {
-   "flat": true,
-   "bg": "street",
-   "narration": "But next door, Mr. Hale never says thank you.",
-   "duration": 3.0,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "neighbor", "size": "far", "expr": "neutral"},
-   "tag": "UNOPENED GIFTS",
-   "camera": "pull"
+   "narration": "You walk to the square. Everyone is setting up a festival.",
+   "duration": 4.6, "at": "street", "mood": ["day", "golden"], "seed": 4,
+   "cam": {"follow": "hero", "fx": 90, "z0": 1.3, "z1": 1.4},
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 700], [4.6, 1260]], "lane": 0.84, "expr": "neutral"}],
+   "crowd": [{"n": 9, "x0": 700, "x1": 1700, "lanes": [0.5, 0.95], "mode": "walk"}],
+   "fx": ["leaves"]
   },
   {
-   "flat": true,
-   "bg": "street",
-   "narration": "One night, his house went dark. By morning, nobody remembered him.",
-   "duration": 4.0,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "far", "expr": "worry", "dx": 0.14}
+   "narration": "Lanterns. Music. A stage with your name on it.",
+   "duration": 4.0, "at": "stage", "mood": "golden", "seed": 5, "stage_text": "WELCOME HOME",
+   "cam": {"x0": 1480, "x1": 1600, "z0": 1.15, "z1": 1.35, "pop": [0.5, 0.06]},
+   "cast": [{"id": "hero", "who": "hero", "x": 1400, "lane": 0.86, "face": 1, "expr": "shock", "acts": [[0.6, 4.0, "shock"]]}],
+   "crowd": {"n": 30, "x0": 1100, "x1": 1900, "lanes": [0.32, 0.98], "mode": "idle", "react": "cheer", "react_t": 0.8, "focus": 1500},
+   "fx": [["confetti", 0.8]]
   },
   {
-   "flat": true,
-   "bg": "color:purple",
-   "narration": "Not even his wife.",
-   "duration": 1.6,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "woman", "size": "close", "expr": "neutral"}
+   "narration": "The mayor shakes your hand.",
+   "duration": 2.6, "at": "stage", "mood": "golden", "seed": 6, "stage_text": "WELCOME HOME",
+   "cam": {"x0": 1470, "x1": 1500, "z0": 1.7, "z1": 1.95, "ty0": 0.12, "ty1": 0.14},
+   "cast": [{"id": "hero", "who": "hero", "x": 1420, "lane": 0.86, "face": 1, "expr": "smile"},
+            {"id": "mayor", "who": "mayor", "path": [[0, 1700], [1.8, 1500]], "lane": 0.86, "face": -1, "expr": "smile", "acts": [[1.9, 2.6, "wave"]]}],
+   "crowd": {"n": 14, "x0": 1150, "x1": 1900, "lanes": [0.35, 0.7], "mode": "clap", "focus": 1480}
   },
   {
-   "flat": true,
-   "bg": "door",
-   "narration": "Nine o'clock. A box waits on your porch.",
-   "duration": 2.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "camera": "none"
+   "narration": "Then he leans close and whispers. Leave before sunset.",
+   "duration": 4.0, "at": "stage", "mood": ["golden", "dusk"], "seed": 7, "stage_text": "WELCOME HOME",
+   "cam": {"x0": 1470, "x1": 1470, "z0": 1.75, "z1": 1.85, "ty0": 0.12},
+   "cut_t": 1.7,
+   "cam2": {"x0": 1450, "x1": 1450, "z0": 2.3, "z1": 2.55, "ty0": 0.15, "ty1": 0.16},
+   "cast": [{"id": "hero", "who": "hero", "x": 1420, "lane": 0.86, "face": 1, "expr": "smile", "exprs": [[1.8, "worry"], [3.0, "scared"]]},
+            {"id": "mayor", "who": "mayor", "x": 1500, "lane": 0.86, "face": -1, "expr": "smile", "exprs": [[1.7, "worry"]], "talk": [1.8, 3.8]}],
+   "crowd": {"n": 10, "x0": 1200, "x1": 1800, "lanes": [0.4, 0.7], "mode": "clap", "react": "worry", "react_t": 1.8}
   },
   {
-   "flat": true,
-   "bg": "spot",
-   "narration": "Inside, Dad's old watch. Still ticking.",
-   "duration": 2.6,
-   "characters": [],
-   "camera_move": "push_in",
-   "tag": "STILL TICKING"
+   "narration": "The whole crowd turns. Nobody is smiling now.",
+   "duration": 3.6, "at": "square", "mood": "dusk", "seed": 8,
+   "cam": {"x0": 1400, "x1": 1420, "z0": 1.15, "z1": 1.5, "shake": 0.0},
+   "cast": [{"id": "hero", "who": "hero", "x": 1400, "lane": 0.9, "face": 1, "expr": "worry", "exprs": [[1.2, "scared"]], "bubble": {"text": "...?", "t0": 1.4, "t1": 3.4}}],
+   "crowd": {"n": 34, "x0": 1060, "x1": 1900, "lanes": [0.3, 0.7], "mode": "idle", "react": "point", "react_t": 0.9, "focus": 1400}
   },
   {
-   "flat": true,
-   "bg": "spot",
-   "narration": "A note says, say thank you.",
-   "duration": 2.2,
-   "characters": [],
-   "camera_move": "push_in",
-   "extra": "note",
-   "note_text": ["SAY", "THANK YOU."],
-   "note_times": [[0.3, 0.45], [0.85, 0.6]]
+   "narration": "You run.",
+   "duration": 2.8, "at": "square", "mood": ["dusk", "night"], "seed": 9,
+   "cam": {"follow": "hero", "fx": -40, "z0": 1.3, "z1": 1.45, "shake": 0.25},
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 1420], [2.8, 640]], "lane": 0.88, "acts": [[0, 2.8, "run"]], "expr": "scared"}],
+   "crowd": {"n": 18, "x0": 1000, "x1": 1900, "lanes": [0.3, 0.75], "mode": "worry", "focus": 1400},
+   "fx": ["dust"]
   },
   {
-   "flat": true,
-   "bg": "room",
-   "narration": "Mia grins. You shout, don't! But she is faster.",
-   "duration": 3.0,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "kid", "size": "mid", "expr": "smile", "expr2": "scared", "expr2_t": 1.5, "dx": 0.1}
+   "narration": "The streetlights flicker on, one by one.",
+   "duration": 3.6, "at": "street", "mood": "night", "seed": 10,
+   "cam": {"x0": 480, "x1": 760, "z0": 1.45, "z1": 1.55},
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 330], [3.6, 760]], "lane": 0.86, "expr": "scared", "exprs": [[2.0, "worry"]]}],
+   "fx": ["fireflies"]
   },
   {
-   "flat": true,
-   "bg": "color:green",
-   "narration": "Thank you!",
-   "duration": 1.2,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "kid", "size": "close", "expr": "smile"}
+   "narration": "Every window is lit. Every curtain is open.",
+   "duration": 3.4, "at": "street", "mood": "night", "seed": 11,
+   "cam": {"x0": 640, "x1": 640, "z0": 1.5, "z1": 1.95, "ty0": 0.10, "ty1": 0.14},
+   "cast": [{"id": "hero", "who": "hero", "x": 600, "lane": 0.86, "face": 1, "expr": "scared", "exprs": [[1.8, "shock"]]}],
+   "fx": ["fireflies"]
   },
   {
-   "flat": true,
-   "bg": "color:purple",
-   "narration": "Then Mia goes completely still.",
-   "duration": 1.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "kid", "size": "close", "expr": "scared"}
+   "narration": "Someone is standing at the end of the street.",
+   "duration": 3.6, "at": "street", "mood": "night", "seed": 12,
+   "cam": {"x0": 600, "x1": 760, "z0": 1.4, "z1": 1.55},
+   "cast": [{"id": "hero", "who": "hero", "x": 520, "lane": 0.86, "face": 1, "expr": "scared"},
+            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "x": 940, "lane": 0.8, "face": -1, "expr": "neutral"}],
+   "fx": ["fireflies"]
   },
   {
-   "flat": true,
-   "bg": "room",
-   "narration": "Morning. Mom sets two plates.",
-   "duration": 2.4,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "mom", "size": "mid", "expr": "smile"},
-   "tag": "TWO PLATES"
+   "narration": "It walks closer. It looks exactly like you.",
+   "duration": 4.2, "at": "street", "mood": "night", "seed": 13,
+   "cam": {"x0": 700, "x1": 640, "z0": 1.5, "z1": 1.7, "pop": [3.0, 0.07]},
+   "cast": [{"id": "hero", "who": "hero", "path": [[0, 560], [4.2, 450]], "lane": 0.86, "face": 1, "lock": true, "expr": "scared", "exprs": [[3.0, "shock"]]},
+            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "path": [[0, 940], [4.2, 700]], "lane": 0.8, "expr": "neutral", "exprs": [[3.0, "smile"]]}],
+   "fx": ["fireflies"]
   },
   {
-   "flat": true,
-   "bg": "room",
-   "narration": "Where is Mia, you whisper.",
-   "duration": 2.0,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "mid", "expr": "worry", "dx": -0.12}
+   "narration": "Behind you, the clock tower strikes thirteen.",
+   "duration": 3.6, "at": "square", "mood": "night", "seed": 14,
+   "cam": {"x0": 1450, "x1": 1450, "z0": 1.0, "z1": 1.25, "ty0": 0.02, "ty1": 0.08, "shake": 0.12, "pop": [0.4, 0.05]},
+   "cast": [{"id": "hero", "who": "hero", "x": 1450, "lane": 0.9, "face": 1, "expr": "shock", "acts": [[0, 3.6, "shock"]]}],
+   "crowd": {"n": 26, "x0": 1060, "x1": 1900, "lanes": [0.3, 0.7], "mode": "idle", "focus": 1450}
   },
   {
-   "flat": true,
-   "bg": "color:brown",
-   "narration": "Mom tilts her head. Who, sweetheart?",
-   "duration": 2.6,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "mom", "size": "close", "expr": "smile", "expr2": "neutral", "expr2_t": 1.5}
-  },
-  {
-   "flat": true,
-   "bg": "color:slate",
-   "narration": "Then you feel it. Dad's watch, ticking on your wrist.",
-   "duration": 3.2,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "close", "expr": "shock"}
-  },
-  {
-   "flat": true,
-   "bg": "door",
-   "narration": "Nine o'clock. Another box. Mia's handwriting.",
-   "duration": 2.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "camera": "none"
-  },
-  {
-   "flat": true,
-   "bg": "spot",
-   "narration": "It says, don't say it. Don't ever say it.",
-   "duration": 3.2,
-   "characters": [],
-   "camera_move": "push_in",
-   "extra": "note",
-   "note_text": ["DON'T", "SAY IT."],
-   "note_times": [[0.3, 0.5], [1.2, 0.6]]
-  },
-  {
-   "flat": true,
-   "bg": "street",
-   "narration": "Because in this town, a gift is never free.",
-   "duration": 2.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "hero", "size": "far", "expr": "scared", "dx": -0.14},
-   "camera": "pull"
-  },
-  {
-   "flat": true,
-   "bg": "street",
-   "narration": "Someone always pays. And the polite ones go first.",
-   "duration": 3.0,
-   "characters": [],
-   "camera_move": "push_in",
-   "bust": {"who": "stranger", "size": "far", "expr": "neutral"}
-  },
-  {
-   "flat": true,
-   "bg": "room",
-   "narration": "The doorbell rings. What do you do?",
-   "duration": 2.8,
-   "characters": [],
-   "camera_move": "push_in",
-   "end_card": {
-    "title": "THE DOORBELL RINGS",
-    "a": "STAY SILENT",
-    "b": "SAY IT",
-    "footer": "COMMENT A OR B · IN THIS TOWN..."
-   },
-   "camera": "none"
+   "narration": "What do you do?",
+   "duration": 3.0, "at": "square", "mood": "night", "seed": 15,
+   "cam": {"x0": 1450, "x1": 1450, "z0": 1.3, "z1": 1.4},
+   "cast": [{"id": "hero", "who": "hero", "x": 1380, "lane": 0.9, "face": 1, "expr": "scared"},
+            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "x": 1520, "lane": 0.9, "face": -1, "expr": "smile"}],
+   "end_card": {"title": "WHAT DO YOU DO?", "a": "RUN AWAY", "b": "FACE HIM", "footer": "COMMENT A OR B · PART 2 NEXT"}
   }
  ]
 }
