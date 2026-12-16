@@ -1,0 +1,29 @@
+name: Power Story (4 parts, manual, no posting)
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - run: python render_power.py
+        env:
+          VOICE_ORDER: "edge,kokoro"
+          EDGE_VOICE: en-US-AndrewNeural
+          KOKORO_VOICE: am_michael
+          MUSIC_MODE: synth
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power-story-4-parts
+          path: output_part*.mp4
