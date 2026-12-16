@@ -105,6 +105,19 @@ Tweak:
 - **Credits**: koi EXTRA Gemini call nahi - wohi bible call (+ theme) aur wohi part call (+ mood/cam/status/end_state fields). Render ke liye `CINEMA_LEVEL` (3/2/1).
 - Offline test: `STORY_STYLE=roblox ALLOW_FALLBACK=1 python story_gen.py && STORY_STYLE=roblox BG_OFFLINE=1 VOICE_ENGINE=fake python render_story.py` (baad mein `series_test.json` delete).
 
+## v15: flat-2D TOWN (STORY_STYLE=town) - houses, crowd, walk cycles, mood shifts (NO 3D)
+- **Engine**: `toon/town2d.py` (scene render + 2D camera) | `toon/town_env.py` (town world, moods, parallax, weather) | `toon/town_actors.py` (people, walk cycle, crowd). Same flat look as `flat2d.py` (cream faces via `flat2d._face`, thick dark outline). `town3d.py` is NOT used.
+- **Town**: residential street (houses, fences, trees, mailboxes), plaza (fountain, clock tower, benches, stage with banner, shops), shop street (awnings, signs, food cart), hills + skyline + clouds, foreground bushes (parallax).
+- **Scale**: people ~150 units, houses ~250, trees ~215; depth lanes (`LS()`) shrink far people, so nobody is ever taller than a house/tree and feet always sit on the path/plaza (+ ground shadow).
+- **Walking**: leg IK (knee bends, foot lifts only while swinging), opposite arm swing, body bob, lean when running, turning when direction changes. Cadence follows the DISTANCE walked (no foot sliding); smoothed start/stop. Paths: `"path": [[t, x, lane], ...]`.
+- **Crowd**: `crowd: {n, x0, x1, lanes, mode, react, react_t, focus}` - back-to-front layered, modes idle/walk/run/cheer/gasp/clap/point/worry/sad; `react` spreads as a wave from `focus`.
+- **Mood / lighting**: `mood: "day|golden|dusk|night|gloomy"` or `["day","dusk"]` (smooth shift); windows + lamps glow at dusk/night. Weather/fx: confetti, rain, fireflies, leaves, dust.
+- **Camera**: `cam: {x0,x1,z0,z1,ty0,ty1, follow, fx, shake, pop}` pan/zoom/follow, subtle handheld drift always on; `cut_t` + `cam2` = hard cut inside a scene.
+- **Expressions**: `expr` / `exprs:[[t,"worry"],...]` (neutral worry shock scared sad cry smile angry; happy/laugh/surprised... are aliases), `talk:[t0,t1]` mouth flap, `acts:[[t0,t1,"wave|point|cheer|shock|think|clap|talk|run"]]`, `bubble:{text,t0,t1}`.
+- **Story**: `script_town.json` (Part 1 demo). Scene fields are documented at the top of `toon/town2d.py`.
+- **Preview (fast, no voice)**: `python preview_town.py` -> `preview_town.png` (2 frames per scene).
+- **Render**: `python render_town.py` -> `output_town.mp4` (offline test: `VOICE_ENGINE=fake python render_town.py`). Or `STORY_STYLE=town python render_story.py` with `script.json` containing `"style": "town"`.
+
 ## Instagram Reels
 - Secrets: `IG_ACCESS_TOKEN` (zaroori), `IG_USER_ID` (optional). Account Business ya Creator hona chahiye.
 - `daily.yml` mein `python main.py` wale step ke `env`: `IG_ACCESS_TOKEN`, `IG_USER_ID`, `GITHUB_TOKEN`.
