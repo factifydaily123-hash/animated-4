@@ -1,0 +1,214 @@
+"""toon/town_actors.py - town people: paths, walk phase from DISTANCE walked (no foot sliding), turning, gestures, expressions and crowd.
+The figure itself is drawn by toon/town_blocky.py."""
+import math
+import random
+
+from toon import flat2d as F
+from toon.flat2d import lerp, clamp, ease, WHO
+from toon.town_env import LS, GYL, shadow, W, H, S
+from toon import town_blocky as B
+
+SPECS = dict(WHO)
+SPECS.update(
+    mayor=dict(hair=(190, 190, 196), hood=(120, 52, 70), style="none", hoodie=False),
+    baker=dict(hair=(110, 80, 56), hood=(250, 244, 232), style="tuft", hoodie=False),
+    artist=dict(hair=(60, 40, 90), hood=(226, 150, 60), style="long", hoodie=False),
+    farmer=dict(hair=(130, 104, 70), hood=(96, 140, 90), style="tuft", hoodie=False),
+)
+EXPR = {"happy": "smile", "surprised": "shock", "excited": "smile", "confused": "worry", "proud": "smile", "smug": "smile",
+        "thinking": "neutral", "gasp": "shock", "awe": "shock", "fear": "scared"}
+BASE_H = 150.0                                     # hero height in units (house ~250, tree ~215 -> people stay smaller)
+
+
+# ------------------------------------------------------------------ paths
+def _lin(pts, t):
+    if t <= pts[0][0]:
+        return pts[0][1], pts[0][2]
+    for a, b in zip(pts, pts[1:]):
+        if t <= b[0]:
+            u = (t - a[0]) / max(1e-6, b[0] - a[0])
+            return lerp(a[1], b[1], u), lerp(a[2], b[2], u)
+    return pts[-1][1], pts[-1][2]
+
+
+def _pos(pts, t, win=.28):
+    xs = ys = 0.0
+    for o in (-1, -.5, 0, .5, 1):                    # smoothing: no sudden start/stop/corners
+        x, y = _lin(pts, t + o * win)
+        xs += x
+        ys += y
+    return xs / 5, ys / 5
+
+
+def prep_actor(a, dur):
+    lane = float(a.get("lane", .75))
+    if a.get("path"):
+        pts = [[float(p[0]), float(p[1]), float(p[2]) if len(p) > 2 else lane] for p in a["path"]]
+    else:
+        pts = [[0.0, float(a.get("x", 1400)), lane]]
+    a["_pts"] = pts
+    n = int((dur + 1.5) * 30) + 3
+    ph, tab, px = 0.0, [0.0], _pos(pts, 0)[0]
+    for i in range(1, n):
+        x, d = _pos(pts, i / 30.0)
+        ph += abs(x - px) / (.25 * BASE_H * LS(d))
+        px = x
+        tab.append(ph)
+    a["_ph"] = tab
+
+
+def _phase(a, t):
+    tab = a["_ph"]
+    f = clamp(t * 30, 0, len(tab) - 1.001)
+    i = int(f)
+    return lerp(tab[i], tab[i + 1], f - i)
+
+
+def _timeline(a, key, t, default):
+    cur = default
+    for row in a.get(key) or []:
+        if t >= row[0]:
+            cur = row[1]
+    return cur
+
+
+def _act(a, t):
+    for row in a.get("acts") or []:
+        if row[0] <= t < row[1]:
+            return row[2], row[0]
+    return a.get("act", "auto"), 0.0
+
+
+# ------------------------------------------------------------------ figure
+def draw_figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail=True, lean=0.0, hop=0.0):
+    """Full-body block person (see toon/town_blocky.py). Returns head (x, y, r)."""
+    return B.figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail, lean, hop)
+
+
+# ------------------------------------------------------------------ actor (hero / named people)
+def actor_item(a, t, dur, cam, bubbles):
+    if "_pts" not in a:
+        prep_actor(a, dur)
+    pts = a["_pts"]
+    x, d = _pos(pts, t)
+    x2, _ = _pos(pts, t + .06)
+    x1, _ = _pos(pts, t - .06)
+    vx = (x2 - x1) / .12
+    face0 = float(a.get("face", 1))
+    if a.get("face2_t") is not None:
+        face0 = lerp(face0, float(a.get("face2", -face0)), ease((t - float(a["face2_t"])) / .3))
+    w = 0.0 if a.get("lock") else clamp(abs(vx) / 14.0)      # "lock": true = keep facing while walking (backing away)
+    f = lerp(face0, clamp(vx / 25.0, -1, 1), w)
+    hw = BASE_H * LS(d)
+    act, a0 = _act(a, t)
+    run = act == "run"
+    amp = clamp(abs(vx) / (.30 * hw)) * (1.15 if run else 1.0)
+    ph = _phase(a, t)
+    hop = 0.0
+    sz = float(a.get("size", 1.0))
+    h = BASE_H * sz * cam.k(LS(d))
+    if act == "cheer":
+        hop = abs(math.sin(t * 7 + a.get("seed", 1))) * .10 * h
+    elif act == "laugh":
+        hop = abs(math.sin(t * 11 + a.get("seed", 1))) * .035 * h
+    elif act == "shock":
+        hop = math.sin(math.pi * clamp((t - a0) / .35)) * .12 * h
+    expr = _timeline(a, "exprs", t, a.get("expr", "neutral"))
+    if a.get("expr2") and t >= float(a.get("expr2_t", 1e9)):
+        expr = a["expr2"]
+    expr = EXPR.get(expr, expr)
+    talk = 0.0
+    tk = a.get("talk") or []
+    if tk and not isinstance(tk[0], (list, tuple)):
+        tk = [tk]
+    if any(r0 <= t < r1 for r0, r1 in tk):
+        talk = .35 + .65 * abs(math.sin(t * 13 + a.get("seed", 1)))
+    spec = dict(SPECS.get(a.get("who", "hero"), SPECS["hero"]))
+    spec["who"] = a.get("who", "hero")
+    if a.get("hood"):
+        spec["hood"] = tuple(a["hood"])
+    if a.get("hair"):
+        spec["hair"] = tuple(a["hair"])
+    lean = (.05 if run else .018) * amp
+    bub = a.get("bubble")
+
+    def fn(img):
+        X, FY = cam.X(x), cam.Y(GYL(d))
+        if X < -h or X > W + h:
+            return
+        shadow(img, X, FY, h * .24, h * .055)
+        hx, hy, r = draw_figure(img, X, FY, h, spec, f, ph, amp, act if act != "run" else "auto", t, expr, talk, int(a.get("seed", 1)), True, lean, hop)
+        if bub and bub["t0"] <= t < bub["t1"]:
+            bubbles.append((hx, hy, r, bub["text"], clamp((t - bub["t0"]) / .15) * clamp((bub["t1"] - t) / .15)))
+    return d, fn
+
+
+# ------------------------------------------------------------------ crowd
+def make_crowd(c, seed):
+    rnd = random.Random(seed)
+    x0, x1 = float(c.get("x0", 1100)), float(c.get("x1", 1900))
+    l0, l1 = c.get("lanes", [.30, .95])
+    focus = c.get("focus")
+    people = []
+    whos = list(SPECS.values())
+    for i in range(int(c.get("n", 20))):
+        sp = dict(rnd.choice(whos))
+        sp["hood"] = rnd.choice(F._PEOPLE_COLS)
+        sp["hair"] = rnd.choice(F._HAIR_COLS)
+        x = rnd.uniform(x0, x1)
+        people.append(dict(x=x, lane=rnd.uniform(l0, l1), h=rnd.uniform(112, 138), spec=sp, s=i + seed * 13, dir=rnd.choice((-1, 1)),
+                           sp=rnd.uniform(26, 46), ph0=rnd.random() * 6.28, face=rnd.choice((-1, 1)),
+                           delay=(abs(x - focus) / 900.0 if focus else 0) + rnd.uniform(0, .35)))
+    people.sort(key=lambda p: p["lane"])
+    return people
+
+
+def crowd_items(c, people, t, cam, out):
+    x0, x1 = float(c.get("x0", 1100)), float(c.get("x1", 1900))
+    span = max(200.0, x1 - x0)
+    focus = c.get("focus")
+    for p in people:
+        mode = c.get("mode", "idle")
+        t_react = float(c.get("react_t", 1e9)) + p["delay"]
+        if c.get("react") and t >= t_react:
+            mode = c["react"]
+        h_u = p["h"]
+        x, ph, amp, act, expr, talk, hop, f = p["x"], p["ph0"], 0.0, "auto", "neutral", 0.0, 0.0, p["face"]
+        if c.get("mode") in ("walk", "run") and mode not in ("walk", "run"):      # keep the spot reached while walking
+            x = x0 + ((p["x"] - x0 + p["dir"] * p["sp"] * (2.3 if c["mode"] == "run" else 1.0) * t_react) % span)
+        if focus is not None and mode != "walk" and mode != "run":
+            f = 1 if focus > x else -1
+        if mode in ("walk", "run"):
+            sp = p["sp"] * (2.3 if mode == "run" else 1.0)
+            x = x0 + ((p["x"] - x0 + p["dir"] * sp * t) % span)
+            f = p["dir"]
+            ph = p["ph0"] + p["dir"] * 0 + (sp * t) / (.25 * h_u * LS(p["lane"]))
+            amp = 1.0
+        elif mode == "cheer":
+            act, expr, talk, hop = "cheer", "smile", .5 + .5 * math.sin(t * 9 + p["s"]), abs(math.sin(t * 6 + p["s"])) * .09 * h_u
+        elif mode == "laugh":
+            act, expr, hop = "laugh", "laugh", abs(math.sin(t * 11 + p["s"])) * .045 * h_u
+        elif mode == "gasp":
+            act, expr, hop = "shock", "shock", max(0.0, math.sin(math.pi * clamp((t - float(c.get("react_t", 0)) - p["delay"]) / .35))) * .10 * h_u
+        elif mode == "clap":
+            act, expr = "clap", "smile"
+        elif mode == "point":
+            act, expr = "point", "worry"
+        elif mode == "worry":
+            expr = "worry"
+        elif mode == "sad":
+            expr = "sad"
+        lane = p["lane"]
+        k = cam.k(LS(lane))
+        spec = p["spec"]
+        out.append((lane, _crowd_fn(cam, x, lane, h_u * k, spec, f, ph, amp, act, t, expr, talk, p["s"], hop)))
+
+
+def _crowd_fn(cam, x, lane, hpx, spec, f, ph, amp, act, t, expr, talk, seed, hop):
+    def fn(img):
+        X, FY = cam.X(x), cam.Y(GYL(lane))
+        if X < -hpx or X > W + hpx:
+            return
+        shadow(img, X, FY, hpx * .24, hpx * .05, .22)
+        draw_figure(img, X, FY, hpx, spec, f, ph, amp, act, t, expr, talk, int(seed), False, .01 * amp, hop)
+    return fn
