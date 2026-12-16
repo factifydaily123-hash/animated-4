@@ -21,7 +21,7 @@ def _pose(act, f, ph, amp, t, seed):
         p["ra" if d > 0 else "la"] = -angle * d
 
     if act in ("cheer", "shock", "jump"):
-        wob = math.sin(t * (10 if act in ("cheer", "jump") else 30) + seed) * (.25 if act in ("cheer", "jump") else .08)
+        wob = math.sin(t * (8 if act in ("cheer", "jump") else 16) + seed) * (.22 if act in ("cheer", "jump") else .06)
         p.update(la=2.55 + wob, ra=-2.55 + wob)
     elif act == "wave":
         forward(2.5 + math.sin(t * 9) * .35)
@@ -47,7 +47,7 @@ def _pose(act, f, ph, amp, t, seed):
     elif act == "scratch":                                           # hand on the back of the head
         p.update(ra=-2.65 + math.sin(t * 9 + seed) * .12, la=.05)
     elif act == "tremble":                                           # arms tight, whole body shivers
-        p.update(la=.35, ra=-.35, rot=math.sin(t * 38 + seed) * .035)
+        p.update(la=.35, ra=-.35, rot=math.sin(t * 24 + seed) * .03)
     elif act == "hide":                                              # both arms up in front of the face, leaning back
         p.update(la=2.35 + math.sin(t * 20) * .05, ra=-2.35 - math.sin(t * 20) * .05, rot=-.10 * d)
     elif act == "salute":
@@ -88,13 +88,23 @@ def _face(img, cx, cy, hw, hh, expr, d, t, seed, talk):
         line(cx - hw * .22, cy + hh * .34, cx + hw * .22, cy + hh * .34)
 
 
-def figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail=True, lean=0.0, hop=0.0):
+def figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail=True, lean=0.0, hop=0.0, age=9.0):
     """Block person. X = centre, FY = ground y, h = height px. Returns head (x, y, r)."""
     u = h / 5.8                                                       # a little slimmer so neighbours do not overlap
     d = 1 if f >= 0 else -1
     who = spec.get("who", "")
     fr = 1.0 - .72 * (1.0 - abs(clamp(f, -1, 1))) * clamp(amp * 1.6)
     p = _pose(act, f, ph, amp, t, seed)
+    if age < .30 and act not in ("auto", "run"):                      # ease from the resting pose into the gesture (no instant snap)
+        r_ = _pose("auto", f, ph, amp, t, seed)
+        k_ = clamp(age / .30)
+        k_ = k_ * k_ * (3 - 2 * k_)
+        for key in p:
+            p[key] = r_[key] + (p[key] - r_[key]) * k_
+    calm = 1.0 - clamp(amp * 2.0)
+    p["rot"] += math.sin(t * .9 + seed) * .014 * calm                 # idle weight shift: standing people are never frozen
+    p["la"] += math.sin(t * 1.3 + seed * 2) * .05 * calm
+    p["ra"] -= math.sin(t * 1.1 + seed * 3) * .05 * calm
     for k_ in ("la", "ra", "ll", "rl"):
         if act in ("auto", "run", "sneak", "talk", "point", "wave", "look"):
             p[k_] *= (fr if k_ in ("ll", "rl") else (fr if act in ("auto", "run", "sneak") else 1.0))
