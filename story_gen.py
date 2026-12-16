@@ -14,6 +14,8 @@ import requests
 import series as ser
 if os.environ.get("STORY_STYLE", "pov").strip().lower() == "roblox":     # roblox = blocky Roblox-jaisa look; baaqi sab (series, A/B card, upload) pov jaisa
     import story_roblox as pov
+elif os.environ.get("STORY_STYLE", "pov").strip().lower() == "town":     # town = flat-2D town (chalte log + bheed + mood shifts), toon/town2d.py
+    import story_town as pov
 else:
     import story_pov as pov
 
@@ -40,7 +42,7 @@ SEAT_ROOMS = {"office"}                 # parable places mein seat nahi
 MOODS = ("quirky", "chill")
 PHONE_KINDS = ("stat", "list", "call", "search", "text")      # phone-screen scenes (reference video jaise): followers / comments / call / search / messages
 STYLE = os.environ.get("STORY_STYLE", "pov").strip().lower()    # "pov" (reference video jaisa flat-2D series, default) | "suspense" (3D + HUD) | "parable" (purana explainer)
-POV = STYLE in ("pov", "roblox")
+POV = STYLE in ("pov", "roblox", "town")
 MAX_SEC, MAX_WORDS, WPS = 46.0, 108, 2.5   # short 30-45s (retention behtar); WPS = bolne ki andazan raftaar (words/sec)
 MIN_SEC = 25.0                              # isse chhoti story reject (dobara generate)
 if STYLE == "suspense":
@@ -664,7 +666,7 @@ def pick_ingredients(used, hist=None):
 
 
 # ======================================================================================================== SERIES (3-5 parts, roz ek part, khatam hone par nayi story)
-SERIES_ON = STYLE in ("suspense", "pov", "roblox") and os.environ.get("SERIES_MODE", "1") != "0"        # SERIES_MODE=0 -> purani single-video mode
+SERIES_ON = STYLE in ("suspense", "pov", "roblox", "town") and os.environ.get("SERIES_MODE", "1") != "0"        # SERIES_MODE=0 -> purani single-video mode
 SERIES_MIN, SERIES_MAX = int(os.environ.get("SERIES_MIN", "4")), int(os.environ.get("SERIES_MAX", "5"))
 LEAD = pov.LEAD if POV else "jake"                      # series ka "YOU" character
 
