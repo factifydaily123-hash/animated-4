@@ -14,13 +14,13 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-if os.environ.get("STORY_STYLE", "pov").lower() in ("pov", "roblox"):      # flat2d / roblox seedha 1080x1920 par render (720 se upscale nahi -> saaf lines)
+if os.environ.get("STORY_STYLE", "pov").lower() in ("pov", "roblox", "town"):      # flat2d / roblox / town2d seedha 1080x1920 par render (720 se upscale nahi -> saaf lines)   # <-- TOWN
     os.environ.setdefault("TOON_W", "1080")
     os.environ.setdefault("TOON_H", "1920")
 
 import music
 import voice
-from toon import lipsync, flat2d, roblox, cinema
+from toon import lipsync, flat2d, roblox, cinema, town2d      # town2d = flat-2D town (walking people + crowd, no 3D)   # <-- TOWN
 
 if os.environ.get("STUB_WORLD") == "1":                      # PART A ka world.py na ho to test ke liye dev_stub
     from dev_stub import stub_world as world
@@ -41,6 +41,8 @@ HOOK_SECONDS = 2.4
 CAP_WORDS, CAP_CHARS = 5, 27                                  # caption chunk: max lafz / haroof
 if os.environ.get("STORY_STYLE", "pov").lower() == "roblox":  # Roblox reference: ek-ek / do-do lafz bade size mein (retention behtar)
     CAP_WORDS, CAP_CHARS = int(os.environ.get("CAP_WORDS", "2")), 16
+if os.environ.get("STORY_STYLE", "pov").lower() == "town":    # town: 3 lafz ke chunks (characters caption ke upar dikhein)   # <-- TOWN
+    CAP_WORDS, CAP_CHARS = int(os.environ.get("CAP_WORDS", "3")), 22                                                         # <-- TOWN
 FONTS = [os.path.join(HERE, "fonts", "Poppins-Bold.ttf"), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf"]
 _fonts, _spr = {}, {}
 
@@ -343,7 +345,7 @@ def _work(a):
     si, lf = a
     try:
         sc = _S["s"][si]
-        eng = cinema if sc.get("rbx") else (flat2d if sc.get("flat") else world)      # cinema = camera rig + roshni + beats (roblox.py ke upar)
+        eng = town2d if sc.get("town") else (cinema if sc.get("rbx") else (flat2d if sc.get("flat") else world))      # town2d = flat-2D town; cinema = roblox camera rig   # <-- TOWN
         return np.ascontiguousarray(eng.render_scene(lf, FPS, sc, _S["t"][si]))
     except Exception:
         import traceback
@@ -382,17 +384,23 @@ def create(data, out_path):
     t_start = time.time()
     global TRANS
     rbx = data.get("style") == "roblox"                         # Roblox look: toon/roblox.py avatars + maps
-    pov = data.get("style") in ("pov", "roblox")                # reference-video look: koi HUD/hook/subscribe nahi
+    town = data.get("style") == "town"                          # flat-2D town: toon/town2d.py (walk cycles, crowd, mood shifts)   # <-- TOWN
+    pov = data.get("style") in ("pov", "roblox", "town")        # reference-video look: koi HUD/hook/subscribe nahi   # <-- TOWN
     if pov:
         scenes = data["scenes"]
         for sc in scenes:
             sc.setdefault("characters", [])
             sc.setdefault("camera_move", "push_in")
-            if rbx:
+            if town:                                             # <-- TOWN
+                sc["town"] = True                                # <-- TOWN
+            elif rbx:
                 sc["rbx"] = True
             else:
                 sc["flat"] = True
-        TRANS = ["cut", "punch", "cut"] if rbx else ["cut"]
+        TRANS = ["cut", "punch", "cut", "dip"] if town else (["cut", "punch", "cut"] if rbx else ["cut"])   # <-- TOWN
+        if town:                                                 # town: shots ko chalne ka waqt do (awaaz ke baad ~1.6s tak)   # <-- TOWN
+            for k, v in (("LS_LEAD", "0.2"), ("LS_TAIL", "0.25"), ("LS_EXTRA", "1.6"), ("LS_GAP", "0.12")):   # <-- TOWN
+                os.environ.setdefault(k, v)                      # <-- TOWN
     else:
         try:
             scenes = story_gen.clean(data)["scenes"]             # dobara validation (galat naam -> fallback)
@@ -551,14 +559,13 @@ def bisect_right(a, x):
 
 
 def main():
-    script_path = os.environ.get("SCRIPT_JSON", "script.json")     # e.g. SCRIPT_JSON=script_town.json
-    if not os.path.exists(script_path):
-        sys.exit(f"{script_path} nahi mila (pehle story_gen.py chalayein)")
-    data = json.load(open(script_path, encoding="utf-8"))
+    if not os.path.exists("script.json"):
+        sys.exit("script.json nahi mila (pehle story_gen.py chalayein)")
+    data = json.load(open("script.json", encoding="utf-8"))
     credit = create(data, "output.mp4")
     if credit:
         data["description"] = (data.get("description", "") + "\n\n" + credit).strip()
-        json.dump(data, open(script_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(data, open("script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
