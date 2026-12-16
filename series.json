@@ -1,95 +1,52 @@
 {
- "id": "2026-12-15-the-strange-smile-of-your-best",
- "title": "The Strange Smile Of Your Best Friend",
- "topic": "Your best friend finds a glowing golden amulet in the town square and immediately stops speaking, only communicating through eerie blocky gestures and late-nigh",
+ "id": "2026-12-16-the-town-that-counts-down-ever",
+ "title": "The Town That Counts Down Every Sunset",
+ "topic": "You notice glowing numbers appearing on every town sign counting down to zero, while everyone else pretends they are completely invisible.",
  "total_parts": 4,
- "done_parts": 3,
- "hud_label": "AMULET GLOW",
- "hud_value": "10%",
+ "done_parts": 1,
+ "hud_label": "TICKING SECONDS",
+ "hud_value": "00:24:00",
  "cast": [
   "hero",
-  "noob",
-  "ghost",
-  "knight"
+  "jay",
+  "artist",
+  "kid"
  ],
  "arc": [
   {
-   "beat": "You spawn in the town and find noob staring at a glowing golden amulet in the grass, but when he picks it up, his name tag turns bright red and he refuses to look at you.",
-   "choice_a": "Follow him into caves",
-   "choice_b": "Ask the knight for."
+   "beat": "You wake up and see a glowing number 24 on the front door, while Jay acts like nothing is out of the ordinary.",
+   "choice_a": "Ask Jay directly",
+   "choice_b": "Ignore the numbers"
   },
   {
-   "beat": "You follow noob to the dark forest where he builds a strange tower out of stone blocks, and a ghostly voice whispers that noob is no longer alone in his avatar.",
-   "choice_a": "Climb the dark tower",
-   "choice_b": "Run back to town"
+   "beat": "The artist paints a massive canvas showing the exact countdown numbers, but paints over it the moment you walk closer.",
+   "choice_a": "Steal the painting",
+   "choice_b": "Confront the artist"
   },
   {
-   "beat": "The knight tells you that the amulet belongs to an ancient spirit that takes over players who touch it, and you notice noob has started copying your every move.",
-   "choice_a": "Confront noob directly",
-   "choice_b": "Find the ghost spirit"
+   "beat": "The kid runs up to you with a torn note revealing that zero means the town resets its memories entirely.",
+   "choice_a": "Run to the square",
+   "choice_b": "Hide in your home"
   },
   {
-   "beat": "You find the ghost who reveals the shocking truth: noob found the amulet to trap the spirit inside himself so it would never hurt you, and he smiles as the glow fades away.",
+   "beat": "The clock hits zero in the town square and a bright flash reveals you are the only one who remembers the truth.",
    "choice_a": "THE END",
    "choice_b": "THE END"
   }
  ],
- "theme": {
-  "glow": "gold",
-  "grade": "neon",
-  "motif": "golden amulet"
- },
- "state": {
-  "hero": {
-   "prop": "sword",
-   "glow": "gold",
-   "status": "powered",
-   "note": "Scared and hiding near the tower"
-  },
-  "noob": {
-   "prop": "none",
-   "glow": "gold",
-   "status": "cursed",
-   "note": "Holding glowing amulet"
-  },
-  "knight": {
-   "prop": "sword",
-   "glow": "gold",
-   "status": "normal"
-  },
-  "ghost": {
-   "prop": "none",
-   "glow": "gold",
-   "status": "normal"
-  }
- },
+ "theme": {},
+ "state": {},
  "parts": [
   {
    "n": 1,
-   "recap": "Your best friend found a strange golden amulet in the town square and his name tag turned red.",
-   "choice_a": "Follow him",
-   "choice_b": "Tell the knight",
-   "hud_value": "",
-   "date": "2026-12-15"
-  },
-  {
-   "n": 2,
-   "recap": "I followed my best friend to the dark forest where he built a strange tower and a second voice spoke from his mouth.",
-   "choice_a": "Climb the dark tower",
-   "choice_b": "Run back to town",
-   "hud_value": "",
-   "date": "2026-12-15"
-  },
-  {
-   "n": 3,
-   "recap": "The knight warned me about the spirit inside the amulet as my friend started copying my every move.",
-   "choice_a": "Fight the spirit",
-   "choice_b": "Trap it inside",
+   "recap": "You woke up to glowing numbers on your door, but your best friend acted like nothing was there.",
+   "choice_a": "Ask the kid",
+   "choice_b": "Run away now",
    "hud_value": "",
    "date": "2026-12-16"
   }
  ],
- "seed": "genre:friend-mystery",
- "genre": "friend-mystery",
- "style": "roblox"
+ "seed": "genre:countdown",
+ "genre": "countdown",
+ "style": "town"
 }

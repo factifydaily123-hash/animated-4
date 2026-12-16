@@ -334,5 +334,16 @@
   "hud": "AMULET GLOW",
   "date": "2026-12-16",
   "reel_url": "https://www.instagram.com/reel/Dg_91h9z0hX/"
+ },
+ {
+  "topic": "You notice glowing numbers appearing on every town sign counting down to zero, while everyone else pretends they are completely invisible. - part 1",
+  "title": "The Town That Counts Down Every Sunset (Part 1/4)",
+  "seed": "genre:countdown",
+  "series": "2026-12-16-the-town-that-counts-down-ever",
+  "part": 1,
+  "genre": "countdown",
+  "hud": "TICKING SECONDS",
+  "date": "2026-12-16",
+  "reel_url": "https://www.instagram.com/reel/DhAEEhItIF5/"
  }
 ]
