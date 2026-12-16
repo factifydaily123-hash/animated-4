@@ -344,15 +344,14 @@ def fallback_part(n):
     """Offline test (ALLOW_FALLBACK): script_town.json ki poori Part-1 story, har part ke liye."""
     d = json.load(open(os.path.join(HERE, "script_town.json"), encoding="utf-8"))
     sc = [copy.deepcopy(s) for s in d["scenes"] if not s.get("end_card")]
-    raw = {"topic": d["topic"], "title": "The Town Where Nobody Looks At The Clock Tower", "description": "You just moved to a friendly town. But everyone is hiding one rule.",
-           "tags": ["town", "mystery", "storytime"], "music_mood": "mysterious", "recap": "You moved to a town with one strange rule.", "choice_a": "Run away", "choice_b": "Face him",
-           "badge": "DAY 1 · WELCOME HOME"}
+    raw = {"topic": d["topic"], "title": d["title"], "description": d["description"].split("\n")[0], "tags": d["tags"], "music_mood": d["music_mood"],
+           "recap": "Your three second pause saved Mia and silenced the town.", "choice_a": "Show off", "choice_b": "Stay humble", "badge": "HARVEST FAIR"}
     return sc, raw
 
 
-FALLBACK_BIBLE = {"title": "The Town With One Rule", "topic": "you move to a friendly town where nobody looks at the clock tower after dark", "total_parts": 4,
-                  "hud_label": "DAYS LEFT", "hud_start": "7", "cast": ["hero", "neighbor", "mayor", "baker", "kid"],
-                  "arc": [{"beat": "You arrive and learn the one rule", "choice_a": "Run away", "choice_b": "Face him"},
-                          {"beat": "The baker warns you about the mayor", "choice_a": "Trust the baker", "choice_b": "Ask the mayor"},
-                          {"beat": "Someone who looks exactly like you walks the streets", "choice_a": "Follow him", "choice_b": "Hide"},
-                          {"beat": "The truth about the clock tower", "choice_a": "THE END", "choice_b": "THE END"}]}
+FALLBACK_BIBLE = {"title": "The Three Second Power", "topic": "a town laughs at your power to pause one thing for three seconds", "total_parts": 4,
+                  "hud_label": "SECONDS", "hud_start": "3", "cast": ["hero", "girl", "farmer", "baker"],
+                  "arc": [{"beat": "Your tiny power saves your sister", "choice_a": "Show off", "choice_b": "Stay humble"},
+                          {"beat": "The mayor wants to test the power", "choice_a": "Agree", "choice_b": "Refuse"},
+                          {"beat": "Someone tampered with the cart brake", "choice_a": "Investigate", "choice_b": "Tell mayor"},
+                          {"beat": "You catch the culprit with one pause", "choice_a": "THE END", "choice_b": "THE END"}]}
