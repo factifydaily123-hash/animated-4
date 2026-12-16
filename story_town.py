@@ -230,7 +230,7 @@ def _scene(raw, cast, i=0, prev=None):
     if expr in ("shock", "scared") or (expr_to in ("shock", "scared")):
         cam["shake"] = 0.1
         cam["pop"] = [round(vt * 0.45, 2), 0.05]
-    out = {"narration": narr, "duration": dur, "at": at, "mood": mood, "seed": i + 1, "cam": cam, "cast": cast_l, "_shot": shot, "_shot2": prev.get("_shot") if prev else None}
+    out = {"narration": narr, "characters": [], "duration": dur, "at": at, "mood": mood, "seed": i + 1, "cam": cam, "cast": cast_l, "_shot": shot, "_shot2": prev.get("_shot") if prev else None}
     cm = _pick(raw.get("crowd"), CROWDS, "none")
     if cm != "none":
         size = _pick(raw.get("crowd_size"), CROWD_SIZES, "large" if shot == "wide" else "medium")
@@ -313,7 +313,7 @@ def finalize_pov(scenes, raw, S, n):
     lm = lm[-1] if isinstance(lm, list) else lm
     at = last.get("at", "square")
     bx = ZONES.get(at, 1400)
-    scenes.append({"narration": end_narr, "duration": 2.6, "at": at, "mood": lm, "seed": len(scenes) + 1,
+    scenes.append({"narration": end_narr, "characters": [], "duration": 2.6, "at": at, "mood": lm, "seed": len(scenes) + 1,
                    "cam": {"x0": bx, "x1": bx, "z0": 1.3, "z1": 1.4},
                    "cast": [{"id": "hero", "who": "hero", "x": bx - 70, "lane": 0.9, "face": 1, "expr": "scared" if not final else "smile"}],
                    "end_card": card})
