@@ -88,6 +88,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STORY_STYLE: town            # pov | roblox | town  (town = flat-2D town: chalte log + bheed)
+          TOWN_FORMAT: rule            # rule = "ajeeb rule + sab gayab" short (12-25s) | story = lambi 46-56s kahani
           TOWN_SINGLE: "1"             # 1 = roz ek video = poori kahani (koi Part / A-or-B card nahi) | 0 = purani multi-part series
           SERIES_MODE: "1"             # sirf TOWN_SINGLE=0 par kaam aata hai
           SERIES_MIN: "4"
