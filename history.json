@@ -383,5 +383,13 @@
   "genre": "lying",
   "date": "2026-12-16",
   "reel_url": "https://www.instagram.com/reel/DhAWc3EB7hL/"
+ },
+ {
+  "topic": "A town where speaking a single word causes instant disappearance.",
+  "title": "Do Not Speak A Word In This Town",
+  "seed": "genre:talking",
+  "genre": "talking",
+  "date": "2026-12-16",
+  "reel_url": "https://www.instagram.com/reel/DhAZl35wfls/"
  }
 ]
