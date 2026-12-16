@@ -216,7 +216,7 @@ def _path(move, x, lane, dd, i):
     if move in ("walk_away", "run_away"):
         return [[0, X(x), lane], [T, X(x + dirn * dist), lane]], dirn, dirn
     if move in ("walk_toward", "run_toward"):                      # straight at the camera: the person grows bigger, front view
-        l0, l1 = max(.50, lane - (.36 if run else .30)), min(.95, lane + .07)
+        l0, l1 = max(.66, lane - (.22 if run else .18)), min(.95, lane + .07)      # never closer to the crowd lanes (<= .60) than .66
         return [[0, X(x - dirn * dist * .15), l0], [T, X(x + dirn * dist * .12), l1]], dirn, 0
     if move == "pace":
         return [[0, X(x - 70), lane], [round(T * .35, 2), X(x + 90), lane], [round(T * .7, 2), X(x - 40), lane], [T, X(x + 60), lane]], 1, 1
@@ -327,8 +327,9 @@ def _scene(raw, cast, i=0, prev=None):
     elif shot == "low":
         cam.update(roll0=-2.5 * sgn, roll1=-2.5 * sgn)
     if feeling in ("shock", "scared", "angry"):                       # impact: shake + pop + dutch tilt
-        cam["shake"] = 0.1
-        cam["pop"] = [round(vt * 0.45, 2), 0.06]
+        cam["shake"] = 0.06                                           # one short decaying hit at the reveal (not for the whole shot)
+        cam["pop"] = [round(vt * 0.45, 2), 0.05]
+        cam["shake_t"] = cam["pop"][0]
         if shot not in ("orbit", "low"):
             cam["roll0"], cam["roll1"] = 0.0, 3.5 * sgn
     out = {"narration": narr, "characters": [], "duration": dur, "design_dur": dur, "at": at, "mood": mood, "seed": i + 1, "cam": cam, "cast": cast_l,
@@ -338,10 +339,10 @@ def _scene(raw, cast, i=0, prev=None):
     # ---- comic emote icon above the main person at the reveal
     emo = _pick(raw.get("emote"), EMOTES)
     if not emo or emo == "none":
-        emo = AUTO_EMOTE.get(feeling) or ACT_EMOTE.get(act if not moving else "auto")
+        emo = AUTO_EMOTE.get(feeling)                                     # icons only for real shock / fear / anger beats (no constant "?" icons)
     if emo and emo != "none":
         t0 = round(vt * .5, 2) if expr_to else .35
-        focus["emote"] = {"k": emo, "t0": t0, "t1": round(t0 + 1.7, 2)}
+        focus["emote"] = {"k": emo, "t0": t0, "t1": round(t0 + 1.0, 2)}
     say = _txt(raw.get("say"), 3)
     if say:
         focus["bubble"] = {"text": say[:20], "t0": 0.5, "t1": round(vt + 0.8, 2)}
@@ -349,7 +350,7 @@ def _scene(raw, cast, i=0, prev=None):
     if cm != "none":
         size = _pick(raw.get("crowd_size"), CROWD_SIZES, "large" if shot == "wide" else "medium")
         x0 = max(80, base - 260)
-        c = {"n": CROWD_N[size], "x0": x0, "x1": min(2350, base + 560), "lanes": [0.3, 0.95], "mode": cm}
+        c = {"n": CROWD_N[size], "x0": x0, "x1": min(2350, base + 560), "lanes": [0.30, 0.60], "mode": cm}
         if cm not in ("walk", "run"):
             c["focus"] = base
         out["crowd"] = c
@@ -591,6 +592,38 @@ def rule_events(narr):
     return ev
 
 
+ROLE_SPOT = {"baker": "BAKERY", "mayor": "stage", "farmer": "cart", "mailman": "street", "cop": "street", "kid": "fountain", "grandpa": "fountain", "artist": "square", "teacher": "square"}
+
+
+def _spot(role, at, base):
+    """The place that fits a role (baker at the bakery, mayor at the stage ...) so the picture matches the narration."""
+    key = ROLE_SPOT.get(role)
+    if not key:
+        return at, base
+    if key in ZONES:
+        return key, ZONES[key]
+    try:
+        from toon import town_env as E
+        xs = [it["x"] for it in E.world() if it["k"] == "shop" and it.get("name") == key and it["x"] > 1000]
+        if xs:
+            x = xs[0]
+            return min(ZONES, key=lambda z: abs(ZONES[z] - x)), x
+    except Exception:
+        pass
+    return "shops", ZONES["shops"]
+
+
+MOOD_LEVEL = {"day": 0, "golden": 1, "gloomy": 1, "dusk": 2, "night": 3}
+
+
+def _vanish_time(narr, vt, dur):
+    """Second at which the poof happens = when the narrator says gone / disappeared (not before the word)."""
+    words = narr.split()
+    idx = next((k for k, w in enumerate(words) if VANISH_RE.search(w)), None)
+    frac = .55 if idx is None else (idx + .6) / max(1, len(words))
+    return round(min(max(vt * frac + .12, .9), dur - 1.0), 2)
+
+
 def _rule_scene(raw, cast, i, prev, state):
     """One rule-mode scene. state = {'gone': set(roles gone), 'crowd_gone': bool, 'hero_gone': bool} is updated. Picture always == narration."""
     narr = _txt(raw.get("narration"), 14)
@@ -600,9 +633,12 @@ def _rule_scene(raw, cast, i, prev, state):
     base = ZONES[at]
     mood = _pick(raw.get("mood"), MOODS, "day")
     ev = rule_events(narr)
+    new_roles = [r for r in ev["roles"] if r not in state["gone"]]
+    if len(new_roles) == 1 and not ev["all"] and not ev["empty"]:    # a victim scene happens where that person belongs
+        at, base = _spot(new_roles[0], at, base)
     vt = len(narr.split()) / WPS + .3
-    dur = round(min(max(vt + 1.2, 2.6), 5.0), 1)
-    t_v = round(min(max(vt * .55, .9), dur - 1.0), 2)                 # the poof happens while the narrator says the word
+    dur = round(min(max(vt + 1.4, 2.8), 5.2), 1)
+    t_v = _vanish_time(narr, vt, dur)                                 # the poof happens exactly on the spoken word
     seen = [r for r in ev["roles"] if r not in state["gone"]]
     people = list(dict.fromkeys(seen))
     focus = _who(raw.get("who"), cast) or LEAD
@@ -655,15 +691,17 @@ def _rule_scene(raw, cast, i, prev, state):
     crowd = {"n": 7, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.60], "mode": "walk"}
     cm = _pick(raw.get("crowd"), CROWDS, "none")
     if cm not in ("none", "walk", "run"):
-        crowd = {"n": 12, "x0": max(80, base - 300), "x1": min(2350, base + 560), "lanes": [0.30, 0.95], "mode": cm, "focus": base}
+        crowd = {"n": 12, "x0": max(80, base - 300), "x1": min(2350, base + 560), "lanes": [0.30, 0.60], "mode": cm, "focus": base}
     if ev["empty"] and not state["crowd_gone"]:                        # "the town is empty": the last people poof away right at the start
-        out["crowd"] = {"n": 12, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.95], "mode": "worry", "focus": base, "vanish_t": .25}
+        out["crowd"] = {"n": 12, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.60], "mode": "worry", "focus": base, "vanish_t": .25}
         state["crowd_gone"] = True
     elif ev["empty"] or (state["crowd_gone"] and not ev["all"]):
         pass                                                           # empty town: no crowd at all
     else:
         if ev["all"]:
-            crowd = {"n": 16, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.95], "mode": "worry", "focus": base, "vanish_t": t_v}
+            crowd = {"n": 16, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.60], "mode": "worry", "focus": base, "vanish_t": t_v}
+        if any(c.get("vanish") is not None for c in cast_l) and crowd.get("mode") in ("walk", "idle") and not ev["all"]:
+            crowd.update(n=9, react="gasp", react_t=t_v, focus=base)        # the townspeople notice and gasp when someone vanishes
         out["crowd"] = crowd
     # ---- camera: static & wide enough that the person who vanishes is always in the frame
     n_vis = len(cast_l)
@@ -675,8 +713,10 @@ def _rule_scene(raw, cast, i, prev, state):
     if ev["empty"]:
         z0, z1 = 1.0, 1.12                                             # slow push into the empty street
     cam = {"x0": cx, "x1": cx + (24 if i % 2 else -24), "z0": z0, "z1": z1, "ty0": _ty(z0, .86, h0), "ty1": _ty(z1, .86, h1)}
-    if any(c.get("vanish") is not None for c in cast_l):
-        cam["shake"] = .05
+    if any(c.get("vanish") is not None for c in cast_l):              # small hit exactly at the poof, then calm again
+        cam["shake"] = .06 if ev["all"] else .035
+        cam["shake_t"] = t_v
+        cam["pop"] = [t_v, .025]
     out["cam"] = cam
     fx = _pick(raw.get("fx"), FXS, "none")
     if ev["empty"] and fx == "none":
@@ -718,6 +758,16 @@ def clean_rule(d, cast, S=None):
         raise ValueError(f"too long: ~{total:.0f}s (max {MAX_SEC:.0f}s). Use fewer / shorter scenes")
     if total < MIN_SEC:
         raise ValueError(f"too short: ~{total:.0f}s (min {MIN_SEC:.0f}s)")
+    lvl, cur = 0, None
+    for s in scenes:                                                   # lighting never jumps backwards and always eases from the previous scene's light
+        m = s["mood"] if isinstance(s["mood"], str) else s["mood"][-1]
+        if MOOD_LEVEL.get(m, 0) < lvl:
+            m = cur
+        if cur is not None and m != cur:
+            s["mood"] = [cur, m]
+        else:
+            s["mood"] = m
+        lvl, cur = max(lvl, MOOD_LEVEL.get(m, 0)), m
     for k, s in enumerate(scenes):
         s["seed"] = k + 1
         for key in ("_shot", "_shot2", "_ev"):
