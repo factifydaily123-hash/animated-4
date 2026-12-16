@@ -189,6 +189,14 @@ def world():
     for x in (120, 520, 920, 1050, 1450, 1850, 2000, 2400, 2800):
         it.append(dict(k="lamp", x=x, lane=.46))
     it.append(dict(k="cart", x=2250, lane=.52))
+    it.append(dict(k="bunting", x=1000, lane=.03, x0=1000, x1=1900, h=250))                    # festival flags over the square
+    it.append(dict(k="bunting", x=2000, lane=.03, x0=1990, x1=2900, h=235))
+    for x, sd in ((1290, 1), (1850, 2)):                                                      # market stalls in the plaza
+        it.append(dict(k="stall", x=x, lane=.36, s=sd))
+    for x in (1090, 1510, 1790):
+        it.append(dict(k="planter", x=x, lane=.44))
+    for x in (200, 560, 880):                                                                 # flower planters on the home street too
+        it.append(dict(k="planter", x=x, lane=.42))
     for x in (260, 700, 1090, 1790, 2120, 2640):
         it.append(dict(k="bush", x=x, lane=.40, w=46))
     for x in (60, 300, 760, 1260, 1480, 1880, 2160, 2560, 2900):   # foreground silhouettes (slower than ground = parallax)
@@ -201,6 +209,15 @@ def world():
 def _lit(it, pal): return ((it["s"] * 37) % 100) / 100.0 < pal["lit"]
 
 
+def _shade_side(img, x0, y0, x1, y1, ow):
+    """Darken the right strip of a wall (cheap form shading)."""
+    xa, xb, ya, yb = max(0, int(x0)), min(W, int(x1)), max(0, int(y0)), min(H, int(y1))
+    if xb <= xa or yb <= ya:
+        return
+    roi = img[ya:yb, xa:xb].astype(np.float32)
+    img[ya:yb, xa:xb] = (roi * .82 + np.array((30, 24, 60), np.float32) * .18).astype(np.uint8)
+
+
 def d_house(img, c, it, t, em, pal):
     k = c.k(LS(it["lane"])); sx, gy = c.X(it["x"]), c.Y(GYL(it["lane"]))
     w = it["w"] * k
@@ -208,10 +225,13 @@ def d_house(img, c, it, t, em, pal):
         return
     h, ow = w, max(2, int(2 * k))
     x0, x1 = sx - w / 2, sx + w / 2
+    shadow(img, sx + w * .14, gy + 3 * k, w * .62, w * .075, .30)                       # contact shadow (sun from the left)
     rrect(img, x1 - .30 * w, gy - h * 1.55, x1 - .17 * w, gy - h * 1.2, 1, (150, 110, 100), ow)
     rrect(img, x0, gy - h, x1, gy, 2, it["wall"], ow)
     rrect(img, x0, gy - h * .2, x1, gy, 2, mix(it["wall"], it["roof"], .45), ow)
+    _shade_side(img, x1 - .22 * w, gy - h, x1, gy, ow)                                   # shaded wall side = volume
     poly(img, [(x0 - .08 * w, gy - h), (x1 + .08 * w, gy - h), (x1 - .12 * w, gy - h * 1.40), (x0 + .12 * w, gy - h * 1.40)], it["roof"], ow)
+    poly(img, [(x1 + .08 * w, gy - h), (x1 - .12 * w, gy - h * 1.40), (x1 - .30 * w, gy - h * 1.40), (x1 - .18 * w, gy - h)], mix(it["roof"], (40, 30, 60), .25), 0)   # darker roof plane
     rrect(img, sx - .07 * w, gy - h * .52, sx + .07 * w, gy, 2, (120, 84, 70), ow)
     lit = _lit(it, pal)
     for sd in (-1, 1):
@@ -231,7 +251,9 @@ def d_shop(img, c, it, t, em, pal):
     h, ow = w * .95, max(2, int(2 * k))
     x0, x1 = sx - w / 2, sx + w / 2
     wall = WALLS[(it["s"] + 2) % 6]
+    shadow(img, sx + w * .12, gy + 3 * k, w * .60, w * .07, .28)
     rrect(img, x0, gy - h, x1, gy, 2, wall, ow)
+    _shade_side(img, x1 - .16 * w, gy - h, x1, gy, ow)
     rrect(img, x0 - .03 * w, gy - h * 1.07, x1 + .03 * w, gy - h * .96, 2, mix(wall, (90, 80, 90), .5), ow)
     a, b = AWN[it["s"] % 3]
     n = 6
@@ -253,7 +275,8 @@ def d_tree(img, c, it, t, em, pal):
     r = it["r"] * k
     if sx + r * 1.4 < -40 or sx - r * 1.4 > W + 40:
         return
-    F._tree(img, sx + math.sin(t * 1.3 + it["s"]) * r * .018, gy - 1.25 * r, r, it["s"])
+    shadow(img, sx + r * .30, gy + 2 * k, r * .85, r * .15, .30)
+    F._tree(img, sx + math.sin(t * .9 + it["s"]) * r * .010, gy - 1.25 * r, r, it["s"])        # gentler sway (was fast = shimmer)
 
 
 def d_fence(img, c, it, t, em, pal):
@@ -382,8 +405,60 @@ def d_cart(img, c, it, t, em, pal):
         poly(img, [(xa, gy - 96 * k), (xb, gy - 96 * k), (sx + (xb - sx) * .1, gy - 130 * k), (sx + (xa - sx) * .1, gy - 130 * k)], (214, 70, 64) if i % 2 == 0 else (250, 244, 232), max(1, int(k)))
 
 
+def d_bunting(img, c, it, t, em, pal):
+    """Festival flags strung across the square, gently swaying; bulbs glow at dusk/night."""
+    k = c.k(LS(it["lane"])); y0 = c.Y(GYL(it["lane"])) - it["h"] * k
+    xa, xb = c.X(it["x0"]), c.X(it["x1"])
+    if xb < -40 or xa > W + 40:
+        return
+    cols = ((226, 70, 70), (244, 190, 72), (74, 140, 220), (96, 190, 110), (232, 120, 170))
+    n = int((it["x1"] - it["x0"]) / 46)
+    pts = []
+    for i in range(n + 1):
+        u = i / n
+        pts.append((lerp(xa, xb, u), y0 + 26 * k * math.sin(u * math.pi) + math.sin(t * 1.2 + i) * 1.2 * k))
+    cv2.polylines(img, [np.array(pts, np.int32).reshape(-1, 1, 2)], False, OUT, max(1, int(2 * k)), cv2.LINE_AA)
+    for i, (px, py) in enumerate(pts[:-1]):
+        if -30 < px < W + 30:
+            sw = math.sin(t * 1.6 + i * .8) * 2.5 * k
+            poly(img, [(px, py), (px + 22 * k, py + 2 * k), (px + 11 * k + sw, py + 26 * k)], cols[i % 5], max(1, int(1.4 * k)))
+            if pal["lamp"] > .3 and i % 3 == 0:
+                em.append(("lamp", (px, py, 38 * k), pal["lamp"] * .7))
+
+
+def d_planter(img, c, it, t, em, pal):
+    k = c.k(LS(it["lane"])); sx, gy = c.X(it["x"]), c.Y(GYL(it["lane"]))
+    if not -80 < sx < W + 80:
+        return
+    ow = max(2, int(1.8 * k))
+    shadow(img, sx + 6 * k, gy + 2 * k, 40 * k, 7 * k, .25)
+    rrect(img, sx - 34 * k, gy - 24 * k, sx + 34 * k, gy, 3, (176, 112, 84), ow)
+    for i, col in enumerate(((236, 96, 120), (250, 214, 90), (250, 244, 232), (236, 130, 60), (190, 120, 220))):
+        fx = sx - 26 * k + i * 13 * k
+        cv2.line(img, (int(fx), int(gy - 22 * k)), (int(fx), int(gy - 40 * k)), (72, 128, 70), max(1, int(1.6 * k)), cv2.LINE_AA)
+        circ(img, (fx, gy - 42 * k + math.sin(t * 1.5 + i) * .8 * k), 7 * k, col, max(1, int(1.3 * k)))
+
+
+def d_stall(img, c, it, t, em, pal):
+    k = c.k(LS(it["lane"])); sx, gy = c.X(it["x"]), c.Y(GYL(it["lane"]))
+    if not -120 < sx < W + 120:
+        return
+    ow = max(2, int(2 * k))
+    shadow(img, sx + 8 * k, gy + 2 * k, 66 * k, 9 * k, .26)
+    for dx in (-52, 52):
+        rrect(img, sx + dx * k - 3 * k, gy - 118 * k, sx + dx * k + 3 * k, gy, 1, (130, 88, 64), ow)
+    rrect(img, sx - 56 * k, gy - 56 * k, sx + 56 * k, gy - 8 * k, 3, (190, 138, 96), ow)           # counter
+    for i, col in enumerate(((226, 70, 70), (250, 190, 70), (110, 190, 100), (226, 70, 70), (250, 190, 70), (110, 190, 100))):   # fruit / goods
+        circ(img, (sx - 42 * k + i * 17 * k, gy - 62 * k), 7 * k, col, max(1, int(1.3 * k)))
+    a, b = AWN[it["s"] % 3]
+    for i in range(6):
+        xa, xb = sx - 64 * k + 128 * k * i / 6, sx - 64 * k + 128 * k * (i + 1) / 6
+        poly(img, [(xa, gy - 112 * k), (xb, gy - 112 * k), (xb + 2 * k, gy - 90 * k), (xa - 2 * k, gy - 90 * k)], a if i % 2 == 0 else b, max(1, int(1.4 * k)))
+
+
 DRAW = {"house": d_house, "shop": d_shop, "tree": d_tree, "fence": d_fence, "mail": d_mail, "bush": d_bush, "fgbush": d_fgbush, "lamp": d_lamp,
-        "bench": d_bench, "fountain": d_fountain, "stage": d_stage, "clock": d_clock, "cart": d_cart}
+        "bench": d_bench, "fountain": d_fountain, "stage": d_stage, "clock": d_clock, "cart": d_cart,
+        "bunting": d_bunting, "planter": d_planter, "stall": d_stall}
 
 
 # ------------------------------------------------------------------ backdrop + ground + emissive + fx
@@ -465,9 +540,10 @@ def ground(img, c, pal, t):
 
 
 def grade(img, pal):
-    a = np.array(pal["amb"][::-1][::-1], np.float32)             # RGB canvas
-    if abs(a - 1).max() > .01:
-        img[:] = np.clip(img.astype(np.float32) * a, 0, 255).astype(np.uint8)
+    a = np.array(pal["amb"], np.float32)                         # RGB canvas
+    f = img.astype(np.float32) * a
+    f = (f - 128.0) * 1.07 + 128.0                               # a little contrast so it is not flat
+    img[:] = np.clip(f, 0, 255).astype(np.uint8)
 
 
 def emissive(img, em, pal):
