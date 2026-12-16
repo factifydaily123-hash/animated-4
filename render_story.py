@@ -20,7 +20,7 @@ if os.environ.get("STORY_STYLE", "pov").lower() in ("pov", "roblox", "town"):   
 
 import music
 import voice
-from toon import lipsync, flat2d, roblox, cinema, town2d      # town2d = flat-2D town (walking people + crowd, no 3D)   # <-- TOWN
+from toon import lipsync, flat2d, roblox, cinema, town2d, town3d_scene      # town2d = flat-2D town (walking people + crowd, no 3D)   # <-- TOWN
 
 if os.environ.get("STUB_WORLD") == "1":                      # PART A ka world.py na ho to test ke liye dev_stub
     from dev_stub import stub_world as world
@@ -345,6 +345,12 @@ def _work(a):
     si, lf = a
     try:
         sc = _S["s"][si]
+        if sc.get("town") and os.environ.get("TOWN_ENGINE", "3d").lower() == "3d":      # REAL 3D town (toon/town3d_scene.py); any error -> flat 2D for that frame
+            try:
+                return np.ascontiguousarray(town3d_scene.render_scene(lf, FPS, sc, _S["t"][si]))
+            except Exception:
+                import traceback
+                traceback.print_exc()
         eng = town2d if sc.get("town") else (cinema if sc.get("rbx") else (flat2d if sc.get("flat") else world))      # town2d = flat-2D town; cinema = roblox camera rig   # <-- TOWN
         return np.ascontiguousarray(eng.render_scene(lf, FPS, sc, _S["t"][si]))
     except Exception:
