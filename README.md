@@ -106,7 +106,7 @@ Tweak:
 - Offline test: `STORY_STYLE=roblox ALLOW_FALLBACK=1 python story_gen.py && STORY_STYLE=roblox BG_OFFLINE=1 VOICE_ENGINE=fake python render_story.py` (baad mein `series_test.json` delete).
 
 ## v15: flat-2D TOWN (STORY_STYLE=town) - houses, crowd, walk cycles, mood shifts (NO 3D)
-- **Engine**: `toon/town2d.py` (scene render + 2D camera) | `toon/town_env.py` (town world, moods, parallax, weather) | `toon/town_actors.py` (people, walk cycle, crowd). Same flat look as `flat2d.py` (cream faces via `flat2d._face`, thick dark outline). `town3d.py` is NOT used.
+- **Engine**: `toon/town2d.py` (scene render + 2D camera) | `toon/town_env.py` (town world, moods, parallax, weather) | `toon/town_actors.py` (people, walk cycle, crowd). Same flat look as `flat2d.py` (cream faces via `flat2d._face`, thick dark outline). Default engine is now REAL 3D: `toon/town3d_scene.py` (scene adapter) on `toon/town3d.py` (textured 3D town + perspective camera) with block avatars; set `TOWN_ENGINE=2d` to go back to the flat engine.
 - **Town**: residential street (houses, fences, trees, mailboxes), plaza (fountain, clock tower, benches, stage with banner, shops), shop street (awnings, signs, food cart), hills + skyline + clouds, foreground bushes (parallax).
 - **Scale**: people ~150 units, houses ~250, trees ~215; depth lanes (`LS()`) shrink far people, so nobody is ever taller than a house/tree and feet always sit on the path/plaza (+ ground shadow).
 - **Walking**: leg IK (knee bends, foot lifts only while swinging), opposite arm swing, body bob, lean when running, turning when direction changes. Cadence follows the DISTANCE walked (no foot sliding); smoothed start/stop. Paths: `"path": [[t, x, lane], ...]`.
