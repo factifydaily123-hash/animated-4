@@ -332,7 +332,7 @@ def _scene(raw, cast, i=0, prev=None):
         cam["shake_t"] = cam["pop"][0]
         if shot not in ("orbit", "low"):
             cam["roll0"], cam["roll1"] = 0.0, 3.5 * sgn
-    out = {"narration": narr, "characters": [], "duration": dur, "design_dur": dur, "at": at, "mood": mood, "seed": i + 1, "cam": cam, "cast": cast_l,
+    out = {"narration": narr, "characters": [], "duration": dur, "design_dur": dur, "at": at, "base": base, "mood": mood, "seed": i + 1, "cam": cam, "cast": cast_l,
            "_shot": shot, "_shot2": prev.get("_shot") if prev else None}
     if expr_to and expr_to != expr:
         focus["exprs"] = [[round(vt * 0.5, 2), expr_to]]
@@ -685,8 +685,10 @@ def _rule_scene(raw, cast, i, prev, state):
     if ev["all"]:
         state["crowd_gone"] = True
         state["gone"].update(ROLE_WORDS)
-    out = {"narration": narr, "characters": [], "duration": dur, "design_dur": dur, "at": at, "mood": mood, "seed": i + 1, "cast": cast_l,
+    out = {"narration": narr, "characters": [], "duration": dur, "design_dur": dur, "at": at, "base": base, "mood": mood, "seed": i + 1, "cast": cast_l,
            "_shot": "mid", "_shot2": None, "_ev": ev}
+    if len(new_roles) == 1 and not ev["all"] and not ev["empty"] and new_roles[0] in ROLE_SPOT:
+        out["spot"] = ROLE_SPOT[new_roles[0]]                              # 3D engine: baker -> bakery street, mayor -> plaza ...
     # ---- crowd: stays in the background until the whole town vanishes; none in the empty-town shot
     crowd = {"n": 7, "x0": max(80, base - 420), "x1": min(2350, base + 620), "lanes": [0.30, 0.60], "mode": "walk"}
     cm = _pick(raw.get("crowd"), CROWDS, "none")
