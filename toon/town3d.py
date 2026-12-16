@@ -31,9 +31,9 @@ ENABLED = os.environ.get("TOWN3D", "1") != "0"
 NEAR = 0.25
 HFOV = 62.0
 F = (W / 2) / math.tan(math.radians(HFOV) / 2)
-SHOT = {"close": 0.50, "mid": 0.31, "far": 0.21}
-YF = {"close": 0.78, "mid": 0.665, "far": 0.62}          # foot ki screen height (H ka hissa)
-EYE = {"close": 1.30, "mid": 1.30, "far": 1.75}          # camera ki unchai (meter)
+SHOT = {"close": 0.50, "mid": 0.31, "far": 0.21, "wide": 0.145}
+YF = {"close": 0.78, "mid": 0.665, "far": 0.62, "wide": 0.60}          # foot ki screen height (H ka hissa)
+EYE = {"close": 1.30, "mid": 1.30, "far": 1.75, "wide": 1.9}          # camera ki unchai (meter)
 CHAR_H = 1.95                                            # avatar ki asli unchai (meter)
 HEIGHT_K = {"kid": 0.78, "host": 1.9}
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "Poppins-Bold.ttf")
@@ -358,7 +358,7 @@ def _facade(kind, seed, pal):
             em[226:372, 30:330] = (gl * 0.85).astype(np.uint8)
         _door(img, em, 356, 232, 96, 156, (60, 44, 40), night, False)
         cv2.rectangle(img, (362, 240), (446, 330), (120, 150, 180), -1)
-        _text(img, em, rr.choice(SIGNS), w // 2, 152, 38, (255, 226, 150), lit_p > 0.3)
+        _text(img, em, SIGNS[seed % len(SIGNS)], w // 2, 152, 38, (255, 226, 150), lit_p > 0.3)
     # side wall
     sw_h = h
     side = _wall(wall_kind, sw_h, 576, col, seed + 11)
@@ -544,8 +544,8 @@ def _lib(bg):
     for i, k in enumerate(("h_brick", "h_siding", "h_stucco", "h_siding", "h_brick", "h_stucco")):
         f, s, mh, col = _facade(k, 100 + i * 17, pal)
         L["houses"].append(dict(front=f, side=s, h=mh, col=col, roof=_roof_tex(rr_pick(i), 300 + i), wall=col))
-    for i in range(4):
-        f, s, mh, col = _facade("shop", 500 + i * 23, pal)
+    for i, sd_ in enumerate((501, 500, 523, 545)):                    # signs: BAKERY, CAFE, MARKET, BOOKS
+        f, s, mh, col = _facade("shop", sd_, pal)
         L["shops"].append(dict(front=f, side=s, h=mh, col=col, wall=col))
     for i in range(2):
         f, s, mh, col = _facade("apt", 700 + i * 31, pal)
@@ -571,7 +571,7 @@ def _world(bg):
         return _WORLDS[bg]
     pal = PAL[bg]
     L = _lib(bg)
-    rr = random.Random(zlib.crc32(("w" + bg).encode()))
+    rr = random.Random(zlib.crc32(b"w-town"))          # ONE layout for all lights: same buildings in every scene
     units, sprites, boxes, lamps = [], [], [], []
     for side in (-1, 1):
         z = -46.0 + (4.0 if side > 0 else 0.0)
@@ -637,7 +637,7 @@ def _world(bg):
 
 # ============================================================================================ camera rig
 class Rig:
-    def __init__(s, bg, scene, chars, shot, cam_name, t, dur, beats, shake):
+    def __init__(s, bg, scene, chars, shot, cam_name, t, dur, beats, shake, zf=None, dirn=None, yaw0=0.0):
         s.bg = bg if bg in PAL else "town"
         s.pal = PAL[s.bg]
         s.shot = shot if shot in SHOT else "mid"
@@ -648,6 +648,8 @@ class Rig:
         else:
             s.dirn = 1 if rr.random() < 0.55 else -1
             s.zf = rr.choice((8, 20, 33, 86, 100, 114, 128)) + rr.uniform(-2, 2)
+        if zf is not None:                                               # caller fixes the place (same street / plaza for the same location)
+            s.zf, s.dirn = float(zf), (dirn or 1)
         n = max(1, min(len(chars), 4))
         s.frac = SHOT[s.shot] * (0.85 if n >= 3 else 1.0)
         d0 = F * CHAR_H / (H * s.frac)
@@ -670,10 +672,9 @@ class Rig:
             th = 0.30 * math.sin((u - 0.5) * math.pi)
             d *= 0.94 + 0.06 * e
         elif c == "handheld":
-            th = 0.012 * math.sin(t * 2.1 + seed)
-            lat = 0.035 * math.sin(t * 5.3 + seed) + 0.02 * math.sin(t * 11.7)
-            ph = 0.008 * math.sin(t * 6.1 + seed * 2)
-            roll = 0.5 * math.sin(t * 3.7 + seed)
+            th = 0.012 * math.sin(t * 1.1 + seed)
+            lat = 0.03 * math.sin(t * 1.7 + seed)
+            ph = 0.004 * math.sin(t * 1.9 + seed * 2)
             d *= 0.97 + 0.04 * e
         elif c == "crash_in":
             d *= 1.0 - 0.38 * _eo(t / 0.40) - 0.03 * u
@@ -693,9 +694,14 @@ class Rig:
                 k = math.exp(-dt / 0.16)
                 d *= 1 - 0.035 * k
                 roll += (1 if int(b * 10) % 2 else -1) * 0.9 * k
-        if shake:
-            lat += 0.025 * math.sin(t * 47) + 0.015 * math.sin(t * 83)
-            ph += 0.006 * math.sin(t * 61)
+        if shake:                                                        # ONE short decaying hit at the impact moment (amp, t_impact) - never constant jitter
+            amp, t0 = shake if isinstance(shake, (tuple, list)) else (1.0, 0.0)
+            dt = t - t0
+            if 0 <= dt < 0.55:
+                k = math.exp(-dt * 7.5) * min(1.0, dt / 0.03) * amp
+                lat += 0.035 * math.sin(dt * 46) * k
+                ph += 0.008 * math.sin(dt * 39) * k
+        th += yaw0
         d = max(d, 0.9)
         s.yawb = 0.0 if s.dirn > 0 else math.pi
         yawc = s.yawb + th
@@ -1003,9 +1009,9 @@ def _ground(img, rig, t, lib, shmask, lamps_on):
         c = cv2.remap(tile, mu, mv, cv2.INTER_LINEAR).astype(np.float32)
         np.copyto(col, c, where=mask[..., None])
     samp("asphalt", 2.5, road)
-    samp("paver", 2.0, curb | walk)
+    samp("paver", 1.1, curb | walk)
     samp("grass", 3.0, grass)
-    samp("cobble", 2.0, plaza)
+    samp("cobble", 0.8, plaza)
     col[curb] *= 1.22
     mz = np.mod(wzF, 8.0)
     dash = road & (ax < 0.09) & (mz < 4.2)
@@ -1271,7 +1277,10 @@ def draw(base, rig, t, actors, crowd="ambient", pre_hook=None):
     for sp in world["sprites"]:
         if math.hypot(sp["x"] - cp[0], sp["z"] - cp[2]) < maxd + 40:
             sprites.append(sp)
+    clr = getattr(rig, "clear_r", 0.0)
     for b in world["boxes"]:
+        if clr and b["k"] == "car" and abs(b["z"] - rig.zf) < clr:      # no parked car in the shot's own stretch of street (never blocks the subject)
+            continue
         if math.hypot(b["x"] - cp[0], b["z"] - cp[2]) < maxd:
             boxes.append(b)
     for lm in world["lamps"]:
