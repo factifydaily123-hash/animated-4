@@ -375,5 +375,13 @@
   "genre": "forbidden-place",
   "date": "2026-12-16",
   "reel_url": "https://www.instagram.com/reel/DhATjRZOpAy/"
+ },
+ {
+  "topic": "In this town, if anyone tells a lie, they disappear instantly.",
+  "title": "The Town Where Every Lie Makes You Disappear",
+  "seed": "genre:lying",
+  "genre": "lying",
+  "date": "2026-12-16",
+  "reel_url": "https://www.instagram.com/reel/DhAWc3EB7hL/"
  }
 ]
