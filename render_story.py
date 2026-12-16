@@ -432,7 +432,9 @@ def create(data, out_path):
     v44 = np.interp(np.linspace(0, len(vox), int(len(vox) * music.SR / voice.SR), endpoint=False), np.arange(len(vox)), vox).astype(np.float32)
     ev = []
     for i, (s, nf) in enumerate(zip(scenes, infos)):
-        if not rbx and i and TRANS[i % len(TRANS)] != "cut":
+        for pos, name, g in s.get("sfx") or []:                   # per-scene sound cues, position = fraction of the scene
+            ev.append((nf["start"] + float(pos) * nf["hold"], name, float(g)))
+        if not rbx and i and (s.get("trans") or TRANS[i % len(TRANS)]) != "cut":
             ev.append((nf["start"] + 0.02, "whoosh", 0.18))
         if s.get("camera_move") == "closeup_shake":
             ev.append((nf["start"] + 0.05, "thud", 0.8))
