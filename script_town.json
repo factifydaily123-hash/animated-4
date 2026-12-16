@@ -1,131 +1,1647 @@
 {
  "style": "town",
- "topic": "the town that never looks at the clock tower after dark",
- "title": "The Town Where Nobody Looks At The Clock Tower (Part 1)",
+ "topic": "a town laughs at your power to pause one thing for three seconds until it saves your sister",
+ "title": "Everyone Laughed At My 3 Second Power",
  "hook_text": "",
- "description": "You just moved to a friendly town. But everyone is hiding one rule.\n\nA or B? Comment below and follow for Part 2.\n\n#shorts #storytime #whatif #animation #mystery",
- "tags": ["storytime", "mystery", "animation", "town", "shorts"],
- "music_mood": "mysterious",
+ "description": "Your power only pauses one thing for three seconds. Guess who stopped laughing.\n\n#shorts #storytime #animation #superpower",
+ "tags": [
+  "storytime",
+  "animation",
+  "superpower",
+  "town",
+  "shorts"
+ ],
+ "music_mood": "quirky",
  "fact": "",
  "scenes": [
   {
-   "narration": "This town has one rule. Nobody looks at the clock tower after dark.",
-   "duration": 4.2, "at": "square", "mood": "golden", "seed": 1,
-   "cam": {"x0": 1330, "x1": 1500, "z0": 1.2, "z1": 1.4},
-   "crowd": [{"n": 22, "x0": 1080, "x1": 1880, "lanes": [0.3, 0.95], "mode": "idle", "focus": 1450},
-             {"n": 7, "x0": 900, "x1": 2000, "lanes": [0.55, 0.9], "mode": "walk"}],
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 1180], [3.6, 1400]], "lane": 0.86, "expr": "neutral", "exprs": [[2.6, "worry"]]}],
-   "fx": ["dust"]
+   "narration": "In this town, your power pauses one thing. For three seconds.",
+   "duration": 4.6,
+   "design_dur": 4.6,
+   "at": "square",
+   "mood": "day",
+   "seed": 1,
+   "cam": {
+    "x0": 1410,
+    "x1": 1410,
+    "z0": 1.75,
+    "z1": 1.95,
+    "ty0": 0.14,
+    "ty1": 0.14
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "neutral",
+     "acts": [
+      [
+       0.9,
+       4.6,
+       "cast"
+      ]
+     ],
+     "x": 1360
+    }
+   ],
+   "props": [
+    {
+     "k": "apple",
+     "lane": 0.86,
+     "path": [
+      [
+       0,
+       1450,
+       260
+      ],
+      [
+       1.3,
+       1450,
+       135
+      ],
+      [
+       4.6,
+       1450,
+       135
+      ]
+     ],
+     "freeze": [
+      1.3,
+      4.6
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 9,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "idle",
+    "focus": 1400
+   },
+   "sfx": [
+    [
+     0.28,
+     "sparkle",
+     0.5
+    ],
+    [
+     0.5,
+     "tick",
+     0.35
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "You moved in yesterday.",
-   "duration": 2.6, "at": "home", "mood": "day", "seed": 2,
-   "cam": {"follow": "hero", "fx": 60, "z0": 1.45, "z1": 1.6},
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 120], [3, 560]], "lane": 0.84, "expr": "smile"},
-            {"id": "nb", "who": "neighbor", "x": 640, "lane": 0.7, "face": -1, "acts": [[0.8, 2.6, "wave"]], "expr": "smile"}],
-   "crowd": {"n": 4, "x0": 100, "x1": 900, "lanes": [0.55, 0.95], "mode": "walk"},
-   "fx": ["leaves"]
+   "narration": "Then the apple drops anyway. Everyone loses it.",
+   "duration": 3.4,
+   "design_dur": 3.4,
+   "at": "square",
+   "mood": "day",
+   "seed": 2,
+   "cam": {
+    "x0": 1410,
+    "x1": 1410,
+    "z0": 1.45,
+    "z1": 1.25,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "pop": [
+     1.0,
+     0.06
+    ]
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "worry",
+     "exprs": [
+      [
+       1.1,
+       "sad"
+      ]
+     ],
+     "x": 1360
+    },
+    {
+     "id": "baker",
+     "who": "baker",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "neutral",
+     "seed": 8,
+     "exprs": [
+      [
+       0.9,
+       "laugh"
+      ]
+     ],
+     "acts": [
+      [
+       0.9,
+       3.4,
+       "laugh"
+      ]
+     ],
+     "x": 1500
+    }
+   ],
+   "props": [
+    {
+     "k": "apple",
+     "lane": 0.86,
+     "path": [
+      [
+       0,
+       1430,
+       135
+      ],
+      [
+       0.25,
+       1430,
+       135
+      ],
+      [
+       0.7,
+       1430,
+       11
+      ],
+      [
+       0.9,
+       1430,
+       30
+      ],
+      [
+       1.1,
+       1430,
+       11
+      ]
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 20,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "idle",
+    "focus": 1400,
+    "react": "laugh",
+    "react_t": 0.8
+   },
+   "sfx": [
+    [
+     0.2,
+     "bonk",
+     0.5
+    ],
+    [
+     0.3,
+     "laugh",
+     0.7
+    ],
+    [
+     0.65,
+     "laugh",
+     0.5
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "Your neighbor smiles. A little too wide.",
-   "duration": 3.0, "at": "home", "mood": "day", "seed": 3,
-   "cam": {"x0": 560, "x1": 600, "z0": 1.8, "z1": 2.15, "ty0": 0.13, "ty1": 0.15},
-   "cast": [{"id": "hero", "who": "hero", "x": 500, "lane": 0.84, "face": 1, "expr": "neutral", "exprs": [[1.4, "worry"]]},
-            {"id": "nb", "who": "neighbor", "x": 650, "lane": 0.84, "face": -1, "expr": "smile", "talk": [0.2, 1.6]}]
+   "narration": "Bruno lifts wagons for fun. You delay fruit.",
+   "duration": 3.4,
+   "design_dur": 3.4,
+   "at": "square",
+   "mood": "day",
+   "seed": 3,
+   "cam": {
+    "x0": 1430,
+    "x1": 1430,
+    "z0": 1.55,
+    "z1": 1.65,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cam2": {
+    "x0": 1340,
+    "x1": 1340,
+    "z0": 2.0,
+    "z1": 2.1,
+    "ty0": 0.13,
+    "ty1": 0.13
+   },
+   "cut_t": 2.0,
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "sad",
+     "x": 1335
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "smile",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "exprs": [
+      [
+       2.0,
+       "laugh"
+      ]
+     ],
+     "acts": [
+      [
+       0,
+       2.0,
+       "cheer"
+      ],
+      [
+       2.0,
+       3.4,
+       "laugh"
+      ]
+     ],
+     "x": 1470
+    }
+   ],
+   "crowd": {
+    "n": 14,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "laugh",
+    "focus": 1400
+   },
+   "sfx": [
+    [
+     0.62,
+     "laugh",
+     0.5
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "You walk to the square. Everyone is setting up a festival.",
-   "duration": 4.6, "at": "street", "mood": ["day", "golden"], "seed": 4,
-   "cam": {"follow": "hero", "fx": 90, "z0": 1.3, "z1": 1.4},
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 700], [4.6, 1260]], "lane": 0.84, "expr": "neutral"}],
-   "crowd": [{"n": 9, "x0": 700, "x1": 1700, "lanes": [0.5, 0.95], "mode": "walk"}],
-   "fx": ["leaves"]
+   "narration": "Only your little sister Mia still claps.",
+   "duration": 3.1,
+   "design_dur": 3.1,
+   "at": "square",
+   "mood": "golden",
+   "seed": 4,
+   "cam": {
+    "x0": 1370,
+    "x1": 1370,
+    "z0": 1.9,
+    "z1": 2.05,
+    "ty0": 0.13,
+    "ty1": 0.13
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "sad",
+     "exprs": [
+      [
+       1.7,
+       "smile"
+      ]
+     ],
+     "x": 1330
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "acts": [
+      [
+       0.3,
+       3.1,
+       "clap"
+      ]
+     ],
+     "x": 1415
+    }
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "Lanterns. Music. A stage with your name on it.",
-   "duration": 4.0, "at": "stage", "mood": "golden", "seed": 5, "stage_text": "WELCOME HOME",
-   "cam": {"x0": 1480, "x1": 1600, "z0": 1.15, "z1": 1.35, "pop": [0.5, 0.06]},
-   "cast": [{"id": "hero", "who": "hero", "x": 1400, "lane": 0.86, "face": 1, "expr": "shock", "acts": [[0.6, 4.0, "shock"]]}],
-   "crowd": {"n": 30, "x0": 1100, "x1": 1900, "lanes": [0.32, 0.98], "mode": "idle", "react": "cheer", "react_t": 0.8, "focus": 1500},
-   "fx": [["confetti", 0.8]]
+   "narration": "Yesterday you paused one wheel on her toy wagon.",
+   "duration": 3.4,
+   "design_dur": 3.4,
+   "at": "street",
+   "mood": "golden",
+   "seed": 5,
+   "tag": "YESTERDAY",
+   "cam": {
+    "x0": 640,
+    "x1": 640,
+    "z0": 1.65,
+    "z1": 1.75,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "neutral",
+     "acts": [
+      [
+       1.4,
+       3.4,
+       "cast"
+      ]
+     ],
+     "x": 540
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.8,
+     "face": -1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "x": 770
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "size": 0.55,
+     "apples": false,
+     "path": [
+      [
+       0,
+       800,
+       0.93,
+       0
+      ],
+      [
+       1.6,
+       640,
+       0.93,
+       0
+      ],
+      [
+       3.4,
+       640,
+       0.93,
+       0
+      ]
+     ],
+     "freeze_wheel": [
+      1.6,
+      3.4
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.47,
+     "sparkle",
+     0.45
+    ]
+   ]
   },
   {
-   "narration": "The mayor shakes your hand.",
-   "duration": 2.6, "at": "stage", "mood": "golden", "seed": 6, "stage_text": "WELCOME HOME",
-   "cam": {"x0": 1470, "x1": 1500, "z0": 1.7, "z1": 1.95, "ty0": 0.12, "ty1": 0.14},
-   "cast": [{"id": "hero", "who": "hero", "x": 1420, "lane": 0.86, "face": 1, "expr": "smile"},
-            {"id": "mayor", "who": "mayor", "path": [[0, 1700], [1.8, 1500]], "lane": 0.86, "face": -1, "expr": "smile", "acts": [[1.9, 2.6, "wave"]]}],
-   "crowd": {"n": 14, "x0": 1150, "x1": 1900, "lanes": [0.35, 0.7], "mode": "clap", "focus": 1480}
+   "narration": "It didn't stop. It swerved. Remember that.",
+   "duration": 3.2,
+   "design_dur": 3.2,
+   "at": "street",
+   "mood": "golden",
+   "seed": 6,
+   "tag": "YESTERDAY",
+   "cam": {
+    "x0": 640,
+    "x1": 640,
+    "z0": 1.65,
+    "z1": 1.55,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "shock",
+     "exprs": [
+      [
+       1.8,
+       "smile"
+      ]
+     ],
+     "x": 540
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.8,
+     "face": -1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "exprs": [
+      [
+       1.2,
+       "laugh"
+      ]
+     ],
+     "acts": [
+      [
+       1.2,
+       3.2,
+       "cheer"
+      ]
+     ],
+     "x": 770
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "size": 0.55,
+     "apples": false,
+     "path": [
+      [
+       0,
+       640,
+       0.93,
+       0
+      ],
+      [
+       0.6,
+       605,
+       0.86,
+       -14
+      ],
+      [
+       1.2,
+       610,
+       0.74,
+       -8
+      ],
+      [
+       1.8,
+       660,
+       0.68,
+       0
+      ],
+      [
+       3.2,
+       660,
+       0.68,
+       0
+      ]
+     ],
+     "freeze_wheel": [
+      0,
+      1.4
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.05,
+     "slide_up",
+     0.3
+    ]
+   ]
   },
   {
-   "narration": "Then he leans close and whispers. Leave before sunset.",
-   "duration": 4.0, "at": "stage", "mood": ["golden", "dusk"], "seed": 7, "stage_text": "WELCOME HOME",
-   "cam": {"x0": 1470, "x1": 1470, "z0": 1.75, "z1": 1.85, "ty0": 0.12},
+   "narration": "Today, at the harvest fair, Bruno is still laughing.",
+   "duration": 3.5,
+   "design_dur": 3.5,
+   "at": "square",
+   "mood": "day",
+   "seed": 7,
+   "stage_text": "HARVEST FAIR",
+   "trans": "dip",
+   "cam": {
+    "follow": "hero",
+    "fx": 40,
+    "z0": 1.3,
+    "z1": 1.4,
+    "ty0": 0.1,
+    "ty1": 0.1
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.95,
+     "face": 1,
+     "expr": "neutral",
+     "path": [
+      [
+       0,
+       1080
+      ],
+      [
+       3.0,
+       1215
+      ]
+     ]
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "path": [
+      [
+       0,
+       1160
+      ],
+      [
+       3.0,
+       1300
+      ]
+     ]
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "laugh",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "acts": [
+      [
+       0,
+       3.5,
+       "laugh"
+      ]
+     ],
+     "x": 1520
+    }
+   ],
+   "crowd": {
+    "n": 16,
+    "x0": 1100,
+    "x1": 1800,
+    "lanes": [
+     0.3,
+     0.66
+    ],
+    "mode": "walk"
+   },
+   "fx": [
+    "leaves"
+   ],
+   "sfx": [
+    [
+     0.5,
+     "laugh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "narration": "Then a brake snaps. A loaded cart rolls straight at Mia.",
+   "duration": 4.0,
+   "design_dur": 4.0,
+   "at": "square",
+   "mood": "day",
+   "seed": 8,
+   "stage_text": "HARVEST FAIR",
+   "trans": "punch",
+   "cam": {
+    "x0": 1680,
+    "x1": 1680,
+    "z0": 1.6,
+    "z1": 1.7,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "shake": 0.12
+   },
+   "cam2": {
+    "x0": 1420,
+    "x1": 1420,
+    "z0": 1.15,
+    "z1": 1.25,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "shake": 0.18
+   },
+   "cut_t": 1.6,
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.95,
+     "face": 1,
+     "expr": "neutral",
+     "exprs": [
+      [
+       1.6,
+       "scared"
+      ]
+     ],
+     "x": 1215
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "exprs": [
+      [
+       2.4,
+       "scared"
+      ]
+     ],
+     "x": 1300
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "path": [
+      [
+       0,
+       1700,
+       0.86,
+       0
+      ],
+      [
+       0.6,
+       1700,
+       0.86,
+       0
+      ],
+      [
+       1.6,
+       1660,
+       0.86,
+       0
+      ],
+      [
+       4.0,
+       1540,
+       0.86,
+       0
+      ]
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 16,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "idle",
+    "focus": 1400,
+    "react": "gasp",
+    "react_t": 1.5
+   },
+   "sfx": [
+    [
+     0.15,
+     "punch",
+     0.8
+    ],
+    [
+     0.42,
+     "gasp",
+     0.7
+    ]
+   ]
+  },
+  {
+   "narration": "Bruno grabs it. It drags him along like a sack.",
+   "duration": 3.6,
+   "design_dur": 3.6,
+   "at": "square",
+   "mood": "day",
+   "seed": 9,
+   "stage_text": "HARVEST FAIR",
+   "trans": "cut",
+   "cam": {
+    "x0": 1420,
+    "x1": 1420,
+    "z0": 1.15,
+    "z1": 1.2,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "shake": 0.22
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.95,
+     "face": 1,
+     "expr": "scared",
+     "x": 1215
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "scared",
+     "size": 0.72,
+     "seed": 3,
+     "x": 1300
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.85,
+     "face": -1,
+     "expr": "neutral",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "exprs": [
+      [
+       0.7,
+       "shock"
+      ]
+     ],
+     "path": [
+      [
+       0,
+       1700
+      ],
+      [
+       0.6,
+       1625
+      ],
+      [
+       3.6,
+       1555
+      ]
+     ],
+     "acts": [
+      [
+       0.6,
+       3.6,
+       "grab"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "path": [
+      [
+       0,
+       1590,
+       0.86,
+       0
+      ],
+      [
+       3.6,
+       1470,
+       0.86,
+       0
+      ]
+     ]
+    }
+   ],
+   "crowd": {
+    "n": 16,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "gasp",
+    "focus": 1400,
+    "react_t": -1
+   },
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    [
+     0.2,
+     "thud",
+     0.7
+    ]
+   ]
+  },
+  {
+   "narration": "Pause the whole cart? It just hits her three seconds later.",
+   "duration": 3.9,
+   "design_dur": 3.9,
+   "at": "square",
+   "mood": "day",
+   "seed": 10,
+   "stage_text": "HARVEST FAIR",
+   "trans": "punch",
+   "cam": {
+    "x0": 1215,
+    "x1": 1215,
+    "z0": 2.1,
+    "z1": 2.3,
+    "ty0": 0.14,
+    "ty1": 0.14
+   },
+   "cam2": {
+    "x0": 1420,
+    "x1": 1420,
+    "z0": 1.15,
+    "z1": 1.2,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
    "cut_t": 1.7,
-   "cam2": {"x0": 1450, "x1": 1450, "z0": 2.3, "z1": 2.55, "ty0": 0.15, "ty1": 0.16},
-   "cast": [{"id": "hero", "who": "hero", "x": 1420, "lane": 0.86, "face": 1, "expr": "smile", "exprs": [[1.8, "worry"], [3.0, "scared"]]},
-            {"id": "mayor", "who": "mayor", "x": 1500, "lane": 0.86, "face": -1, "expr": "smile", "exprs": [[1.7, "worry"]], "talk": [1.8, 3.8]}],
-   "crowd": {"n": 10, "x0": 1200, "x1": 1800, "lanes": [0.4, 0.7], "mode": "clap", "react": "worry", "react_t": 1.8}
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.95,
+     "face": 1,
+     "expr": "scared",
+     "exprs": [
+      [
+       0.6,
+       "worry"
+      ]
+     ],
+     "acts": [
+      [
+       0,
+       1.7,
+       "think"
+      ]
+     ],
+     "x": 1215
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "scared",
+     "size": 0.72,
+     "seed": 3,
+     "x": 1300
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.85,
+     "face": -1,
+     "expr": "shock",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "acts": [
+      [
+       0,
+       3.9,
+       "grab"
+      ]
+     ],
+     "x": 1555
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "path": [
+      [
+       0,
+       1470,
+       0.86,
+       0
+      ],
+      [
+       3.9,
+       1445,
+       0.86,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.05,
+     "heartbeat",
+     0.7
+    ]
+   ]
   },
   {
-   "narration": "The whole crowd turns. Nobody is smiling now.",
-   "duration": 3.6, "at": "square", "mood": "dusk", "seed": 8,
-   "cam": {"x0": 1400, "x1": 1420, "z0": 1.15, "z1": 1.5, "shake": 0.0},
-   "cast": [{"id": "hero", "who": "hero", "x": 1400, "lane": 0.9, "face": 1, "expr": "worry", "exprs": [[1.2, "scared"]], "bubble": {"text": "...?", "t0": 1.4, "t1": 3.4}}],
-   "crowd": {"n": 34, "x0": 1060, "x1": 1900, "lanes": [0.3, 0.7], "mode": "idle", "react": "point", "react_t": 0.9, "focus": 1400}
+   "narration": "So you pause just one wheel.",
+   "duration": 2.8,
+   "design_dur": 2.8,
+   "at": "square",
+   "mood": "day",
+   "seed": 11,
+   "stage_text": "HARVEST FAIR",
+   "trans": "cut",
+   "cam": {
+    "x0": 1360,
+    "x1": 1360,
+    "z0": 1.4,
+    "z1": 1.6,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "pop": [
+     0.7,
+     0.08
+    ]
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.95,
+     "face": 1,
+     "expr": "angry",
+     "acts": [
+      [
+       0.5,
+       2.8,
+       "cast"
+      ]
+     ],
+     "x": 1215
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "scared",
+     "size": 0.72,
+     "seed": 3,
+     "x": 1300
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.85,
+     "face": -1,
+     "expr": "shock",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "acts": [
+      [
+       0,
+       2.8,
+       "grab"
+      ]
+     ],
+     "x": 1525
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "path": [
+      [
+       0,
+       1445,
+       0.86,
+       0
+      ],
+      [
+       0.8,
+       1415,
+       0.86,
+       0
+      ],
+      [
+       2.8,
+       1400,
+       0.84,
+       -10
+      ]
+     ],
+     "freeze_wheel": [
+      0.8,
+      2.8
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.28,
+     "sparkle",
+     0.7
+    ]
+   ]
   },
   {
-   "narration": "You run.",
-   "duration": 2.8, "at": "square", "mood": ["dusk", "night"], "seed": 9,
-   "cam": {"follow": "hero", "fx": -40, "z0": 1.3, "z1": 1.45, "shake": 0.25},
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 1420], [2.8, 640]], "lane": 0.88, "acts": [[0, 2.8, "run"]], "expr": "scared"}],
-   "crowd": {"n": 18, "x0": 1000, "x1": 1900, "lanes": [0.3, 0.75], "mode": "worry", "focus": 1400},
-   "fx": ["dust"]
+   "narration": "The cart swings wide and dives into the fountain.",
+   "duration": 3.6,
+   "design_dur": 3.6,
+   "at": "square",
+   "mood": "day",
+   "seed": 12,
+   "stage_text": "HARVEST FAIR",
+   "trans": "cut",
+   "cam": {
+    "x0": 1310,
+    "x1": 1230,
+    "z0": 1.3,
+    "z1": 1.35,
+    "ty0": 0.11,
+    "ty1": 0.11,
+    "shake": 0.1,
+    "pop": [
+     1.7,
+     0.09
+    ]
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.97,
+     "face": 1,
+     "expr": "shock",
+     "acts": [
+      [
+       0,
+       1.4,
+       "cast"
+      ]
+     ],
+     "x": 1215
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "scared",
+     "size": 0.72,
+     "seed": 3,
+     "exprs": [
+      [
+       2.0,
+       "shock"
+      ]
+     ],
+     "x": 1340
+    },
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.8,
+     "face": -1,
+     "expr": "shock",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "path": [
+      [
+       0,
+       1490,
+       0.84
+      ],
+      [
+       0.9,
+       1420,
+       0.76
+      ],
+      [
+       1.8,
+       1370,
+       0.8
+      ],
+      [
+       3.6,
+       1370,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "k": "cart",
+     "path": [
+      [
+       0,
+       1400,
+       0.84,
+       -10
+      ],
+      [
+       0.6,
+       1330,
+       0.72,
+       -16
+      ],
+      [
+       1.2,
+       1240,
+       0.61,
+       -10
+      ],
+      [
+       1.7,
+       1165,
+       0.54,
+       24
+      ],
+      [
+       3.6,
+       1160,
+       0.54,
+       28
+      ]
+     ],
+     "freeze_wheel": [
+      0,
+      1.2
+     ]
+    },
+    {
+     "k": "splash",
+     "x": 1150,
+     "lane": 0.54,
+     "t0": 1.7
+    }
+   ],
+   "sfx": [
+    [
+     0.08,
+     "slide_down",
+     0.5
+    ],
+    [
+     0.47,
+     "punch",
+     0.9
+    ]
+   ]
   },
   {
-   "narration": "The streetlights flicker on, one by one.",
-   "duration": 3.6, "at": "street", "mood": "night", "seed": 10,
-   "cam": {"x0": 480, "x1": 760, "z0": 1.45, "z1": 1.55},
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 330], [3.6, 760]], "lane": 0.86, "expr": "scared", "exprs": [[2.0, "worry"]]}],
-   "fx": ["fireflies"]
+   "narration": "Nobody is laughing now.",
+   "duration": 2.8,
+   "design_dur": 2.8,
+   "at": "square",
+   "mood": "day",
+   "seed": 13,
+   "stage_text": "HARVEST FAIR",
+   "trans": "punch",
+   "cam": {
+    "x0": 1380,
+    "x1": 1380,
+    "z0": 1.2,
+    "z1": 1.45,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cast": [
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "neutral",
+     "x": 1450
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "smile",
+     "size": 0.72,
+     "seed": 3,
+     "exprs": [
+      [
+       0.9,
+       "laugh"
+      ]
+     ],
+     "acts": [
+      [
+       0.9,
+       2.8,
+       "cheer"
+      ]
+     ],
+     "x": 1525
+    },
+    {
+     "id": "baker",
+     "who": "baker",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "shock",
+     "seed": 8,
+     "acts": [
+      [
+       0.2,
+       2.8,
+       "shock"
+      ]
+     ],
+     "x": 1300
+    }
+   ],
+   "crowd": {
+    "n": 24,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "gasp",
+    "focus": 1400,
+    "react_t": 0
+   },
+   "sfx": [
+    [
+     0.05,
+     "cricket",
+     0.8
+    ]
+   ]
   },
   {
-   "narration": "Every window is lit. Every curtain is open.",
-   "duration": 3.4, "at": "street", "mood": "night", "seed": 11,
-   "cam": {"x0": 640, "x1": 640, "z0": 1.5, "z1": 1.95, "ty0": 0.10, "ty1": 0.14},
-   "cast": [{"id": "hero", "who": "hero", "x": 600, "lane": 0.86, "face": 1, "expr": "scared", "exprs": [[1.8, "shock"]]}],
-   "fx": ["fireflies"]
+   "narration": "Bruno mutters, lucky shot. So you catch one more apple.",
+   "duration": 4.0,
+   "design_dur": 4.0,
+   "at": "square",
+   "mood": "day",
+   "seed": 14,
+   "trans": "cut",
+   "cam": {
+    "x0": 1375,
+    "x1": 1375,
+    "z0": 1.7,
+    "z1": 1.8,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cast": [
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "angry",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "talk": [
+      0.2,
+      1.5
+     ],
+     "bubble": {
+      "text": "Lucky shot.",
+      "t0": 0.3,
+      "t1": 2.0
+     },
+     "x": 1330
+    },
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "neutral",
+     "exprs": [
+      [
+       2.0,
+       "smile"
+      ]
+     ],
+     "acts": [
+      [
+       2.2,
+       4.0,
+       "cast"
+      ]
+     ],
+     "x": 1455
+    }
+   ],
+   "props": [
+    {
+     "k": "apple",
+     "lane": 0.87,
+     "path": [
+      [
+       0,
+       1200,
+       60
+      ],
+      [
+       1.6,
+       1200,
+       60
+      ],
+      [
+       2.0,
+       1270,
+       270
+      ],
+      [
+       2.4,
+       1332,
+       225
+      ],
+      [
+       4.0,
+       1332,
+       225
+      ]
+     ],
+     "freeze": [
+      2.4,
+      4.0
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.6,
+     "sparkle",
+     0.5
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "Someone is standing at the end of the street.",
-   "duration": 3.6, "at": "street", "mood": "night", "seed": 12,
-   "cam": {"x0": 600, "x1": 760, "z0": 1.4, "z1": 1.55},
-   "cast": [{"id": "hero", "who": "hero", "x": 520, "lane": 0.86, "face": 1, "expr": "scared"},
-            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "x": 940, "lane": 0.8, "face": -1, "expr": "neutral"}],
-   "fx": ["fireflies"]
+   "narration": "Look up, Bruno.",
+   "duration": 2.6,
+   "design_dur": 2.6,
+   "at": "square",
+   "mood": "day",
+   "seed": 15,
+   "trans": "cut",
+   "cam": {
+    "x0": 1370,
+    "x1": 1370,
+    "z0": 1.9,
+    "z1": 2.05,
+    "ty0": 0.14,
+    "ty1": 0.14,
+    "pop": [
+     1.45,
+     0.1
+    ]
+   },
+   "cast": [
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "neutral",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "exprs": [
+      [
+       0.7,
+       "shock"
+      ],
+      [
+       1.6,
+       "sad"
+      ]
+     ],
+     "x": 1330
+    },
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "smile",
+     "talk": [
+      0.2,
+      1.0
+     ],
+     "x": 1455
+    }
+   ],
+   "props": [
+    {
+     "k": "apple",
+     "lane": 0.87,
+     "path": [
+      [
+       0,
+       1332,
+       225
+      ],
+      [
+       1.2,
+       1332,
+       225
+      ],
+      [
+       1.45,
+       1332,
+       165
+      ],
+      [
+       1.75,
+       1300,
+       200
+      ],
+      [
+       2.3,
+       1255,
+       11
+      ]
+     ],
+     "freeze": [
+      0,
+      1.2
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     0.56,
+     "bonk",
+     0.9
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   },
   {
-   "narration": "It walks closer. It looks exactly like you.",
-   "duration": 4.2, "at": "street", "mood": "night", "seed": 13,
-   "cam": {"x0": 700, "x1": 640, "z0": 1.5, "z1": 1.7, "pop": [3.0, 0.07]},
-   "cast": [{"id": "hero", "who": "hero", "path": [[0, 560], [4.2, 450]], "lane": 0.86, "face": 1, "lock": true, "expr": "scared", "exprs": [[3.0, "shock"]]},
-            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "path": [[0, 940], [4.2, 700]], "lane": 0.8, "expr": "neutral", "exprs": [[3.0, "smile"]]}],
-   "fx": ["fireflies"]
-  },
-  {
-   "narration": "Behind you, the clock tower strikes thirteen.",
-   "duration": 3.6, "at": "square", "mood": "night", "seed": 14,
-   "cam": {"x0": 1450, "x1": 1450, "z0": 1.0, "z1": 1.25, "ty0": 0.02, "ty1": 0.08, "shake": 0.12, "pop": [0.4, 0.05]},
-   "cast": [{"id": "hero", "who": "hero", "x": 1450, "lane": 0.9, "face": 1, "expr": "shock", "acts": [[0, 3.6, "shock"]]}],
-   "crowd": {"n": 26, "x0": 1060, "x1": 1900, "lanes": [0.3, 0.7], "mode": "idle", "focus": 1450}
-  },
-  {
-   "narration": "What do you do?",
-   "duration": 3.0, "at": "square", "mood": "night", "seed": 15,
-   "cam": {"x0": 1450, "x1": 1450, "z0": 1.3, "z1": 1.4},
-   "cast": [{"id": "hero", "who": "hero", "x": 1380, "lane": 0.9, "face": 1, "expr": "scared"},
-            {"id": "st", "who": "hero", "hood": [30, 30, 38], "hair": [24, 22, 28], "x": 1520, "lane": 0.9, "face": -1, "expr": "smile"}],
-   "end_card": {"title": "WHAT DO YOU DO?", "a": "RUN AWAY", "b": "FACE HIM", "footer": "COMMENT A OR B · PART 2 NEXT"}
+   "narration": "Three seconds is plenty.",
+   "duration": 3.0,
+   "design_dur": 3.0,
+   "at": "square",
+   "mood": "day",
+   "seed": 16,
+   "trans": "punch",
+   "cam": {
+    "x0": 1400,
+    "x1": 1400,
+    "z0": 1.5,
+    "z1": 1.15,
+    "ty0": 0.11,
+    "ty1": 0.11
+   },
+   "cast": [
+    {
+     "id": "bruno",
+     "who": "farmer",
+     "lane": 0.86,
+     "face": 1,
+     "expr": "sad",
+     "size": 1.14,
+     "seed": 5,
+     "hood": [
+      178,
+      70,
+      58
+     ],
+     "acts": [
+      [
+       0,
+       3.0,
+       "facepalm"
+      ]
+     ],
+     "x": 1330
+    },
+    {
+     "id": "hero",
+     "who": "hero",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "smile",
+     "x": 1455
+    },
+    {
+     "id": "mia",
+     "who": "girl",
+     "lane": 0.86,
+     "face": -1,
+     "expr": "laugh",
+     "size": 0.72,
+     "seed": 3,
+     "acts": [
+      [
+       0,
+       3.0,
+       "cheer"
+      ]
+     ],
+     "x": 1540
+    }
+   ],
+   "crowd": {
+    "n": 26,
+    "x0": 1090,
+    "x1": 1780,
+    "lanes": [
+     0.3,
+     0.62
+    ],
+    "mode": "laugh",
+    "focus": 1330
+   },
+   "fx": [
+    [
+     "confetti",
+     0.4
+    ]
+   ],
+   "sfx": [
+    [
+     0.15,
+     "laugh",
+     0.7
+    ],
+    [
+     0.4,
+     "sparkle",
+     0.5
+    ]
+   ],
+   "stage_text": "HARVEST FAIR"
   }
  ]
 }
