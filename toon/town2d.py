@@ -50,30 +50,35 @@ def _cam(sc, t, dur, actors):
     if fol:
         for a in actors:
             if fol in (a.get("id"), a.get("who")):
-                ax, _ = A._pos(a["_pts"], max(0.0, t - .25))        # slight lag = smooth follow
+                ax = sum(A._pos(a["_pts"], max(0.0, t - .30 + o))[0] for o in (-.3, -.15, 0, .15, .3)) / 5      # lagged + averaged = glide, no hunting
                 x = ax + float(cs.get("fx", 0))
                 break
-    x += math.sin(t * .9) * 3 + math.sin(t * 2.3) * 1.2                 # subtle handheld drift (shots are never fully static)
-    ty += math.sin(t * 1.1) * .0015
-    z *= 1 + .004 * math.sin(t * 1.7)
+    x += math.sin(t * .45) * 1.6                                         # very slow float only (no jitter, no zoom breathing, no roll noise)
     pop = cs.get("pop")
-    if pop and t >= float(pop[0]):
-        z *= 1 + float(pop[1]) * math.exp(-(t - float(pop[0])) * 7)
+    if pop and t >= float(pop[0]):                                       # impact punch-in: smooth attack (~0.1 s) then ease out, never a snap
+        dt = t - float(pop[0])
+        z *= 1 + float(pop[1]) * (dt / .10) * math.exp(1 - dt / .10)
     sh = float(cs.get("shake", 0))
-    shx = math.sin(t * 61) * sh * S * 6 if sh else 0.0
-    shy = math.cos(t * 53) * sh * S * 6 if sh else 0.0
+    shx = shy = 0.0
+    if sh:                                                               # shake ONLY as a short decaying hit at the impact moment (shake_t, default = pop time / scene start)
+        t_imp = float(cs.get("shake_t", pop[0] if pop else 0.0))
+        dt = t - t_imp
+        if 0 <= dt < .55:
+            dec = math.exp(-dt * 7.5) * min(1.0, dt / .03)
+            shx = math.sin(dt * 46) * sh * S * 6 * dec
+            shy = math.cos(dt * 39) * sh * S * 4 * dec
     c = E.Cam(x, z, ty, shx, shy)
-    c.roll = lerp(float(cs.get("roll0", 0)), float(cs.get("roll1", cs.get("roll0", 0))), e) + math.sin(t * .8) * .25      # dutch tilt / slow orbit roll + tiny handheld roll
+    c.roll = lerp(float(cs.get("roll0", 0)), float(cs.get("roll1", cs.get("roll0", 0))), e)      # intentional dutch tilt only
     return c
 
 
 def _emote(img, hx, hy, r, kind, age, al):
-    cx, cy = hx + r * 1.15, hy - r * 2.5 + math.sin(age * 6) * r * .08
-    sc = min(1.0, age / .12) ** .5 * (1 + .35 * math.exp(-age * 8))
+    cx, cy = hx + r * .95, hy - r * 1.95 + math.sin(age * 4) * r * .04
+    sc = min(1.0, age / .18) ** .5 * (1 + .12 * math.exp(-age * 8)) * .62      # small pop-in icon (was oversized)
     ow = max(2, int(r * .08))
     if kind in ("!", "?", "!?", "..."):
         col = {"!": (255, 72, 72), "?": (255, 214, 80), "!?": (255, 140, 60), "...": (255, 255, 255)}[kind]
-        spr = E.text_sprite(kind, max(14, int(r * 2.3)), col, (44, 36, 48), max(3, int(r * .16)))
+        spr = E.text_sprite(kind, max(14, int(r * 1.7)), col, (44, 36, 48), max(3, int(r * .12)))
         spr = cv2.resize(spr, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR) if sc < .98 or sc > 1.02 else spr
         E.blit(img, spr, cx, cy, al)
         return
@@ -132,9 +137,12 @@ def render_scene(frame_idx, fps, scene, talk_lookup=None, t_offset=0.0):
     E.backdrop(img, cam, pal, t)
     E.ground(img, cam, pal, t)
     em, bubbles, items = [], [], []
+    ax_scr = [cam.X(A._pos(a["_pts"], t)[0]) for a in actors]          # where the named people are on screen (keeps the view to them clear)
     for it in E.world():
         if it["k"] == "stage":
             it["text"] = scene.get("stage_text", "TOWN FEST")
+        if it["k"] == "fgbush" and (cam.z > 1.25 or any(abs(cam.X(it["x"], it.get("p", 1.0)) - X0) < W * .34 for X0 in ax_scr)):
+            continue                                                    # foreground greenery never covers the subject / close-ups
         items.append((it["lane"], (lambda im, fn=E.DRAW[it["k"]], it=it: fn(im, cam, it, t, em, pal))))
     crowds = scene.get("crowd") or []
     if isinstance(crowds, dict):
