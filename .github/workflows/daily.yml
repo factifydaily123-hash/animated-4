@@ -87,7 +87,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          STORY_STYLE: roblox          # pov | roblox  (pov = purana flat-2D look)
+          STORY_STYLE: town            # pov | roblox | town  (town = flat-2D town: chalte log + bheed)
           SERIES_MODE: "1"             # roz ek part, series khatam hone par nayi series
           SERIES_MIN: "4"
           SERIES_MAX: "5"
