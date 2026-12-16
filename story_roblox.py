@@ -87,7 +87,7 @@ RULES = """You write ONE PART of a mini-series of vertical animated Roblox-style
 REFERENCE rhythm (do NOT copy words): "Every Saturday our whole town comes to the square. The giant host stands behind the stage. He claps once. Only once. The winner smiles. Then the winner is gone. My brother Kip wants to be next. Today I see a new star on the shelf. It wears my friend's shoes."
 VOICE: Leo tells it in the FIRST person ('I', 'my brother Kip'), one voice, scared-whisper but energetic. Very short punchy sentences (3-9 words), concrete details, a question or a reveal every 2-3 scenes, nothing explained away. Characters never speak aloud; their words sit inside the narration or in a short chat bubble (field 'say', max 3 words).
 {SIMPLE_AND_HOOK}
-Each scene is ONE picture with ONE narration sentence (max 14 words, ~1.2-3.5 s). 20-26 scenes in total, total narration 105-140 words.
+Each scene is ONE picture with ONE narration sentence: usually 3-6 words, NEVER more than 9 words (~1.2-2.5 s). EXACTLY 20-24 scenes in total (never fewer than 18). TOTAL narration 80-100 words - HARD LIMIT 105 words, the video must stay under 56 seconds, so keep every sentence SHORT. Count the scenes and the words before you answer.
 SCENE PICTURE (every scene):
  - bg: square (main town square with the stage and the star shelf, use it MOST) | street | town (night) | arena | forest | castle | cave | lava | sky | dungeon | color:purple|red|teal|blue|night|gold|green|slate (color: only for tense close-ups).
  - shot: close (one avatar, emotional lines) | mid (1-3 avatars) | far (a crowd, 3-4 avatars, the big picture).
@@ -287,15 +287,15 @@ def clean_pov(d, cast, S=None):
             s["shot"] = "close" if s["shot"] != "close" and len(s["chars"]) < 3 else "far" if len(s["chars"]) > 1 else "mid"
             s["camera"] = "pan"
         prev = (s["bg"], s["shot"], tuple(c["who"] for c in s["chars"]))
-    if len(scenes) < 16:
-        raise ValueError(f"only {len(scenes)} scenes (need 20+)")
+    if len(scenes) < 14:
+        raise ValueError(f"only {len(scenes)} scenes (need 20-24 scenes, each with ONE short sentence of 3-6 words)")
     words = sum(len(s["narration"].split()) for s in scenes)
     total = sum(est_sec(s) for s in scenes)
-    while total > MAX_SEC and len(scenes) > 16:
+    while total > MAX_SEC and len(scenes) > 14:
         k = max(range(2, len(scenes) - 2), key=lambda i: est_sec(scenes[i]))
         total -= est_sec(scenes.pop(k))
     if total > MAX_SEC + 3:
-        raise ValueError(f"too long: ~{total:.0f}s (max {MAX_SEC:.0f}s), {words} words")
+        raise ValueError(f"too long: ~{total:.0f}s (max {MAX_SEC:.0f}s), {words} words. Use max 100 words in total: 20-24 scenes with 3-6 words each")
     if total < MIN_SEC:
         raise ValueError(f"too short: ~{total:.0f}s (min {MIN_SEC:.0f}s)")
     if len({s["bg"] for s in scenes}) < 3:
