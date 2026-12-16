@@ -391,5 +391,13 @@
   "genre": "talking",
   "date": "2026-12-16",
   "reel_url": "https://www.instagram.com/reel/DhAZl35wfls/"
+ },
+ {
+  "topic": "A strange town where blinking causes people to vanish one by one until nobody is left.",
+  "title": "The Town Where You Cannot Blink",
+  "seed": "genre:blinking",
+  "genre": "blinking",
+  "date": "2026-12-16",
+  "reel_url": "https://www.instagram.com/reel/DhAbVcxuU_y/"
  }
 ]
