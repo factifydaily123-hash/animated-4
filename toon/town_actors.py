@@ -83,9 +83,9 @@ def _act(a, t):
 
 
 # ------------------------------------------------------------------ figure
-def draw_figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail=True, lean=0.0, hop=0.0):
-    """Full-body block person (see toon/town_blocky.py). Returns head (x, y, r)."""
-    return B.figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail, lean, hop)
+def draw_figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail=True, lean=0.0, hop=0.0, age=9.0):
+    """Full-body block person (see toon/town_blocky.py). Returns head (x, y, r). age = seconds since the current act began (pose blends in, no snap)."""
+    return B.figure(img, X, FY, h, spec, f, ph, amp, act, t, expr, talk, seed, detail, lean, hop, age)
 
 
 # ------------------------------------------------------------------ actor (hero / named people)
@@ -133,6 +133,7 @@ def actor_item(a, t, dur, cam, bubbles):
     f *= 1 - .92 * dr * clamp(abs(vz) / 20.0)                      # walking straight at the camera = front view (3/4 view keeps the depth)
     hw = BASE_H * LS(d)
     act, a0 = _act(a, t)
+    age = t - a0
     run = act == "run"
     amp = clamp(math.hypot(vx, vz) / (.30 * hw)) * (1.15 if run else 1.0)
     ph = _phase(a, t)
@@ -181,7 +182,7 @@ def actor_item(a, t, dur, cam, bubbles):
                 _poof(img, X, FY, h, t - vt)
             return
         shadow(img, X, FY, h * .24, h * .055)
-        hx, hy, r = draw_figure(img, X, FY, h, spec, f, ph, amp, act if act != "run" else "auto", t, expr, talk, int(a.get("seed", 1)), True, lean, hop)
+        hx, hy, r = draw_figure(img, X, FY, h, spec, f, ph, amp, act if act != "run" else "auto", t, expr, talk, int(a.get("seed", 1)), True, lean, hop, age)
         if bub and bub["t0"] <= t < bub["t1"]:
             bubbles.append((hx, hy, r, bub["text"], clamp((t - bub["t0"]) / .15) * clamp((bub["t1"] - t) / .15)))
         if emo and emo["t0"] <= t < emo["t1"]:                      # comic emote icon above the head (! ? ... heart anger idea sparkle)
@@ -190,17 +191,22 @@ def actor_item(a, t, dur, cam, bubbles):
 
 
 # ------------------------------------------------------------------ crowd
+VILLAGER_COLS = [(150, 96, 168), (212, 72, 70), (74, 110, 168), (232, 176, 54), (226, 120, 150), (96, 148, 98), (200, 130, 70)]    # no grey (= hero)
+IDLE_ACTS = ("auto", "talk", "look", "auto", "shrug", "auto", "talk")
+
+
 def make_crowd(c, seed):
     rnd = random.Random(seed)
     x0, x1 = float(c.get("x0", 1100)), float(c.get("x1", 1900))
-    l0, l1 = c.get("lanes", [.30, .95])
+    l0, l1 = c.get("lanes", [.30, .60])
+    if not c.get("front"):
+        l1 = min(float(l1), .60)                                     # crowd stays BEHIND the named people: nobody walks between camera and the subject
+        l0 = min(float(l0), l1 - .05)
     focus = c.get("focus")
     people = []
     whos = list(SPECS.values())
     for i in range(int(c.get("n", 20))):
-        sp = dict(rnd.choice(whos))
-        sp["hood"] = rnd.choice(F._PEOPLE_COLS)
-        sp["hair"] = rnd.choice(F._HAIR_COLS)
+        sp = dict(hood=rnd.choice(VILLAGER_COLS), hair=rnd.choice(F._HAIR_COLS), style=rnd.choice(("tuft", "long", "fringe", "none")), hoodie=False)   # villagers never copy the hero's hoodie / grey colours
         x = rnd.uniform(x0, x1)
         people.append(dict(x=x, lane=rnd.uniform(l0, l1), h=rnd.uniform(112, 138), spec=sp, s=i + seed * 13, dir=rnd.choice((-1, 1)),
                            sp=rnd.uniform(26, 46), ph0=rnd.random() * 6.28, face=rnd.choice((-1, 1)),
@@ -243,9 +249,12 @@ def crowd_items(c, people, t, cam, out):
         elif mode == "point":
             act, expr = "point", "worry"
         elif mode == "worry":
-            expr = "worry"
+            expr, act = "worry", ("scratch" if p["s"] % 4 == 0 else "auto")
         elif mode == "sad":
             expr = "sad"
+        elif mode == "idle":
+            act = IDLE_ACTS[p["s"] % len(IDLE_ACTS)]                  # no mannequin crowd: some chat, some look around
+            talk = (.4 + .4 * abs(math.sin(t * 5 + p["s"]))) if act == "talk" else 0.0
         lane = p["lane"]
         k = cam.k(LS(lane))
         spec = p["spec"]
