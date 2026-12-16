@@ -1,4 +1,4 @@
-name: Daily Roblox Series Reel
+name: Daily Town Story Reel
 
 on:
   schedule:
@@ -88,7 +88,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STORY_STYLE: town            # pov | roblox | town  (town = flat-2D town: chalte log + bheed)
-          SERIES_MODE: "1"             # roz ek part, series khatam hone par nayi series
+          TOWN_SINGLE: "1"             # 1 = roz ek video = poori kahani (koi Part / A-or-B card nahi) | 0 = purani multi-part series
+          SERIES_MODE: "1"             # sirf TOWN_SINGLE=0 par kaam aata hai
           SERIES_MIN: "4"
           SERIES_MAX: "5"
           VOICE_ORDER: "edge,kokoro"   # pehle edge-tts, fail ho to Kokoro
