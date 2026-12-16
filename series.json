@@ -3,7 +3,7 @@
  "title": "The Town That Counts Down Every Sunset",
  "topic": "You notice glowing numbers appearing on every town sign counting down to zero, while everyone else pretends they are completely invisible.",
  "total_parts": 4,
- "done_parts": 2,
+ "done_parts": 3,
  "hud_label": "TICKING SECONDS",
  "hud_value": "00:24:00",
  "cast": [
@@ -50,6 +50,14 @@
    "recap": "You found the artist painting the countdown numbers before covering them up in panic as the clock ticked closer to zero.",
    "choice_a": "Steal the painting",
    "choice_b": "Confront the artist",
+   "hud_value": "",
+   "date": "2026-12-16"
+  },
+  {
+   "n": 3,
+   "recap": "You discovered the countdown resets everyone memories every single day through Jay and the kid's notes.",
+   "choice_a": "Run to the square",
+   "choice_b": "Hide in your home",
    "hud_value": "",
    "date": "2026-12-16"
   }
